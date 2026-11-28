@@ -110,6 +110,7 @@ const getAllRequest = async (voucherTypa: VoucherType) => {
       requestInventories: {
         select: {
           id: true,
+          productId: true,
           fromDepartment: true,
           toDepartment: true,
           requestQty: true,
@@ -485,7 +486,6 @@ const approvalProductTransferRequest = async (payload: any) => {
     if (Array.isArray(payload.products) && payload.products.length > 0) {
       await Promise.all(
         payload.products.map(async (item: any) => {
-          console.log(item, "item ");
           const isexist = await tx.product.findUnique({
             where: {
               id: item.productId,

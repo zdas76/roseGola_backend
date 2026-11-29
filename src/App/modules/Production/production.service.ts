@@ -69,15 +69,16 @@ const createProduction = async (
       });
     }
     let existingInvetory;
-    if (payload.inventoryId && id) {
+    if (payload.productInvetoryId && id) {
       existingInvetory = await tx.inventory.findUnique({
         where: {
-          id: payload.inventoryId,
+          id: payload.productInvetoryId,
           transactionId: id,
           productId: payload?.productinfo?.productId,
         },
       });
     }
+    // return "not go bellow"
     if (existingInvetory) {
       // যদি রেকর্ড পাওয়া যায় -> Update হবে
       await tx.inventory.update({
@@ -217,14 +218,12 @@ const createProduction = async (
             quantityLess: Number(packmaterial.qty) || 0,
             creditAmount:
               Number(packmaterial.perUnitCost) *
-                (Number(packmaterial.qty) || 0) || 0,
+              (Number(packmaterial.qty) || 0) || 0,
           },
         });
       }
     }
     // 5. Add Final packed Products
-    // console.log(payload?.products, "payload?.products")
-
     if (payload?.products && payload.products.length > 0) {
       await tx.productioniteminfo.update({
         where: {
@@ -245,7 +244,6 @@ const createProduction = async (
           },
         });
 
-        // console.log(product, "product inside for")
         if (!isProduct) {
           throw new AppError(
             StatusCodes.NOT_FOUND,
@@ -253,8 +251,7 @@ const createProduction = async (
           );
         }
 
-        // console.log()
-
+        // single product theke remove hobe and cartoon add hobe
         await tx.inventory.create({
           data: {
             productId: product?.productId,

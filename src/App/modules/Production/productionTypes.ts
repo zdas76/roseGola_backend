@@ -1,7 +1,7 @@
 import { productioniteminfo_status } from "../../../generated/prisma/enums";
 
 export interface Production {
-  inventoryId?: number;
+  productInventoryId?: number;
   status?: productioniteminfo_status;
   date: string;
   productinfo: {
@@ -33,5 +33,6 @@ export interface Production {
     quantityAdd?: number;
     quantityLess?: number;
     unitPrice: number;
+    productInventoryId?: number;
   }[];
 }

@@ -6,12 +6,14 @@ const purchaseOrderInventoryItemSchema = z.object({
   unitPrice: z.number().default(0),
   quantity: z.number().default(0),
   amount: z.number().optional(),
+  remarks: z.string()
 });
 
 const createPurchaseOrderSchema = z.object({
   date: z.string(),
   partyId: z.number(),
   inventory: z.array(purchaseOrderInventoryItemSchema).optional(),
+
 });
 
 export type PurchaseOrderInventoryItem = z.infer<

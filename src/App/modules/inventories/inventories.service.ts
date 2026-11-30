@@ -40,13 +40,13 @@ const getInventoryAggValueById = async (query: { department: Department; itemTyp
         where: {
           productId: Number(query.productId)
         },
-        orderBy: [{ id: "desc" }],
+        orderBy: [{ id: "asc" }],
       });
       startDate = getDate?.date
     } else {
       throw new Error("No Product Found")
     }
-
+    startDate?.setHours(0, 0, 0, 0)
     const result = await prisma.inventory.aggregate({
       where: {
         productId: Number(query.productId),
@@ -92,13 +92,13 @@ const getInventoryAggValueById = async (query: { department: Department; itemTyp
         where: {
           rawId: Number(query.rawId)
         },
-        orderBy: [{ id: "desc" }],
+        orderBy: [{ id: "asc" }],
       });
       startDate = getDate?.date
     } else {
       throw new Error("No Product Found")
     }
-
+    startDate?.setHours(0, 0, 0, 0)
     const result = await prisma.inventory.aggregate({
       where: {
         rawId: Number(query.rawId),
@@ -140,12 +140,14 @@ const getInventoryAggValueById = async (query: { department: Department; itemTyp
         where: {
           packingMaterialId: Number(query.packingMaterialId)
         },
-        orderBy: [{ id: "desc" }],
+        orderBy: [{ id: "asc" }],
       });
       startDate = getDate?.date
     } else {
       throw new Error("No Product Found")
     }
+
+    startDate?.setHours(0, 0, 0, 0)
     const result = await prisma.pMInventory.aggregate({
       where: {
         packingMaterialId: Number(query.packingMaterialId),

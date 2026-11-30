@@ -9,6 +9,7 @@ import { GenerateVoucherNumber } from "../../../helpars/generateVoucherNumber";
 import prisma from "../../../shared/prisma";
 import AppError from "../../errors/AppError";
 import {
+  ITransfer,
   TMaterialRequest,
   TRAWRequestApproval,
 } from "./InternalTransaction.type";
@@ -17,6 +18,7 @@ import {
   getUnitPriceFromPmInventory,
   getUnitPriceFromProduct,
 } from "../../../helpars/getUnitPrice";
+import status from "http-status";
 
 const createRawRequest = async (payload: TMaterialRequest) => {
   const result = await prisma.$transaction(async (tx) => {
@@ -110,6 +112,7 @@ const getAllRequest = async (voucherTypa: VoucherType) => {
       requestInventories: {
         select: {
           id: true,
+          productId: true,
           fromDepartment: true,
           toDepartment: true,
           requestQty: true,
@@ -413,6 +416,7 @@ const createRequestProduct = async (payload: any) => {
               toDepartment: payload.toDepartment,
               requestQty: item.requestQty,
               status: Status.PENDING,
+              remarks: item.remarks
             },
           });
         }),
@@ -428,7 +432,6 @@ const updateRequestProduct = async (
   requestInventoryId: number,
   payload: { products: any[] },
 ) => {
-  console.log(payload, requestInventoryId);
   const result = await prisma.$transaction(async (tx) => {
     if (Array.isArray(payload.products) && payload.products.length > 0) {
       await Promise.all(
@@ -463,7 +466,7 @@ const updateRequestProduct = async (
   return result;
 };
 
-const approvalProductTransferRequest = async (payload: any) => {
+const approvalProductTransferRequest = async (payload: ITransfer) => {
   const result = await prisma.$transaction(async (tx) => {
     const transactioninfo = await tx.transactionInfo.findUnique({
       where: { id: payload.transactionId },
@@ -471,7 +474,6 @@ const approvalProductTransferRequest = async (payload: any) => {
     if (!transactioninfo) {
       throw new AppError(StatusCodes.NOT_FOUND, "transaction not found");
     }
-
     await tx.transactionInfo.update({
       where: {
         id: transactioninfo.id,
@@ -483,9 +485,13 @@ const approvalProductTransferRequest = async (payload: any) => {
     });
     // update previus record
     if (Array.isArray(payload.products) && payload.products.length > 0) {
+      // if ()
       await Promise.all(
         payload.products.map(async (item: any) => {
-          console.log(item, "item ");
+          const { totalqty } = await getUnitPriceFromProduct(item.id, "PRODUCTION");
+          if (totalqty < item.approvedQty) {
+            throw new AppError(status.NOT_FOUND, "Not enough stock in Production Department")
+          }
           const isexist = await tx.product.findUnique({
             where: {
               id: item.productId,

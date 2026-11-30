@@ -22,7 +22,7 @@ const createProduct = async (payload: TcreateProduct) => {
   const result = await prisma.product.create({
     data: {
       name: payload.name,
-      description: payload.description,
+      description: payload.description || "",
       unitId: payload.unitId,
       subCategoryId: payload.subCategoryId,
       minPrice: payload.minPrice || 0,

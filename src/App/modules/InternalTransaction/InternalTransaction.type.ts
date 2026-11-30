@@ -79,3 +79,23 @@ export interface ICreatePurchasePayload {
   expenseItems: IExpenseItem[];
   items: IRawOrProductItem[];
 }
+export interface ITransferProduct {
+  id: number;
+  productId: number;
+  requestInvetoryId: number;
+  requestInventoryId: number;
+  inventoryId: number;
+}
+
+export interface ITransfer {
+  transactionId: number;
+  id: number;
+  requisitionNo: string;
+  voucherNo: string;
+  date: string;
+  fromDepartment: Department;
+  toDepartment: Department;
+  products: ITransferProduct[];
+  status: "APPROVED";
+  totalQuantity: number;
+}

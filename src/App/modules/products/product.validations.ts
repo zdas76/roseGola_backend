@@ -5,7 +5,7 @@ const CreateProductValidationSchema = z.object({
     name: z.string({ message: "Product name is required" }).trim(),
     description: z.string({
       message: "Product Description is required",
-    }),
+    }).optional(),
     subCategoryId: z.number(),
     minPrice: z.number().optional(),
     color: z.string().optional(),

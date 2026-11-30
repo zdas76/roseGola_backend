@@ -10,6 +10,7 @@ import {
   Status,
   VoucherType,
 } from "../../../generated/prisma/enums";
+import { getUnitPriceFromProduct } from "../../../helpars/getUnitPrice";
 
 const createProduction = async (
   id: number | undefined,
@@ -38,7 +39,6 @@ const createProduction = async (
           "Production record not found",
         );
       }
-
       transactionInfo = await tx.transactionInfo.update({
         where: { id },
         data: {
@@ -68,50 +68,51 @@ const createProduction = async (
         },
       });
     }
-    let existingInvetory;
-    if (payload.productInvetoryId && id) {
-      existingInvetory = await tx.inventory.findUnique({
-        where: {
-          id: payload.productInvetoryId,
-          transactionId: id,
-          productId: payload?.productinfo?.productId,
-        },
-      });
-    }
-    // return "not go bellow"
-    if (existingInvetory) {
-      // যদি রেকর্ড পাওয়া যায় -> Update হবে
-      await tx.inventory.update({
-        where: {
-          id: existingInvetory.id,
-        },
-        data: {
-          productId: payload?.productinfo?.productId,
-          transactionId: transactionInfo.id,
-          date: new Date(payload.date),
-          department: Department.PRODUCTION,
-          quantityAdd: Number(payload?.productinfo?.quantityAdd) || 0,
-          unitPrice: Number(payload?.productinfo?.unitPrice) || 0,
-          debitAmount:
-            (Number(payload?.productinfo?.quantityAdd) || 0) *
-            (Number(payload?.productinfo?.unitPrice) || 0),
-        },
-      });
-    } else {
-      // First hit-এ যখন কোনো রেকর্ড পাওয়া যাবে না -> Create হবে
-      await tx.inventory.create({
-        data: {
-          productId: payload?.productinfo?.productId,
-          transactionId: transactionInfo.id,
-          date: new Date(payload.date),
-          department: Department.PRODUCTION,
-          quantityAdd: Number(payload?.productinfo?.quantityAdd) || 0,
-          unitPrice: Number(payload?.productinfo?.unitPrice) || 0,
-          debitAmount:
-            (Number(payload?.productinfo?.quantityAdd) || 0) *
-            (Number(payload?.productinfo?.unitPrice) || 0),
-        },
-      });
+    if (payload.status !== "COMPLETE") {
+      let existingInvetory;
+
+      if (payload.productInventoryId && id) {
+        existingInvetory = await tx.inventory.findUnique({
+          where: {
+            id: payload.productInventoryId,
+            transactionId: id,
+            productId: payload?.productinfo?.productId,
+          },
+        });
+      }
+
+      if (existingInvetory) {
+        await tx.inventory.update({
+          where: {
+            id: existingInvetory.id,
+          },
+          data: {
+            productId: payload?.productinfo?.productId,
+            transactionId: transactionInfo.id,
+            date: new Date(payload.date),
+            department: Department.PRODUCTION,
+            quantityAdd: Number(payload?.productinfo?.quantityAdd),
+            unitPrice: Number(payload?.productinfo?.unitPrice) || 0,
+            debitAmount:
+              (Number(payload?.productinfo?.quantityAdd) || 0) *
+              (Number(payload?.productinfo?.unitPrice) || 0),
+          },
+        });
+      } else if (payload?.productinfo?.productId) {
+        await tx.inventory.create({
+          data: {
+            productId: payload?.productinfo?.productId,
+            transactionId: transactionInfo.id,
+            date: new Date(payload.date),
+            department: Department.PRODUCTION,
+            quantityAdd: Number(payload?.productinfo?.quantityAdd) || 0,
+            unitPrice: Number(payload?.productinfo?.unitPrice) || 0,
+            debitAmount:
+              (Number(payload?.productinfo?.quantityAdd) || 0) *
+              (Number(payload?.productinfo?.unitPrice) || 0),
+          },
+        });
+      }
     }
     // 2. Add raw materials consumed to inventory
     if (payload?.rawMaterials && payload.rawMaterials.length > 0) {
@@ -136,15 +137,14 @@ const createProduction = async (
             `Raw Material with ID ${item.rawId} not found`,
           );
         }
-
         await tx.inventory.create({
           data: {
             rawId: rawMaterial.id,
             transactionId: transactionInfo.id,
             date: new Date(payload.date),
             department: Department.PRODUCTION,
-            quantityLess: Number(item.quantity) || 0,
-            unitPrice: Number(item.unitPrice) || 0,
+            quantityLess: Number(item.quantity),
+            unitPrice: Number(item.unitPrice),
             creditAmount:
               (Number(item.quantity) || 0) * (Number(item.unitPrice) || 0),
           },
@@ -224,20 +224,9 @@ const createProduction = async (
       }
     }
     // 5. Add Final packed Products
-    if (payload?.products && payload.products.length > 0) {
-      await tx.productioniteminfo.update({
-        where: {
-          transactionId: transactionInfo.id,
-          status: productioniteminfo_status.PENDING,
-        },
-        data: {
-          status: productioniteminfo_status.COMPLETE,
-        },
-      });
-      // await tx.inventory.deleteMany({
-      //   where: { transactionId: transactionInfo.id, productId: { not: null } },
-      // });
+    if (payload.status === "COMPLETE" && payload?.products && payload.products.length > 0) {
       for (const product of payload.products) {
+        // if();
         const isProduct = await tx.product.findFirst({
           where: {
             id: product.productId,
@@ -251,7 +240,6 @@ const createProduction = async (
           );
         }
 
-        // single product theke remove hobe and cartoon add hobe
         await tx.inventory.create({
           data: {
             productId: product?.productId,

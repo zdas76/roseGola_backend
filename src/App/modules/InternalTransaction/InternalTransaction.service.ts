@@ -9,6 +9,7 @@ import { GenerateVoucherNumber } from "../../../helpars/generateVoucherNumber";
 import prisma from "../../../shared/prisma";
 import AppError from "../../errors/AppError";
 import {
+  ITransfer,
   TMaterialRequest,
   TRAWRequestApproval,
 } from "./InternalTransaction.type";
@@ -464,7 +465,7 @@ const updateRequestProduct = async (
   return result;
 };
 
-const approvalProductTransferRequest = async (payload: any) => {
+const approvalProductTransferRequest = async (payload: ITransfer) => {
   const result = await prisma.$transaction(async (tx) => {
     const transactioninfo = await tx.transactionInfo.findUnique({
       where: { id: payload.transactionId },
@@ -484,8 +485,15 @@ const approvalProductTransferRequest = async (payload: any) => {
     });
     // update previus record
     if (Array.isArray(payload.products) && payload.products.length > 0) {
+      // if ()
       await Promise.all(
         payload.products.map(async (item: any) => {
+          const { totalqty } = await getUnitPriceFromProduct(item.id, "PRODUCTION");
+          console.log(totalqty, "totalqty production", item)
+
+          if (totalqty < item.approvedQty) {
+            throw new Error("Not enough stock in Production Department")
+          }
           const isexist = await tx.product.findUnique({
             where: {
               id: item.productId,

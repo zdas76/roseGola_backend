@@ -93,11 +93,20 @@ export const getUnitPriceFromPmInventory = async (
   return { pmUnitPrice, PmintegretedUnitePrice, totalqty };
 };
 
+interface IProductUnitPrice {
+  productIntegretedUnitePrice: number;
+  productUnitPrice: number;
+  totalqty: number;
+}
+
 export const getUnitPriceFromProduct = async (
   prodcutId: number,
   department: Department,
-) => {
-  const isexist = await prisma.product.findFirst({ where: { id: prodcutId } });
+): Promise<IProductUnitPrice> => {
+  const isexist = await prisma.product.findFirst({
+    where: { id: prodcutId },
+  });
+
   if (!isexist) {
     throw new AppError(StatusCodes.NOT_FOUND, "Product not found");
   }
@@ -121,17 +130,30 @@ export const getUnitPriceFromProduct = async (
       department: department,
     },
   });
+
   const totalqty =
     Number(rawtotal._sum.quantityAdd ?? 0) -
     Number(rawtotal._sum.quantityLess ?? 0);
-  const totalamount =
-    Number(rawtotal._sum.debitAmount || 0) -
-    Number(rawtotal._sum.creditAmount || 0);
-  const totalIntegretedamount =
-    Number(rawtotal._sum.integratedDebitAmount || 0) -
-    Number(rawtotal._sum.integratedCreditAmount || 0);
-  const productUnitPrice = totalamount / totalqty;
-  const productIntegretedUnitePrice = totalIntegretedamount / totalqty;
 
-  return { productIntegretedUnitePrice, productUnitPrice, totalqty };
+  const totalamount =
+    Number(rawtotal._sum.debitAmount ?? 0) -
+    Number(rawtotal._sum.creditAmount ?? 0);
+
+  const totalIntegretedamount =
+    Number(rawtotal._sum.integratedDebitAmount ?? 0) -
+    Number(rawtotal._sum.integratedCreditAmount ?? 0);
+
+  const productUnitPrice = totalqty
+    ? totalamount / totalqty
+    : 0;
+
+  const productIntegretedUnitePrice = totalqty
+    ? totalIntegretedamount / totalqty
+    : 0;
+
+  return {
+    productIntegretedUnitePrice,
+    productUnitPrice,
+    totalqty,
+  };
 };

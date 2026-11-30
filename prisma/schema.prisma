@@ -120,7 +120,7 @@ model Party {
 model Product {
   id                       Int                      @id @default(autoincrement())
   name                     String                   @db.VarChar(100)
-  description              String                   @db.VarChar(250)
+  description              String?                  @db.VarChar(250)
   subCategoryId            Int
   minPrice                 Int?
   size                     Int?

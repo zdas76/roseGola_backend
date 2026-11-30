@@ -30,9 +30,11 @@ export const GenerateVoucherNumber = async (type: string): Promise<string> => {
   }
   if (type === "TRANS") {
     const lastVoucher = await prisma.transactionInfo.findFirst({
+      where: { voucherNo: { startsWith: "TRANS" } },
       orderBy: { id: "desc" },
       select: { voucherNo: true },
     });
+    // console.log(lastVoucher, "TRANS")
     voucherNo = lastVoucher?.voucherNo;
   }
 

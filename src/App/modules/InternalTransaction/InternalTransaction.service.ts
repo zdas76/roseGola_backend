@@ -18,6 +18,7 @@ import {
   getUnitPriceFromPmInventory,
   getUnitPriceFromProduct,
 } from "../../../helpars/getUnitPrice";
+import status from "http-status";
 
 const createRawRequest = async (payload: TMaterialRequest) => {
   const result = await prisma.$transaction(async (tx) => {
@@ -430,7 +431,6 @@ const updateRequestProduct = async (
   requestInventoryId: number,
   payload: { products: any[] },
 ) => {
-  console.log(payload, requestInventoryId);
   const result = await prisma.$transaction(async (tx) => {
     if (Array.isArray(payload.products) && payload.products.length > 0) {
       await Promise.all(
@@ -467,32 +467,29 @@ const updateRequestProduct = async (
 
 const approvalProductTransferRequest = async (payload: ITransfer) => {
   const result = await prisma.$transaction(async (tx) => {
-    const transactioninfo = await tx.transactionInfo.findUnique({
-      where: { id: payload.transactionId },
-    });
-    if (!transactioninfo) {
-      throw new AppError(StatusCodes.NOT_FOUND, "transaction not found");
-    }
-
-    await tx.transactionInfo.update({
-      where: {
-        id: transactioninfo.id,
-        voucherType: VoucherType.TRANSFER,
-      },
-      data: {
-        status: TxStatus.CONFIRMED,
-      },
-    });
+    // const transactioninfo = await tx.transactionInfo.findUnique({
+    //   where: { id: payload.transactionId },
+    // });
+    // if (!transactioninfo) {
+    //   throw new AppError(StatusCodes.NOT_FOUND, "transaction not found");
+    // }
+    // await tx.transactionInfo.update({
+    //   where: {
+    //     id: transactioninfo.id,
+    //     voucherType: VoucherType.TRANSFER,
+    //   },
+    //   data: {
+    //     status: TxStatus.CONFIRMED,
+    //   },
+    // });
     // update previus record
     if (Array.isArray(payload.products) && payload.products.length > 0) {
       // if ()
       await Promise.all(
         payload.products.map(async (item: any) => {
           const { totalqty } = await getUnitPriceFromProduct(item.id, "PRODUCTION");
-          console.log(totalqty, "totalqty production", item)
-
           if (totalqty < item.approvedQty) {
-            throw new Error("Not enough stock in Production Department")
+            throw new AppError(status.NOT_FOUND, "Not enough stock in Production Department")
           }
           const isexist = await tx.product.findUnique({
             where: {

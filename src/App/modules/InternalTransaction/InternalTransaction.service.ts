@@ -416,6 +416,7 @@ const createRequestProduct = async (payload: any) => {
               toDepartment: payload.toDepartment,
               requestQty: item.requestQty,
               status: Status.PENDING,
+              remarks: item.remarks
             },
           });
         }),
@@ -467,21 +468,21 @@ const updateRequestProduct = async (
 
 const approvalProductTransferRequest = async (payload: ITransfer) => {
   const result = await prisma.$transaction(async (tx) => {
-    // const transactioninfo = await tx.transactionInfo.findUnique({
-    //   where: { id: payload.transactionId },
-    // });
-    // if (!transactioninfo) {
-    //   throw new AppError(StatusCodes.NOT_FOUND, "transaction not found");
-    // }
-    // await tx.transactionInfo.update({
-    //   where: {
-    //     id: transactioninfo.id,
-    //     voucherType: VoucherType.TRANSFER,
-    //   },
-    //   data: {
-    //     status: TxStatus.CONFIRMED,
-    //   },
-    // });
+    const transactioninfo = await tx.transactionInfo.findUnique({
+      where: { id: payload.transactionId },
+    });
+    if (!transactioninfo) {
+      throw new AppError(StatusCodes.NOT_FOUND, "transaction not found");
+    }
+    await tx.transactionInfo.update({
+      where: {
+        id: transactioninfo.id,
+        voucherType: VoucherType.TRANSFER,
+      },
+      data: {
+        status: TxStatus.CONFIRMED,
+      },
+    });
     // update previus record
     if (Array.isArray(payload.products) && payload.products.length > 0) {
       // if ()

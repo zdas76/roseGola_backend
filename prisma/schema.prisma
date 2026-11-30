@@ -217,6 +217,7 @@ model PurchaseOrderInventory {
   rawId             Int?
   unitPrice         Float             @default(0)
   quantity          Float             @default(0)
+  remarks           String?
   amount            Float?            @default(0)
   status            Status            @default(PENDING)
   createdAt         DateTime          @default(now())
@@ -357,6 +358,7 @@ model RequestInventory {
   rawId             Int?
   packingMaterialId Int?
   transactionId     Int?
+  remarks           String?
   fromDepartment    Department
   toDepartment      Department
   requestQty        Int?

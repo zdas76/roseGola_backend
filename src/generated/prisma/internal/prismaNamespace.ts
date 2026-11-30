@@ -2447,6 +2447,7 @@ export const PurchaseOrderInventoryScalarFieldEnum = {
   rawId: 'rawId',
   unitPrice: 'unitPrice',
   quantity: 'quantity',
+  remarks: 'remarks',
   amount: 'amount',
   status: 'status',
   createdAt: 'createdAt',
@@ -2558,6 +2559,7 @@ export const RequestInventoryScalarFieldEnum = {
   rawId: 'rawId',
   packingMaterialId: 'packingMaterialId',
   transactionId: 'transactionId',
+  remarks: 'remarks',
   fromDepartment: 'fromDepartment',
   toDepartment: 'toDepartment',
   requestQty: 'requestQty',
@@ -2788,6 +2790,13 @@ export const PurchaseOrderInfoOrderByRelevanceFieldEnum = {
 export type PurchaseOrderInfoOrderByRelevanceFieldEnum = (typeof PurchaseOrderInfoOrderByRelevanceFieldEnum)[keyof typeof PurchaseOrderInfoOrderByRelevanceFieldEnum]
 
 
+export const PurchaseOrderInventoryOrderByRelevanceFieldEnum = {
+  remarks: 'remarks'
+} as const
+
+export type PurchaseOrderInventoryOrderByRelevanceFieldEnum = (typeof PurchaseOrderInventoryOrderByRelevanceFieldEnum)[keyof typeof PurchaseOrderInventoryOrderByRelevanceFieldEnum]
+
+
 export const BankAccountOrderByRelevanceFieldEnum = {
   bankName: 'bankName',
   branceName: 'branceName',
@@ -2803,6 +2812,13 @@ export const TransactionInfoOrderByRelevanceFieldEnum = {
 } as const
 
 export type TransactionInfoOrderByRelevanceFieldEnum = (typeof TransactionInfoOrderByRelevanceFieldEnum)[keyof typeof TransactionInfoOrderByRelevanceFieldEnum]
+
+
+export const RequestInventoryOrderByRelevanceFieldEnum = {
+  remarks: 'remarks'
+} as const
+
+export type RequestInventoryOrderByRelevanceFieldEnum = (typeof RequestInventoryOrderByRelevanceFieldEnum)[keyof typeof RequestInventoryOrderByRelevanceFieldEnum]
 
 
 export const JournalOrderByRelevanceFieldEnum = {

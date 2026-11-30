@@ -35,7 +35,6 @@ const createPurchaseOrder = async (payload: CreatePurchaseOrder) => {
         partyId: payload.partyId,
       },
     });
-
     if (payload.inventory?.length) {
       await Promise.all(
         payload.inventory.map(
@@ -46,6 +45,7 @@ const createPurchaseOrder = async (payload: CreatePurchaseOrder) => {
                 productId: item.productId || null,
                 rawId: item.rawId || null,
                 quantity: item.quantity,
+                remarks: item.remarks
               },
             }),
         ),
@@ -164,11 +164,11 @@ const getAllPurchaseOrders = async (
     orderBy:
       paginat.sortBy && paginat.sortOrder
         ? {
-            [paginat.sortBy]: paginat.sortOrder,
-          }
+          [paginat.sortBy]: paginat.sortOrder,
+        }
         : {
-            createdAt: "desc",
-          },
+          createdAt: "desc",
+        },
     include: {
       party: {
         select: {

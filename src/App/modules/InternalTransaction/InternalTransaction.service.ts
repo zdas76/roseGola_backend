@@ -447,7 +447,6 @@ const updateRequestProduct = async (
               "There is no Raw materials",
             );
           }
-
           await tx.requestInventory.update({
             where: {
               id: requestInventoryId,

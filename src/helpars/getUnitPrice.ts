@@ -42,8 +42,9 @@ export const getUnitPriceFromInventory = async (
   const totalIntegretedamount =
     Number(rawtotal._sum.integratedDebitAmount || 0) -
     Number(rawtotal._sum.integratedCreditAmount || 0);
-  const unitPrice = totalamount / totalqty;
-  const integretedUnitePrice = totalIntegretedamount / totalqty;
+  const unitPrice = totalqty > 0 ? totalamount / totalqty : 0;
+  const integretedUnitePrice =
+    totalqty > 0 ? totalIntegretedamount / totalqty : 0;
 
   return { unitPrice, integretedUnitePrice, totalqty };
 };
@@ -87,8 +88,9 @@ export const getUnitPriceFromPmInventory = async (
   const totalIntegretedamount =
     Number(rawtotal._sum.integratedDebitAmount || 0) -
     Number(rawtotal._sum.integratedCreditAmount || 0);
-  const pmUnitPrice = totalamount / totalqty;
-  const PmintegretedUnitePrice = totalIntegretedamount / totalqty;
+  const pmUnitPrice = totalqty > 0 ? totalamount / totalqty : 0;
+  const PmintegretedUnitePrice =
+    totalqty > 0 ? totalIntegretedamount / totalqty : 0;
 
   return { pmUnitPrice, PmintegretedUnitePrice, totalqty };
 };

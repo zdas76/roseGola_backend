@@ -9,7 +9,7 @@ import {
 import { GenerateVoucherNumber } from "../../../helpars/generateVoucherNumber";
 import { getUnitPriceFromInventory, getUnitPriceFromPmInventory, getUnitPriceFromProduct } from "../../../helpars/getUnitPrice";
 import prisma from "../../../shared/prisma";
-import { ICreatePurchasePayload } from "../InternalTransaction/InternalTransaction.type";
+import { ICreatePurchasePayload, IRawOrProductItem } from "../InternalTransaction/InternalTransaction.type";
 import { PurchasePayload, TItems } from "./journal.interface";
 
 //Create Purchase Received Voucher
@@ -42,9 +42,12 @@ const createPurchestReceivedIntoDB = async (payload: ICreatePurchasePayload) => 
     let inventoryData: any = [];
     //step 3: Prepare Inventory Data
     if (payload.itemType === "RAW_MATERIAL") {
+
       await Promise.all(
-        payload.items.map(async (item: any) => {
-          const { integretedUnitePrice } = await getUnitPriceFromInventory(item.rawMaterialId, "RMPM_STORE")
+        payload.items.map(async (item: IRawOrProductItem) => {
+          const integratedUnitPrice = Number(
+            item.integratedUnitPrice ?? item.unitPrice ?? 0,
+          );
           inventoryData.push({
             transactionId: createTransactionInfo.id,
             date: payload.date,
@@ -54,8 +57,8 @@ const createPurchestReceivedIntoDB = async (payload: ICreatePurchasePayload) => 
             quantityAdd: item.quantityAdd,
             discount: item?.discount || 0,
             debitAmount: item.debitAmount,
-            integratedUnitPrice: integretedUnitePrice,
-            integratedDebitAmount: Number((integretedUnitePrice * item.quantityAdd).toFixed(2))
+            integratedUnitPrice: integratedUnitPrice,
+            integratedDebitAmount: Number((integratedUnitPrice * item.quantityAdd).toFixed(2))
           })
         })
       )
@@ -72,7 +75,8 @@ const createPurchestReceivedIntoDB = async (payload: ICreatePurchasePayload) => 
             department: Department.RMPM_STORE,
             debitAmount: item.debitAmount,
             integratedDebitAmount: item.integratedUnitPrice * item.quantityAdd,
-            integratedUnitPrice: item.integratedUnitPrice
+            // integratedUnitPrice: item.integratedUnitPrice
+            integratedUnitPrice: Number(item.integratedUnitPrice ?? item.unitPrice ?? 0)
           });
         }));
     }

@@ -59,6 +59,8 @@ export interface IRawOrProductItem {
   quantityAdd: number;
   unitPrice: number;
   integratedUnitPrice: number;
+  discount?: number;
+  debitAmount?: number;
 }
 
 export interface IExpenseItem {

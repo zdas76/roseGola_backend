@@ -447,7 +447,6 @@ const updateRequestProduct = async (
               "There is no Raw materials",
             );
           }
-
           await tx.requestInventory.update({
             where: {
               id: requestInventoryId,
@@ -488,7 +487,7 @@ const approvalProductTransferRequest = async (payload: ITransfer) => {
       // if ()
       await Promise.all(
         payload.products.map(async (item: any) => {
-          const { totalqty } = await getUnitPriceFromProduct(item.id, "PRODUCTION");
+          const { totalqty } = await getUnitPriceFromProduct(item.productId, "PRODUCTION");
           if (totalqty < item.approvedQty) {
             throw new AppError(status.NOT_FOUND, "Not enough stock in Production Department")
           }
@@ -518,7 +517,7 @@ const approvalProductTransferRequest = async (payload: ITransfer) => {
         payload.products.map(async (item: any) => {
           const { productIntegretedUnitePrice, productUnitPrice, totalqty } =
             await getUnitPriceFromProduct(item.productId, "PRODUCTION");
-          if (totalqty < item.approvalQty) {
+          if (totalqty < item.approvedQty) {
             throw new AppError(
               StatusCodes.BAD_REQUEST,
               "Insufficient stock of raw product",

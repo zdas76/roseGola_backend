@@ -9,6 +9,7 @@ export interface Production {
     productId: number;
     quantityAdd?: number;
     unitPrice?: number;
+    integratedUnitPrice?: number
   };
   rawMaterials?: {
     rawId: number;

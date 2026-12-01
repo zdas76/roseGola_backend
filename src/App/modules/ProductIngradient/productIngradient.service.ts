@@ -284,7 +284,6 @@ const updateProductIngradientById = async (
 };
 
 const deleteIngredient = async (ingredientId: number) => {
-  console.log(ingredientId, "ingredientId");
   const result = await prisma.productionIngradient.delete({
     where: {
       id: ingredientId,

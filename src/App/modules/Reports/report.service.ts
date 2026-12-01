@@ -1,4 +1,4 @@
-import { AccountsItem } from "../../../generated/prisma/client";
+import { AccountsItem, Department } from "../../../generated/prisma/client";
 import prisma from "../../../shared/prisma";
 import AppError from "../../errors/AppError";
 import { StatusCodes } from "http-status-codes";
@@ -244,6 +244,7 @@ const getRawReportById = async (
 const productReport = async (payload: {
   startDate?: string | null;
   endDate?: string | null;
+  department?: Department
 }) => {
   const allProduct = await prisma.product.findMany({
     where: {
@@ -271,6 +272,7 @@ const productReport = async (payload: {
         },
         where: {
           productId: product.id,
+          // department: payload.department,
           date: {
             gte: new Date(startDate),
             lte: new Date(new Date(endDate).setHours(23, 59, 59, 999)),

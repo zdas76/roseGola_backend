@@ -3,7 +3,7 @@ import AppError from "../App/errors/AppError";
 import prisma from "../shared/prisma";
 import { Department, Status } from "../generated/prisma/client";
 
-export const getUnitPriceFromInventory = async (
+export const getUnitPriceFromRawInventory = async (
   rawMaterialId: number,
   department: Department,
 ) => {
@@ -13,7 +13,29 @@ export const getUnitPriceFromInventory = async (
   if (!isexist) {
     throw new AppError(StatusCodes.NOT_FOUND, "raw materials not found");
   }
-
+  let startDate;
+  const getDate = await prisma.inventory.findFirst({
+    where: {
+      rawId: Number(rawMaterialId),
+      isOpening: true,
+      department: department,
+    },
+    orderBy: [{ id: "desc" }],
+  });
+  if (getDate && getDate.date) {
+    startDate = getDate?.date;
+  } else if (!getDate) {
+    const getDate = await prisma.inventory.findFirst({
+      where: {
+        rawId: Number(rawMaterialId),
+        department: department,
+      },
+      orderBy: [{ id: "asc" }],
+    });
+    startDate = getDate?.date
+  } else {
+    throw new Error("No Product Found")
+  }
   const rawtotal = await prisma.inventory.aggregate({
     _sum: {
       quantityAdd: true,
@@ -25,14 +47,14 @@ export const getUnitPriceFromInventory = async (
     },
     where: {
       date: {
-        gte: new Date(isexist.openingDate),
-        lte: new Date(),
+        gte: startDate,
       },
       rawId: rawMaterialId,
       status: Status.ACTIVE,
       department: department,
     },
   });
+
   const totalqty =
     Number(rawtotal._sum.quantityAdd ?? 0) -
     Number(rawtotal._sum.quantityLess ?? 0);
@@ -59,7 +81,29 @@ export const getUnitPriceFromPmInventory = async (
   if (!isexist) {
     throw new AppError(StatusCodes.NOT_FOUND, "packing materials not found");
   }
-
+  let startDate;
+  const getDate = await prisma.inventory.findFirst({
+    where: {
+      rawId: Number(packingMaterialId),
+      isOpening: true,
+      department: department,
+    },
+    orderBy: [{ id: "desc" }],
+  });
+  if (getDate && getDate.date) {
+    startDate = getDate?.date;
+  } else if (!getDate) {
+    const getDate = await prisma.inventory.findFirst({
+      where: {
+        rawId: Number(packingMaterialId),
+        department: department,
+      },
+      orderBy: [{ id: "asc" }],
+    });
+    startDate = getDate?.date
+  } else {
+    throw new Error("No Product Found")
+  }
   const rawtotal = await prisma.pMInventory.aggregate({
     _sum: {
       quantityAdd: true,
@@ -71,8 +115,7 @@ export const getUnitPriceFromPmInventory = async (
     },
     where: {
       date: {
-        gte: new Date(isexist.openingDate),
-        lte: new Date(),
+        gte: startDate,
       },
       packingMaterialId: packingMaterialId,
       status: Status.ACTIVE,
@@ -108,12 +151,33 @@ export const getUnitPriceFromProduct = async (
   const isexist = await prisma.product.findFirst({
     where: { id: prodcutId },
   });
-
   if (!isexist) {
     throw new AppError(StatusCodes.NOT_FOUND, "Product not found");
   }
-
-  const rawtotal = await prisma.inventory.aggregate({
+  let startDate;
+  const getDate = await prisma.inventory.findFirst({
+    where: {
+      rawId: Number(prodcutId),
+      isOpening: true,
+      department: department,
+    },
+    orderBy: [{ id: "desc" }],
+  });
+  if (getDate && getDate.date) {
+    startDate = getDate?.date;
+  } else if (!getDate) {
+    const getDate = await prisma.inventory.findFirst({
+      where: {
+        rawId: Number(prodcutId),
+        department: department,
+      },
+      orderBy: [{ id: "asc" }],
+    });
+    startDate = getDate?.date
+  } else {
+    throw new Error("No Product Found")
+  }
+  const productiUnitInfo = await prisma.inventory.aggregate({
     _sum: {
       quantityAdd: true,
       quantityLess: true,
@@ -124,8 +188,7 @@ export const getUnitPriceFromProduct = async (
     },
     where: {
       date: {
-        gte: new Date(isexist.openingDate),
-        lte: new Date(),
+        gte: startDate,
       },
       productId: prodcutId,
       status: Status.ACTIVE,
@@ -134,16 +197,16 @@ export const getUnitPriceFromProduct = async (
   });
 
   const totalqty =
-    Number(rawtotal._sum.quantityAdd ?? 0) -
-    Number(rawtotal._sum.quantityLess ?? 0);
+    Number(productiUnitInfo._sum.quantityAdd ?? 0) -
+    Number(productiUnitInfo._sum.quantityLess ?? 0);
 
   const totalamount =
-    Number(rawtotal._sum.debitAmount ?? 0) -
-    Number(rawtotal._sum.creditAmount ?? 0);
+    Number(productiUnitInfo._sum.debitAmount ?? 0) -
+    Number(productiUnitInfo._sum.creditAmount ?? 0);
 
   const totalIntegretedamount =
-    Number(rawtotal._sum.integratedDebitAmount ?? 0) -
-    Number(rawtotal._sum.integratedCreditAmount ?? 0);
+    Number(productiUnitInfo._sum.integratedDebitAmount ?? 0) -
+    Number(productiUnitInfo._sum.integratedCreditAmount ?? 0);
 
   const productUnitPrice = totalqty
     ? totalamount / totalqty

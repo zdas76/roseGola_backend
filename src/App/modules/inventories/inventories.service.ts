@@ -22,10 +22,10 @@ const getInventoryById = async (id: number) => {
   });
 };
 
-const getInventoryAggValueById = async (query: { department: Department; itemType: string, productId: number, rawId: number; packingMaterialId: number }) => {
+const getInventoryAggValueById = async (query: { department: Department; itemType: string, productId?: number | undefined, rawId?: number | undefined; packingMaterialId?: number | undefined }) => {
 
   if (query.itemType === "product") {
-    let startDate;
+    let startDate: Date | undefined;
     const getDate = await prisma.inventory.findFirst({
       where: {
         productId: Number(query.productId),
@@ -48,6 +48,10 @@ const getInventoryAggValueById = async (query: { department: Department; itemTyp
     } else {
       throw new Error("No Product Found")
     }
+    if (startDate) {
+      startDate = new Date(startDate);
+      startDate.setHours(0, 0, 0, 0);
+    }
     const result = await prisma.inventory.aggregate({
       where: {
         productId: Number(query.productId),
@@ -66,10 +70,7 @@ const getInventoryAggValueById = async (query: { department: Department; itemTyp
       },
     });
     // const netQuantity = Number(result._sum.quantityAdd!) - Number(result._sum.quantityLess!);
-    const netQuantity = Math.max(
-      0,
-      Number(result._sum.quantityAdd!) - Number(result._sum.quantityLess!)
-    );
+    const netQuantity = Number(result._sum.quantityAdd!) - Number(result._sum.quantityLess!)
     const netAmount = Number(result._sum.debitAmount!) - Number(result._sum.creditAmount!);
     const netIntegratedAmount = Number((Number(result._sum.integratedDebitAmount!) - Number(result._sum.integratedCreditAmount!)).toFixed(2));
     // console.log(netAmount)
@@ -78,7 +79,7 @@ const getInventoryAggValueById = async (query: { department: Department; itemTyp
   }
 
   if (query.itemType === "raw") {
-    let startDate;
+    let startDate: Date | undefined;
     const getDate = await prisma.inventory.findFirst({
       where: {
         rawId: Number(query.rawId),
@@ -100,6 +101,10 @@ const getInventoryAggValueById = async (query: { department: Department; itemTyp
       startDate = getDate?.date
     } else {
       throw new Error("No Product Found")
+    }
+    if (startDate) {
+      startDate = new Date(startDate);
+      startDate.setHours(0, 0, 0, 0);
     }
     const result = await prisma.inventory.aggregate({
       where: {
@@ -128,7 +133,7 @@ const getInventoryAggValueById = async (query: { department: Department; itemTyp
     return { netQuantity, netAmount, netIntegratedAmount };
   }
   if (query.itemType === "pmmaterial") {
-    let startDate;
+    let startDate: Date | undefined;
     const getDate = await prisma.pMInventory.findFirst({
       where: {
         packingMaterialId: Number(query.packingMaterialId),
@@ -151,6 +156,10 @@ const getInventoryAggValueById = async (query: { department: Department; itemTyp
     } else {
       throw new Error("No Product Found")
     }
+    if (startDate) {
+      startDate = new Date(startDate);
+      startDate.setHours(0, 0, 0, 0);
+    }
 
     const result = await prisma.pMInventory.aggregate({
       where: {
@@ -169,11 +178,9 @@ const getInventoryAggValueById = async (query: { department: Department; itemTyp
         integratedCreditAmount: true,
       },
     });
+
     // const netQuantity = Number(result._sum.quantityAdd!) - Number(result._sum.quantityLess!);
-    const netQuantity = Math.max(
-      0,
-      Number(result._sum.quantityAdd!) - Number(result._sum.quantityLess!)
-    );
+    const netQuantity = Number(result._sum.quantityAdd!) - Number(result._sum.quantityLess!)
     const netAmount = Number(result._sum.debitAmount!) - Number(result._sum.creditAmount!);
     const netIntegratedAmount = Number(result._sum.integratedDebitAmount!) - Number(result._sum.integratedCreditAmount!)
 

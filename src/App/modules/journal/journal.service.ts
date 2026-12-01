@@ -7,13 +7,14 @@ import {
   VoucherType,
 } from "../../../generated/prisma/client";
 import { GenerateVoucherNumber } from "../../../helpars/generateVoucherNumber";
-import { getUnitPriceFromInventory, getUnitPriceFromPmInventory, getUnitPriceFromProduct } from "../../../helpars/getUnitPrice";
+import { getUnitPriceFromRawInventory, getUnitPriceFromPmInventory, getUnitPriceFromProduct } from "../../../helpars/getUnitPrice";
 import prisma from "../../../shared/prisma";
 import { ICreatePurchasePayload, IRawOrProductItem } from "../InternalTransaction/InternalTransaction.type";
 import { PurchasePayload, TItems } from "./journal.interface";
 
 //Create Purchase Received Voucher
 const createPurchestReceivedIntoDB = async (payload: ICreatePurchasePayload) => {
+  // console.log(payload, "purchase")
   const createPurchestVoucher = await prisma.$transaction(async (tx) => {
     const partyExists = await tx.party.findUnique({
       where: { id: payload.partyOrcustomerId },

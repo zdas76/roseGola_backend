@@ -10,7 +10,8 @@ import {
   Status,
   VoucherType,
 } from "../../../generated/prisma/enums";
-import { getUnitPriceFromProduct } from "../../../helpars/getUnitPrice";
+import { getUnitPriceFromRawInventory, getUnitPriceFromProduct } from "../../../helpars/getUnitPrice";
+import status from "http-status";
 
 const createProduction = async (
   id: number | undefined,
@@ -92,6 +93,8 @@ const createProduction = async (
             date: new Date(payload.date),
             department: Department.PRODUCTION,
             quantityAdd: Number(payload?.productinfo?.quantityAdd),
+            integratedUnitPrice: payload.productinfo.integratedUnitPrice,
+            integratedDebitAmount: Number(payload?.productinfo?.quantityAdd) * Number(payload.productinfo.integratedUnitPrice),
             unitPrice: Number(payload?.productinfo?.unitPrice) || 0,
             debitAmount:
               (Number(payload?.productinfo?.quantityAdd) || 0) *
@@ -110,6 +113,8 @@ const createProduction = async (
             debitAmount:
               (Number(payload?.productinfo?.quantityAdd) || 0) *
               (Number(payload?.productinfo?.unitPrice) || 0),
+            integratedUnitPrice: payload.productinfo.integratedUnitPrice,
+            integratedDebitAmount: Number(payload?.productinfo?.quantityAdd) * Number(payload.productinfo.integratedUnitPrice),
           },
         });
       }
@@ -137,6 +142,11 @@ const createProduction = async (
             `Raw Material with ID ${item.rawId} not found`,
           );
         }
+        const { unitPrice, integretedUnitePrice, totalqty } = await getUnitPriceFromRawInventory(rawMaterial.id, "PRODUCTION")
+        // return user if quantity not in stock
+        if (totalqty < item.quantity) {
+          throw new AppError(status.NOT_FOUND, `Not Enough ${rawMaterial.name} in stock`)
+        }
         await tx.inventory.create({
           data: {
             rawId: rawMaterial.id,
@@ -144,9 +154,11 @@ const createProduction = async (
             date: new Date(payload.date),
             department: Department.PRODUCTION,
             quantityLess: Number(item.quantity),
-            unitPrice: Number(item.unitPrice),
+            unitPrice: Number(unitPrice),
             creditAmount:
-              (Number(item.quantity) || 0) * (Number(item.unitPrice) || 0),
+              (Number(item.quantity) || 0) * (Number(unitPrice) || 0),
+            integratedUnitPrice: integretedUnitePrice,
+            integratedCreditAmount: Number(item.quantity) * integretedUnitePrice
           },
         });
       }
@@ -239,6 +251,7 @@ const createProduction = async (
             `Packing Material Item with ID not found`,
           );
         }
+        const { productIntegretedUnitePrice, productUnitPrice, totalqty } = await getUnitPriceFromProduct(product.productId, "PRODUCTION")
 
         await tx.inventory.create({
           data: {
@@ -255,6 +268,9 @@ const createProduction = async (
             creditAmount:
               Number(product.unitPrice) * (Number(product.quantityLess) || 0) ||
               null,
+            integratedUnitPrice: productIntegretedUnitePrice || 0,
+            integratedDebitAmount: Number(product.quantityAdd || 0) * productIntegretedUnitePrice || 0,
+            integratedCreditAmount: Number(product.quantityLess || 0) * productIntegretedUnitePrice || 0,
           },
         });
       }

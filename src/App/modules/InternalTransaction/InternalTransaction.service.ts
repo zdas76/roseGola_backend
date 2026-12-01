@@ -14,7 +14,7 @@ import {
   TRAWRequestApproval,
 } from "./InternalTransaction.type";
 import {
-  getUnitPriceFromInventory,
+  getUnitPriceFromRawInventory,
   getUnitPriceFromPmInventory,
   getUnitPriceFromProduct,
 } from "../../../helpars/getUnitPrice";
@@ -112,7 +112,9 @@ const getAllRequest = async (voucherTypa: VoucherType) => {
       requestInventories: {
         select: {
           id: true,
+          rawId: true,
           productId: true,
+          packingMaterialId: true,
           fromDepartment: true,
           toDepartment: true,
           requestQty: true,
@@ -335,7 +337,8 @@ const approvalRawRequest = async (payload: TRAWRequestApproval) => {
           }
 
           const { integretedUnitePrice, unitPrice, totalqty } =
-            await getUnitPriceFromInventory(item.rawMaterialId, "RMPM_STORE");
+            await getUnitPriceFromRawInventory(item.rawMaterialId, "RMPM_STORE");
+
           if (totalqty < item.approvedQty) {
             throw new AppError(
               StatusCodes.BAD_REQUEST,
@@ -517,6 +520,8 @@ const approvalProductTransferRequest = async (payload: ITransfer) => {
         payload.products.map(async (item: any) => {
           const { productIntegretedUnitePrice, productUnitPrice, totalqty } =
             await getUnitPriceFromProduct(item.productId, "PRODUCTION");
+
+
           if (totalqty < item.approvedQty) {
             throw new AppError(
               StatusCodes.BAD_REQUEST,
@@ -532,6 +537,7 @@ const approvalProductTransferRequest = async (payload: ITransfer) => {
               department: Department.PRODUCTION,
               quantityLess: item?.approvedQty,
               creditAmount: item.approvedQty * productUnitPrice,
+
               integratedUnitPrice: productIntegretedUnitePrice,
               integratedCreditAmount:
                 item.approvedQty * productIntegretedUnitePrice,

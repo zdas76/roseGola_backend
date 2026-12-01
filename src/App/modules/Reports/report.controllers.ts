@@ -4,6 +4,7 @@ import { ReportService } from "./report.service";
 import sendResponse from "../../../shared/sendResponse";
 import { StatusCodes } from "http-status-codes";
 import { Query } from "mysql2";
+import { Department } from "../../../generated/prisma/enums";
 
 const ladgerReport = catchAsync(async (req: Request, res: Response) => {
   const accountsItemId = Number(req.query.accountsItemId);
@@ -90,10 +91,12 @@ const rawReportById = catchAsync(async (req: Request, res: Response) => {
 const productReport = catchAsync(async (req: Request, res: Response) => {
   const startDate = req.query.startDate ? String(req.query.startDate) : null;
   const endDate = req.query.endDate ? String(req.query.endDate) : null;
+  const department = req.query.department as Department
 
   const result = await ReportService.productReport({
     startDate,
     endDate,
+    department
   });
 
   sendResponse(res, {

@@ -144,8 +144,9 @@ const createProduction = async (
         }
         const { unitPrice, integretedUnitePrice, totalqty } = await getUnitPriceFromRawInventory(rawMaterial.id, "PRODUCTION")
         // return user if quantity not in stock
+        // console.log("total qty=", totalqty, "item qty", item.quantity)
         if (totalqty < item.quantity) {
-          throw new AppError(status.NOT_FOUND, `Not Enough ${rawMaterial.name} in stock`)
+          throw new AppError(status.NOT_FOUND, `Not Enough {${rawMaterial.name}} in stock`)
         }
         await tx.inventory.create({
           data: {

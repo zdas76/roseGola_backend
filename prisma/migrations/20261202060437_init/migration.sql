@@ -65,7 +65,7 @@ CREATE TABLE `user` (
     `name` VARCHAR(50) NOT NULL,
     `phone` VARCHAR(14) NOT NULL,
     `role` ENUM('SUPER_ADMIN', 'ADMIN', 'USER') NOT NULL DEFAULT 'USER',
-    `status` ENUM('ACTIVE', 'DELETED', 'PUSH', 'BLOCK', 'PENDING') NOT NULL DEFAULT 'ACTIVE',
+    `status` ENUM('ACTIVE', 'PUSH', 'BLOCK', 'PENDING', 'DELETED') NOT NULL DEFAULT 'ACTIVE',
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
 
@@ -85,7 +85,7 @@ CREATE TABLE `employees` (
     `photo` VARCHAR(191) NULL,
     `address` VARCHAR(191) NOT NULL,
     `mobile` VARCHAR(14) NOT NULL,
-    `status` ENUM('ACTIVE', 'DELETED', 'PUSH', 'BLOCK', 'PENDING') NOT NULL DEFAULT 'ACTIVE',
+    `status` ENUM('ACTIVE', 'PUSH', 'BLOCK', 'PENDING', 'DELETED') NOT NULL DEFAULT 'ACTIVE',
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
 
@@ -114,7 +114,7 @@ CREATE TABLE `parties` (
 CREATE TABLE `products` (
     `id` INTEGER NOT NULL AUTO_INCREMENT,
     `name` VARCHAR(100) NOT NULL,
-    `description` VARCHAR(250) NOT NULL,
+    `description` VARCHAR(250) NULL,
     `subCategoryId` INTEGER NOT NULL,
     `minPrice` INTEGER NULL,
     `size` INTEGER NULL,
@@ -125,7 +125,7 @@ CREATE TABLE `products` (
     `openingDate` DATETIME(3) NOT NULL,
     `openingAmount` DOUBLE NOT NULL,
     `isDeleted` BOOLEAN NOT NULL DEFAULT false,
-    `status` ENUM('ACTIVE', 'DELETED', 'PUSH', 'BLOCK', 'PENDING') NOT NULL DEFAULT 'ACTIVE',
+    `status` ENUM('ACTIVE', 'PUSH', 'BLOCK', 'PENDING', 'DELETED') NOT NULL DEFAULT 'ACTIVE',
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updateAt` DATETIME(3) NOT NULL,
 
@@ -146,7 +146,7 @@ CREATE TABLE `raw_materials` (
     `alertQuantity` INTEGER NOT NULL DEFAULT 0,
     `unitPrice` DOUBLE NOT NULL,
     `isDeleted` BOOLEAN NOT NULL DEFAULT false,
-    `status` ENUM('ACTIVE', 'DELETED', 'PUSH', 'BLOCK', 'PENDING') NOT NULL DEFAULT 'ACTIVE',
+    `status` ENUM('ACTIVE', 'PUSH', 'BLOCK', 'PENDING', 'DELETED') NOT NULL DEFAULT 'ACTIVE',
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updateAt` DATETIME(3) NOT NULL,
 
@@ -166,7 +166,7 @@ CREATE TABLE `packing_materials` (
     `openingAmount` DOUBLE NOT NULL,
     `unitPrice` DOUBLE NOT NULL,
     `isDeleted` BOOLEAN NOT NULL DEFAULT false,
-    `status` ENUM('ACTIVE', 'DELETED', 'PUSH', 'BLOCK', 'PENDING') NOT NULL DEFAULT 'ACTIVE',
+    `status` ENUM('ACTIVE', 'PUSH', 'BLOCK', 'PENDING', 'DELETED') NOT NULL DEFAULT 'ACTIVE',
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updateAt` DATETIME(3) NOT NULL,
 
@@ -180,7 +180,7 @@ CREATE TABLE `purchase_order_info` (
     `orderNo` VARCHAR(191) NOT NULL,
     `date` DATETIME(3) NULL DEFAULT CURRENT_TIMESTAMP(3),
     `partyId` INTEGER NULL,
-    `status` ENUM('ACTIVE', 'DELETED', 'PUSH', 'BLOCK', 'PENDING') NOT NULL DEFAULT 'PENDING',
+    `status` ENUM('ACTIVE', 'PUSH', 'BLOCK', 'PENDING', 'DELETED') NOT NULL DEFAULT 'PENDING',
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
 
@@ -198,8 +198,9 @@ CREATE TABLE `purchase_order_inventory` (
     `rawId` INTEGER NULL,
     `unitPrice` DOUBLE NOT NULL DEFAULT 0,
     `quantity` DOUBLE NOT NULL DEFAULT 0,
+    `remarks` VARCHAR(191) NULL,
     `amount` DOUBLE NULL DEFAULT 0,
-    `status` ENUM('ACTIVE', 'DELETED', 'PUSH', 'BLOCK', 'PENDING') NOT NULL DEFAULT 'PENDING',
+    `status` ENUM('ACTIVE', 'PUSH', 'BLOCK', 'PENDING', 'DELETED') NOT NULL DEFAULT 'PENDING',
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
     `packingMaterialId` INTEGER NULL,
@@ -218,7 +219,7 @@ CREATE TABLE `bank_accounts` (
     `bankName` VARCHAR(191) NOT NULL,
     `branceName` VARCHAR(191) NULL,
     `accountNumber` VARCHAR(191) NOT NULL,
-    `status` ENUM('ACTIVE', 'DELETED', 'PUSH', 'BLOCK', 'PENDING') NOT NULL DEFAULT 'ACTIVE',
+    `status` ENUM('ACTIVE', 'PUSH', 'BLOCK', 'PENDING', 'DELETED') NOT NULL DEFAULT 'ACTIVE',
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
 
@@ -250,25 +251,23 @@ CREATE TABLE `inventories` (
     `productId` INTEGER NULL,
     `rawId` INTEGER NULL,
     `transactionId` INTEGER NULL,
-    `department` ENUM('PURCHASE', 'PRODUCTION', 'RM_STORE', 'MP_STORE', 'FG_STORE') NOT NULL,
-    `unitPrice` DOUBLE NOT NULL DEFAULT 0,
-    `integratedUnitPrice` DOUBLE NOT NULL DEFAULT 0,
-    `quantityAdd` DOUBLE NULL DEFAULT 0,
-    `quantityLess` DOUBLE NULL DEFAULT 0,
-    `discount` DOUBLE NULL DEFAULT 0,
-    `debitAmount` DOUBLE NULL DEFAULT 0,
-    `creditAmount` DOUBLE NULL DEFAULT 0,
-    `integratedDebitAmount` DOUBLE NULL DEFAULT 0,
-    `integratedCreditAmount` DOUBLE NULL DEFAULT 0,
+    `department` ENUM('PRODUCTION', 'RMPM_STORE', 'FG_STORE') NOT NULL,
+    `unitPrice` DECIMAL(18, 2) NOT NULL DEFAULT 0,
+    `integratedUnitPrice` DECIMAL(18, 2) NOT NULL DEFAULT 0,
+    `quantityAdd` DECIMAL(18, 2) NULL DEFAULT 0,
+    `quantityLess` DECIMAL(18, 2) NULL DEFAULT 0,
+    `discount` DECIMAL(18, 2) NULL DEFAULT 0,
+    `debitAmount` DECIMAL(18, 2) NULL DEFAULT 0,
+    `creditAmount` DECIMAL(18, 2) NULL DEFAULT 0,
+    `integratedDebitAmount` DECIMAL(18, 2) NULL DEFAULT 0,
+    `integratedCreditAmount` DECIMAL(18, 2) NULL DEFAULT 0,
     `isOpening` BOOLEAN NOT NULL DEFAULT false,
-    `status` ENUM('ACTIVE', 'DELETED', 'PUSH', 'BLOCK', 'PENDING') NOT NULL DEFAULT 'PENDING',
+    `status` ENUM('ACTIVE', 'PUSH', 'BLOCK', 'PENDING', 'DELETED') NOT NULL DEFAULT 'ACTIVE',
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
-    `packingMaterialId` INTEGER NULL,
 
     INDEX `inventories_productId_transactionId_idx`(`productId`, `transactionId`),
     INDEX `inventories_rawId_idx`(`rawId`),
-    INDEX `inventories_packingMaterialId_fkey`(`packingMaterialId`),
     INDEX `inventories_transactionId_fkey`(`transactionId`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -279,24 +278,20 @@ CREATE TABLE `pm_inventories` (
     `date` DATETIME(3) NOT NULL,
     `packingMaterialId` INTEGER NOT NULL,
     `transactionId` INTEGER NULL,
-    `department` ENUM('PURCHASE', 'PRODUCTION', 'RM_STORE', 'MP_STORE', 'FG_STORE') NOT NULL,
-    `perUnitQty` DOUBLE NULL DEFAULT 0,
-    `perUnitCost` DOUBLE NULL DEFAULT 0,
-    `unitPrice` DOUBLE NOT NULL DEFAULT 0,
-    `integratedUnitPrice` DOUBLE NOT NULL DEFAULT 0,
-    `quantityAdd` DOUBLE NULL DEFAULT 0,
-    `quantityLess` DOUBLE NULL DEFAULT 0,
-    `discount` DOUBLE NULL DEFAULT 0,
-    `debitAmount` DOUBLE NULL DEFAULT 0,
-    `creditAmount` DOUBLE NULL DEFAULT 0,
-    `integratedDebitAmount` DOUBLE NULL DEFAULT 0,
-    `integratedCreditAmount` DOUBLE NULL DEFAULT 0,
-<<<<<<<< HEAD:prisma/migrations/20261122081913_init/migration.sql
+    `department` ENUM('PRODUCTION', 'RMPM_STORE', 'FG_STORE') NOT NULL,
+    `perUnitQty` DECIMAL(18, 2) NULL DEFAULT 0,
+    `perUnitCost` DECIMAL(18, 2) NULL DEFAULT 0,
+    `unitPrice` DECIMAL(18, 2) NOT NULL DEFAULT 0,
+    `integratedUnitPrice` DECIMAL(18, 2) NOT NULL DEFAULT 0,
+    `quantityAdd` DECIMAL(18, 2) NULL DEFAULT 0,
+    `quantityLess` DECIMAL(18, 2) NULL DEFAULT 0,
+    `discount` DECIMAL(18, 2) NULL DEFAULT 0,
+    `debitAmount` DECIMAL(18, 2) NULL DEFAULT 0,
+    `creditAmount` DECIMAL(18, 2) NULL DEFAULT 0,
+    `integratedDebitAmount` DECIMAL(18, 2) NULL DEFAULT 0,
+    `integratedCreditAmount` DECIMAL(18, 2) NULL DEFAULT 0,
     `isOpening` BOOLEAN NOT NULL DEFAULT false,
-========
-    `isOpening` INTEGER NOT NULL DEFAULT 0,
->>>>>>>> main:prisma/migrations/0_init/migration.sql
-    `status` ENUM('ACTIVE', 'DELETED', 'PUSH', 'BLOCK', 'PENDING') NOT NULL DEFAULT 'PENDING',
+    `status` ENUM('ACTIVE', 'PUSH', 'BLOCK', 'PENDING', 'DELETED') NOT NULL DEFAULT 'ACTIVE',
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
 
@@ -310,14 +305,10 @@ CREATE TABLE `transaction_info` (
     `id` INTEGER NOT NULL AUTO_INCREMENT,
     `voucherNo` VARCHAR(191) NOT NULL,
     `invoiceNo` VARCHAR(191) NULL,
-    `status` ENUM('PARTIAL', 'PAID', 'DUE', 'PENDING', 'CONFIRMED') NULL DEFAULT 'DUE',
-    `date` DATETIME(3) NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `status` ENUM('PARTIAL', 'PAID', 'DUE', 'PENDING', 'CONFIRMED') NOT NULL DEFAULT 'CONFIRMED',
+    `date` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `partyId` INTEGER NULL,
-<<<<<<<< HEAD:prisma/migrations/20261122081913_init/migration.sql
     `voucherType` ENUM('SALES', 'PURCHASE', 'RECEIVED', 'PAYMENT', 'JOURNAL', 'CONTRA', 'PRODUCTION', 'REQUISITION', 'TRANSFER', 'REQUEST') NOT NULL,
-========
-    `voucherType` ENUM('SALES', 'PURCHASE', 'RECEIVED', 'PAYMENT', 'JOURNAL', 'CONTRA', 'PRODUCTION', 'REQUISITION', 'FINISH_GOODS') NOT NULL,
->>>>>>>> main:prisma/migrations/0_init/migration.sql
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
 
@@ -328,20 +319,36 @@ CREATE TABLE `transaction_info` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
+CREATE TABLE `request_inventory` (
+    `id` INTEGER NOT NULL AUTO_INCREMENT,
+    `date` DATETIME(3) NOT NULL,
+    `productId` INTEGER NULL,
+    `rawId` INTEGER NULL,
+    `packingMaterialId` INTEGER NULL,
+    `transactionId` INTEGER NULL,
+    `remarks` VARCHAR(191) NULL,
+    `fromDepartment` ENUM('PRODUCTION', 'RMPM_STORE', 'FG_STORE') NOT NULL,
+    `toDepartment` ENUM('PRODUCTION', 'RMPM_STORE', 'FG_STORE') NOT NULL,
+    `requestQty` INTEGER NULL,
+    `approvalQty` INTEGER NULL,
+    `status` ENUM('ACTIVE', 'PUSH', 'BLOCK', 'PENDING', 'DELETED') NOT NULL DEFAULT 'ACTIVE',
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
 CREATE TABLE `journals` (
     `id` INTEGER NOT NULL AUTO_INCREMENT,
     `transectionId` INTEGER NULL,
     `accountsItemId` INTEGER NULL,
     `date` DATE NOT NULL,
-<<<<<<<< HEAD:prisma/migrations/20261122081913_init/migration.sql
     `checkOrRTGS` VARCHAR(191) NULL,
-========
-    `checkOrRTGS` DOUBLE NULL DEFAULT 0,
->>>>>>>> main:prisma/migrations/0_init/migration.sql
-    `creditAmount` DOUBLE NULL DEFAULT 0,
-    `debitAmount` DOUBLE NULL DEFAULT 0,
-    `integratedDebitAmount` DOUBLE NULL DEFAULT 0,
-    `integratedCreditAmount` DOUBLE NULL DEFAULT 0,
+    `creditAmount` DECIMAL(18, 2) NULL DEFAULT 0,
+    `debitAmount` DECIMAL(18, 2) NULL DEFAULT 0,
+    `integratedDebitAmount` DECIMAL(18, 2) NULL DEFAULT 0,
+    `integratedCreditAmount` DECIMAL(18, 2) NULL DEFAULT 0,
     `narration` VARCHAR(191) NULL,
     `isClosing` BOOLEAN NOT NULL DEFAULT false,
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
@@ -407,9 +414,9 @@ CREATE TABLE `production_expences_inventory` (
     `date` DATETIME(3) NOT NULL,
     `proExpencesItemId` INTEGER NOT NULL,
     `transectionId` INTEGER NULL,
-    `unitRate` DOUBLE NOT NULL DEFAULT 0,
-    `expDuration` DOUBLE NOT NULL DEFAULT 0,
-    `amount` DOUBLE NOT NULL DEFAULT 0,
+    `unitRate` DECIMAL(18, 2) NOT NULL DEFAULT 0,
+    `expDuration` DECIMAL(18, 2) NOT NULL DEFAULT 0,
+    `amount` DECIMAL(18, 2) NOT NULL DEFAULT 0,
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
 
@@ -419,14 +426,10 @@ CREATE TABLE `production_expences_inventory` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-<<<<<<<< HEAD:prisma/migrations/20261122081913_init/migration.sql
 CREATE TABLE `Productionexpenseitem` (
-========
-CREATE TABLE `productionexpenseitem` (
->>>>>>>> main:prisma/migrations/0_init/migration.sql
     `id` INTEGER NOT NULL AUTO_INCREMENT,
     `expItemName` VARCHAR(191) NOT NULL,
-    `unitRate` DOUBLE NOT NULL DEFAULT 0,
+    `unitRate` DECIMAL(18, 2) NOT NULL DEFAULT 0,
     `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` DATETIME(3) NOT NULL,
 
@@ -434,11 +437,7 @@ CREATE TABLE `productionexpenseitem` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-<<<<<<<< HEAD:prisma/migrations/20261122081913_init/migration.sql
 CREATE TABLE `Productioniteminfo` (
-========
-CREATE TABLE `productioniteminfo` (
->>>>>>>> main:prisma/migrations/0_init/migration.sql
     `id` INTEGER NOT NULL AUTO_INCREMENT,
     `transactionId` INTEGER NOT NULL,
     `productId` INTEGER NOT NULL,
@@ -493,9 +492,6 @@ ALTER TABLE `bank_transactions` ADD CONSTRAINT `bank_transactions_bankAccountId_
 ALTER TABLE `bank_transactions` ADD CONSTRAINT `bank_transactions_transectionId_fkey` FOREIGN KEY (`transectionId`) REFERENCES `transaction_info`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `inventories` ADD CONSTRAINT `inventories_packingMaterialId_fkey` FOREIGN KEY (`packingMaterialId`) REFERENCES `packing_materials`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
 ALTER TABLE `inventories` ADD CONSTRAINT `inventories_productId_fkey` FOREIGN KEY (`productId`) REFERENCES `products`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
@@ -514,59 +510,49 @@ ALTER TABLE `pm_inventories` ADD CONSTRAINT `pm_inventories_transactionId_fkey` 
 ALTER TABLE `transaction_info` ADD CONSTRAINT `transaction_info_partyId_fkey` FOREIGN KEY (`partyId`) REFERENCES `parties`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE `request_inventory` ADD CONSTRAINT `request_inventory_packingMaterialId_fkey` FOREIGN KEY (`packingMaterialId`) REFERENCES `packing_materials`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `request_inventory` ADD CONSTRAINT `request_inventory_productId_fkey` FOREIGN KEY (`productId`) REFERENCES `products`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `request_inventory` ADD CONSTRAINT `request_inventory_rawId_fkey` FOREIGN KEY (`rawId`) REFERENCES `raw_materials`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `request_inventory` ADD CONSTRAINT `request_inventory_transactionId_fkey` FOREIGN KEY (`transactionId`) REFERENCES `transaction_info`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE `journals` ADD CONSTRAINT `journals_accountsItemId_fkey` FOREIGN KEY (`accountsItemId`) REFERENCES `account_items`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
-<<<<<<<< HEAD:prisma/migrations/20261122081913_init/migration.sql
-========
 
 -- AddForeignKey
 ALTER TABLE `journals` ADD CONSTRAINT `journals_transectionId_fkey` FOREIGN KEY (`transectionId`) REFERENCES `transaction_info`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
->>>>>>>> main:prisma/migrations/0_init/migration.sql
-
--- AddForeignKey
-ALTER TABLE `journals` ADD CONSTRAINT `journals_transectionId_fkey` FOREIGN KEY (`transectionId`) REFERENCES `transaction_info`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE `ingredientRawMaterials` ADD CONSTRAINT `ingredientRawMaterials_productionIngradientId_fkey` FOREIGN KEY (`productionIngradientId`) REFERENCES `product_ingradients`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `ingredientRawMaterials` ADD CONSTRAINT `ingredientRawMaterials_rawId_fkey` FOREIGN KEY (`rawId`) REFERENCES `raw_materials`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE `ingredientRawMaterials` ADD CONSTRAINT `ingredientRawMaterials_productionIngradientId_fkey` FOREIGN KEY (`productionIngradientId`) REFERENCES `product_ingradients`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE `production_packing_materials` ADD CONSTRAINT `production_packing_materials_packingMaterialId_fkey` FOREIGN KEY (`packingMaterialId`) REFERENCES `packing_materials`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `production_packing_materials` ADD CONSTRAINT `production_packing_materials_productionIngradientId_fkey` FOREIGN KEY (`productionIngradientId`) REFERENCES `product_ingradients`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `production_packing_materials` ADD CONSTRAINT `production_packing_materials_productionIngradientId_fkey` FOREIGN KEY (`productionIngradientId`) REFERENCES `product_ingradients`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-<<<<<<<< HEAD:prisma/migrations/20261122081913_init/migration.sql
 ALTER TABLE `ingredient_expnese` ADD CONSTRAINT `ingredient_expnese_productionExpenssItemId_fkey` FOREIGN KEY (`productionExpenssItemId`) REFERENCES `Productionexpenseitem`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-========
-ALTER TABLE `ingredient_expnese` ADD CONSTRAINT `ingredient_expnese_productionExpenssItemId_fkey` FOREIGN KEY (`productionExpenssItemId`) REFERENCES `productionexpenseitem`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
->>>>>>>> main:prisma/migrations/0_init/migration.sql
 
 -- AddForeignKey
 ALTER TABLE `ingredient_expnese` ADD CONSTRAINT `ingredient_expnese_productionIngradientId_fkey` FOREIGN KEY (`productionIngradientId`) REFERENCES `product_ingradients`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-<<<<<<<< HEAD:prisma/migrations/20261122081913_init/migration.sql
 ALTER TABLE `production_expences_inventory` ADD CONSTRAINT `production_expences_inventory_proExpencesItemId_fkey` FOREIGN KEY (`proExpencesItemId`) REFERENCES `Productionexpenseitem`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-========
-ALTER TABLE `production_expences_inventory` ADD CONSTRAINT `production_expences_inventory_proExpencesItemId_fkey` FOREIGN KEY (`proExpencesItemId`) REFERENCES `productionexpenseitem`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
->>>>>>>> main:prisma/migrations/0_init/migration.sql
 
 -- AddForeignKey
 ALTER TABLE `production_expences_inventory` ADD CONSTRAINT `production_expences_inventory_transectionId_fkey` FOREIGN KEY (`transectionId`) REFERENCES `transaction_info`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
-<<<<<<<< HEAD:prisma/migrations/20261122081913_init/migration.sql
 ALTER TABLE `Productioniteminfo` ADD CONSTRAINT `ProductionItemInfo_productId_fkey` FOREIGN KEY (`productId`) REFERENCES `products`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `Productioniteminfo` ADD CONSTRAINT `ProductionItemInfo_transactionId_fkey` FOREIGN KEY (`transactionId`) REFERENCES `transaction_info`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-========
-ALTER TABLE `productioniteminfo` ADD CONSTRAINT `ProductionItemInfo_productId_fkey` FOREIGN KEY (`productId`) REFERENCES `products`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE `productioniteminfo` ADD CONSTRAINT `ProductionItemInfo_transactionId_fkey` FOREIGN KEY (`transactionId`) REFERENCES `transaction_info`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
-
->>>>>>>> main:prisma/migrations/0_init/migration.sql

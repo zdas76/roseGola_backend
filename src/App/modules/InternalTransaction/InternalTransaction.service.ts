@@ -374,7 +374,6 @@ const approvalRawRequest = async (payload: TRAWRequestApproval) => {
         }),
       );
     }
-
     // transaction end
     return await tx.transactionInfo.findFirst({
       where: { id: payload.transactionId },

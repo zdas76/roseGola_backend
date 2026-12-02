@@ -221,6 +221,7 @@ const createPurchestReceivedIntoDB = async (payload: ICreatePurchasePayload) => 
         status: TxStatus.DUE,
       })
     })
+    // tx.journal
     return createTransactionInfo;
   });
   return createPurchestVoucher;

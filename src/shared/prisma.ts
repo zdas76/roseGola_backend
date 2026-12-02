@@ -12,6 +12,7 @@ const adapter = new PrismaMariaDb({
   database: process.env.DATABASE_NAME,
   connectionLimit: 20,
   allowPublicKeyRetrieval: true,
+  timezone: "+06:00",
 });
 
 const prisma = new PrismaClient({

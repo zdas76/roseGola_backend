@@ -214,13 +214,14 @@ const getRawReportById = async (
   const startDate = payload?.startDate
     ? payload?.startDate
     : rawMaterial?.openingDate;
+
   const endDate = payload?.endDate ? payload?.endDate : new Date();
 
   const report = await prisma.inventory.findMany({
     where: {
       rawId: rawMaterial.id,
       date: {
-        gte: new Date(startDate),
+        gte: new Date(new Date(startDate).setHours(0, 0, 0, 0)),
         lte: new Date(new Date(endDate).setHours(23, 59, 59, 999)),
       },
     },

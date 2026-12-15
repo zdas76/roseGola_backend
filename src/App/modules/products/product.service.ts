@@ -49,6 +49,9 @@ const createProduct = async (payload: TcreateProduct) => {
 
 const gerProduct = async () => {
   const result = await prisma.product.findMany({
+    where: {
+      isDeleted: false
+    },
     include: {
       unit: {
         select: {
@@ -62,6 +65,9 @@ const gerProduct = async () => {
         },
       },
     },
+    orderBy: {
+      id: "desc"
+    }
   });
 
   return result;
@@ -71,6 +77,7 @@ const gerProductById = async (id: number) => {
   const result = await prisma.product.findFirst({
     where: {
       id: id,
+      isDeleted: true
     },
   });
 

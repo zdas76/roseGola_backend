@@ -151,6 +151,10 @@ const getAllRawMaterial = async () => {
     include: {
       unit: true,
     },
+    orderBy: {
+      id: "desc"
+    }
+
   });
   return result;
 };

@@ -209,7 +209,6 @@ model PackingMaterial {
 
 model PurchaseOrderInfo {
   id Int @id @default(autoincrement())
-
   orderNo       String                   @unique
   date          DateTime?                @default(now())
   partyId       Int?

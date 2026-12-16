@@ -27,8 +27,8 @@ const getUser = catchAsync(async (req: Request, res: Response) => {
 });
 
 const getUserById = catchAsync(async (req: Request, res: Response) => {
-  const id = parseInt(req.params.id as string);
-  const result = await UserService.getUserById(id);
+  const id = req.params.id;
+  const result = await UserService.getUserById(id.toString());
   sendResponse(res, {
     statusCode: StatusCodes.OK,
     success: true,
@@ -38,7 +38,7 @@ const getUserById = catchAsync(async (req: Request, res: Response) => {
 });
 
 const updateUserById = catchAsync(async (req: Request, res: Response) => {
-  const id = parseInt(req.params.id as string);
+  const id = req.params.id as string;
   const result = await UserService.updateUserById(id, req.body);
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -48,7 +48,7 @@ const updateUserById = catchAsync(async (req: Request, res: Response) => {
   });
 });
 const updateUser = catchAsync(async (req: Request, res: Response) => {
-  const id = parseInt(req.params.id as string);
+  const id = req.params.id as string;
   const result = await UserService.updateUserById(id, req.body);
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -59,7 +59,7 @@ const updateUser = catchAsync(async (req: Request, res: Response) => {
 });
 
 const deleteUserById = catchAsync(async (req: Request, res: Response) => {
-  const id = parseInt(req.params.id as string);
+  const id = req.params.id as string;
   const result = await UserService.deleteUserById(id);
   sendResponse(res, {
     statusCode: StatusCodes.OK,

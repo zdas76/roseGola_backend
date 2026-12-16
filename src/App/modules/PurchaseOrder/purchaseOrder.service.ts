@@ -27,45 +27,44 @@ const createPurchaseOrder = async (payload: CreatePurchaseOrder) => {
       "This Requisition Number Already Exist",
     );
   }
-
   const PurchsedOrder = await prisma.$transaction(async (tx) => {
     const orderInfo = await tx.purchaseOrderInfo.create({
       data: {
-        orderNo: orderNo,
+        orderNo,
         date: new Date(payload.date),
         partyId: payload.partyId,
       },
     });
+
     if (payload.requisitionInventoryItems?.length) {
       await Promise.all(
-        payload.requisitionInventoryItems.map(
-          async (item) =>
-            await tx.purchaseOrderInventory.create({
-              data: {
-                purchaseOrderId: orderInfo.id,
-                productId: item.productId || null,
-                rawId: item.rawId || null,
-                quantity: item.quantity,
-                remarks: item.remarks
-              },
-            }),
+        payload.requisitionInventoryItems.map((item) =>
+          tx.purchaseOrderInventory.create({
+            data: {
+              purchaseOrderId: orderInfo.id,
+              productId: item.productId || null,
+              rawId: item.rawId || null,
+              packingMaterialId: item.packingMaterialId || null,
+              quantity: item.quantity,
+              remarks: item.remarks,
+            },
+          }),
         ),
       );
     }
-    // create a note and link with this purchase order info
-    const notes = await prisma.notes.create({
+
+    const notes = await tx.notes.create({
       data: {
         note: payload.note || "",
         referenceNo: orderNo,
         purchaseOrderInfoId: orderInfo.id,
         status: noteStatus.PENDING,
         noteTime: new Date(),
-        userId: "7f3a9c2e-8b41-4d76-a5e9-2c6f1b8d304a",
-      }
-    })
-    console.log("order info", orderInfo)
-    return orderInfo;
+        userId: "4fd254a6-44ec-43d2-b697-e3a216c5a024",
+      },
+    });
 
+    return { ...orderInfo, notes };
   });
 
   const resutl = await prisma.purchaseOrderInfo.findFirst({
@@ -118,25 +117,33 @@ const getAllPurchaseOrders = async (
     });
   }
 
-  if (params?.type) {
-    if (params.type === "RAW_MATERIAL") {
-      andCondition.push({
-        purchaseOrder: {
-          some: {
-            rawId: { not: null },
-          },
-        },
-      });
-    } else if (params.type === "PRODUCT") {
-      andCondition.push({
-        purchaseOrder: {
-          some: {
-            productId: { not: null },
-          },
-        },
-      });
-    }
-  }
+  // if (params?.type) {
+  //   if (params.type === "RAW_MATERIAL") {
+  //     andCondition.push({
+  //       purchaseOrder: {
+  //         some: {
+  //           rawId: { not: null },
+  //         },
+  //       },
+  //     });
+  //   } else if (params.type === "PRODUCT") {
+  //     andCondition.push({
+  //       purchaseOrder: {
+  //         some: {
+  //           productId: { not: null },
+  //         },
+  //       },
+  //     });
+  //   } else if (params.type === "pmmaterial") {
+  //     andCondition.push({
+  //       purchaseOrder: {
+  //         some: {
+  //           packingMaterialId: { not: null },
+  //         },
+  //       },
+  //     });
+  //   }
+  // }
 
   const filterConditions = Object.keys(filterData)
     .map((key) => {
@@ -153,8 +160,7 @@ const getAllPurchaseOrders = async (
           equals: filterData[key],
         },
       };
-    })
-    .filter((condition) => condition !== undefined);
+    }).filter((condition) => condition !== undefined);
 
   if (filterConditions.length > 0) {
     andCondition.push({
@@ -230,7 +236,6 @@ const getPurchaseOrderById = async (id: number) => {
         },
       },
       // check if the requesition is approved by both admin
-
       purchaseOrder: {
         include: {
           product: {
@@ -240,6 +245,7 @@ const getPurchaseOrderById = async (id: number) => {
             },
           },
           raWMaterial: true,
+          packingMaterial: true,
         },
       },
     },
@@ -247,7 +253,7 @@ const getPurchaseOrderById = async (id: number) => {
   const isgranted = await prisma.notes.findFirst({
     where: {
       purchaseOrderInfoId: result?.id,
-      status: NoteStatus.PENDING
+      status: NoteStatus.APPROVED
     }
   })
   if (isgranted) {

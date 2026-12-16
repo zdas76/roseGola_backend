@@ -325,8 +325,8 @@ export type NotesCreateInput = {
   note: string
   noteTime: Date | string
   status?: $Enums.NoteStatus
-  createdAt: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutNotesInput
   purchaseOrderInfo: Prisma.PurchaseOrderInfoCreateNestedOneWithoutNotesInput
 }
@@ -339,8 +339,8 @@ export type NotesUncheckedCreateInput = {
   note: string
   noteTime: Date | string
   status?: $Enums.NoteStatus
-  createdAt: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type NotesUpdateInput = {
@@ -374,8 +374,8 @@ export type NotesCreateManyInput = {
   note: string
   noteTime: Date | string
   status?: $Enums.NoteStatus
-  createdAt: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type NotesUpdateManyMutationInput = {
@@ -554,8 +554,8 @@ export type NotesCreateWithoutUserInput = {
   note: string
   noteTime: Date | string
   status?: $Enums.NoteStatus
-  createdAt: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
   purchaseOrderInfo: Prisma.PurchaseOrderInfoCreateNestedOneWithoutNotesInput
 }
 
@@ -566,8 +566,8 @@ export type NotesUncheckedCreateWithoutUserInput = {
   note: string
   noteTime: Date | string
   status?: $Enums.NoteStatus
-  createdAt: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type NotesCreateOrConnectWithoutUserInput = {
@@ -616,8 +616,8 @@ export type NotesCreateWithoutPurchaseOrderInfoInput = {
   note: string
   noteTime: Date | string
   status?: $Enums.NoteStatus
-  createdAt: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutNotesInput
 }
 
@@ -628,8 +628,8 @@ export type NotesUncheckedCreateWithoutPurchaseOrderInfoInput = {
   note: string
   noteTime: Date | string
   status?: $Enums.NoteStatus
-  createdAt: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type NotesCreateOrConnectWithoutPurchaseOrderInfoInput = {
@@ -665,8 +665,8 @@ export type NotesCreateManyUserInput = {
   note: string
   noteTime: Date | string
   status?: $Enums.NoteStatus
-  createdAt: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type NotesUpdateWithoutUserInput = {
@@ -708,8 +708,8 @@ export type NotesCreateManyPurchaseOrderInfoInput = {
   note: string
   noteTime: Date | string
   status?: $Enums.NoteStatus
-  createdAt: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type NotesUpdateWithoutPurchaseOrderInfoInput = {

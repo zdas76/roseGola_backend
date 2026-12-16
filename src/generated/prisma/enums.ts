@@ -10,14 +10,20 @@
 */
 
 export const TxStatus = {
-  PARTIAL: 'PARTIAL',
-  PAID: 'PAID',
-  DUE: 'DUE',
   PENDING: 'PENDING',
   CONFIRMED: 'CONFIRMED'
 } as const
 
 export type TxStatus = (typeof TxStatus)[keyof typeof TxStatus]
+
+
+export const PaymentStatus = {
+  PARTIAL: 'PARTIAL',
+  PAID: 'PAID',
+  DUE: 'DUE'
+} as const
+
+export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
 
 
 export const VoucherType = {
@@ -36,6 +42,15 @@ export const VoucherType = {
 export type VoucherType = (typeof VoucherType)[keyof typeof VoucherType]
 
 
+export const NoteStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type NoteStatus = (typeof NoteStatus)[keyof typeof NoteStatus]
+
+
 export const Department = {
   PRODUCTION: 'PRODUCTION',
   RMPM_STORE: 'RMPM_STORE',
@@ -47,8 +62,14 @@ export type Department = (typeof Department)[keyof typeof Department]
 
 export const UserRole = {
   SUPER_ADMIN: 'SUPER_ADMIN',
-  ADMIN: 'ADMIN',
-  USER: 'USER'
+  ADMIN1: 'ADMIN1',
+  ADMIN2: 'ADMIN2',
+  PRODUCTION: 'PRODUCTION',
+  PURCHSE: 'PURCHSE',
+  FG_STORE: 'FG_STORE',
+  ACCOUNTS: 'ACCOUNTS',
+  MARKETING: 'MARKETING',
+  SALES: 'SALES'
 } as const
 
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]
@@ -66,10 +87,9 @@ export type Status = (typeof Status)[keyof typeof Status]
 
 
 export const PartyType = {
-  VENDOR: 'VENDOR',
   CUSTOMER: 'CUSTOMER',
   SUPPLIER: 'SUPPLIER',
-  DISTRIBUTOR: 'DISTRIBUTOR'
+  DEALER: 'DEALER'
 } as const
 
 export type PartyType = (typeof PartyType)[keyof typeof PartyType]

@@ -41,6 +41,7 @@ export type TransactionInfoMinAggregateOutputType = {
   voucherNo: string | null
   invoiceNo: string | null
   status: $Enums.TxStatus | null
+  paymentStatus: $Enums.PaymentStatus | null
   date: Date | null
   partyId: number | null
   voucherType: $Enums.VoucherType | null
@@ -53,6 +54,7 @@ export type TransactionInfoMaxAggregateOutputType = {
   voucherNo: string | null
   invoiceNo: string | null
   status: $Enums.TxStatus | null
+  paymentStatus: $Enums.PaymentStatus | null
   date: Date | null
   partyId: number | null
   voucherType: $Enums.VoucherType | null
@@ -65,6 +67,7 @@ export type TransactionInfoCountAggregateOutputType = {
   voucherNo: number
   invoiceNo: number
   status: number
+  paymentStatus: number
   date: number
   partyId: number
   voucherType: number
@@ -89,6 +92,7 @@ export type TransactionInfoMinAggregateInputType = {
   voucherNo?: true
   invoiceNo?: true
   status?: true
+  paymentStatus?: true
   date?: true
   partyId?: true
   voucherType?: true
@@ -101,6 +105,7 @@ export type TransactionInfoMaxAggregateInputType = {
   voucherNo?: true
   invoiceNo?: true
   status?: true
+  paymentStatus?: true
   date?: true
   partyId?: true
   voucherType?: true
@@ -113,6 +118,7 @@ export type TransactionInfoCountAggregateInputType = {
   voucherNo?: true
   invoiceNo?: true
   status?: true
+  paymentStatus?: true
   date?: true
   partyId?: true
   voucherType?: true
@@ -212,6 +218,7 @@ export type TransactionInfoGroupByOutputType = {
   voucherNo: string
   invoiceNo: string | null
   status: $Enums.TxStatus
+  paymentStatus: $Enums.PaymentStatus
   date: Date
   partyId: number | null
   voucherType: $Enums.VoucherType
@@ -247,6 +254,7 @@ export type TransactionInfoWhereInput = {
   voucherNo?: Prisma.StringFilter<"TransactionInfo"> | string
   invoiceNo?: Prisma.StringNullableFilter<"TransactionInfo"> | string | null
   status?: Prisma.EnumTxStatusFilter<"TransactionInfo"> | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFilter<"TransactionInfo"> | $Enums.PaymentStatus
   date?: Prisma.DateTimeFilter<"TransactionInfo"> | Date | string
   partyId?: Prisma.IntNullableFilter<"TransactionInfo"> | number | null
   voucherType?: Prisma.EnumVoucherTypeFilter<"TransactionInfo"> | $Enums.VoucherType
@@ -267,6 +275,7 @@ export type TransactionInfoOrderByWithRelationInput = {
   voucherNo?: Prisma.SortOrder
   invoiceNo?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
   date?: Prisma.SortOrder
   partyId?: Prisma.SortOrderInput | Prisma.SortOrder
   voucherType?: Prisma.SortOrder
@@ -291,6 +300,7 @@ export type TransactionInfoWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.TransactionInfoWhereInput | Prisma.TransactionInfoWhereInput[]
   invoiceNo?: Prisma.StringNullableFilter<"TransactionInfo"> | string | null
   status?: Prisma.EnumTxStatusFilter<"TransactionInfo"> | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFilter<"TransactionInfo"> | $Enums.PaymentStatus
   date?: Prisma.DateTimeFilter<"TransactionInfo"> | Date | string
   partyId?: Prisma.IntNullableFilter<"TransactionInfo"> | number | null
   voucherType?: Prisma.EnumVoucherTypeFilter<"TransactionInfo"> | $Enums.VoucherType
@@ -311,6 +321,7 @@ export type TransactionInfoOrderByWithAggregationInput = {
   voucherNo?: Prisma.SortOrder
   invoiceNo?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
   date?: Prisma.SortOrder
   partyId?: Prisma.SortOrderInput | Prisma.SortOrder
   voucherType?: Prisma.SortOrder
@@ -331,6 +342,7 @@ export type TransactionInfoScalarWhereWithAggregatesInput = {
   voucherNo?: Prisma.StringWithAggregatesFilter<"TransactionInfo"> | string
   invoiceNo?: Prisma.StringNullableWithAggregatesFilter<"TransactionInfo"> | string | null
   status?: Prisma.EnumTxStatusWithAggregatesFilter<"TransactionInfo"> | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusWithAggregatesFilter<"TransactionInfo"> | $Enums.PaymentStatus
   date?: Prisma.DateTimeWithAggregatesFilter<"TransactionInfo"> | Date | string
   partyId?: Prisma.IntNullableWithAggregatesFilter<"TransactionInfo"> | number | null
   voucherType?: Prisma.EnumVoucherTypeWithAggregatesFilter<"TransactionInfo"> | $Enums.VoucherType
@@ -342,6 +354,7 @@ export type TransactionInfoCreateInput = {
   voucherNo: string
   invoiceNo?: string | null
   status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
   date?: Date | string
   voucherType: $Enums.VoucherType
   createdAt?: Date | string
@@ -361,6 +374,7 @@ export type TransactionInfoUncheckedCreateInput = {
   voucherNo: string
   invoiceNo?: string | null
   status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
   date?: Date | string
   partyId?: number | null
   voucherType: $Enums.VoucherType
@@ -379,6 +393,7 @@ export type TransactionInfoUpdateInput = {
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -398,6 +413,7 @@ export type TransactionInfoUncheckedUpdateInput = {
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   partyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
@@ -417,6 +433,7 @@ export type TransactionInfoCreateManyInput = {
   voucherNo: string
   invoiceNo?: string | null
   status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
   date?: Date | string
   partyId?: number | null
   voucherType: $Enums.VoucherType
@@ -428,6 +445,7 @@ export type TransactionInfoUpdateManyMutationInput = {
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -439,6 +457,7 @@ export type TransactionInfoUncheckedUpdateManyInput = {
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   partyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
@@ -472,6 +491,7 @@ export type TransactionInfoCountOrderByAggregateInput = {
   voucherNo?: Prisma.SortOrder
   invoiceNo?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
   date?: Prisma.SortOrder
   partyId?: Prisma.SortOrder
   voucherType?: Prisma.SortOrder
@@ -489,6 +509,7 @@ export type TransactionInfoMaxOrderByAggregateInput = {
   voucherNo?: Prisma.SortOrder
   invoiceNo?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
   date?: Prisma.SortOrder
   partyId?: Prisma.SortOrder
   voucherType?: Prisma.SortOrder
@@ -501,6 +522,7 @@ export type TransactionInfoMinOrderByAggregateInput = {
   voucherNo?: Prisma.SortOrder
   invoiceNo?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  paymentStatus?: Prisma.SortOrder
   date?: Prisma.SortOrder
   partyId?: Prisma.SortOrder
   voucherType?: Prisma.SortOrder
@@ -612,6 +634,10 @@ export type EnumTxStatusFieldUpdateOperationsInput = {
   set?: $Enums.TxStatus
 }
 
+export type EnumPaymentStatusFieldUpdateOperationsInput = {
+  set?: $Enums.PaymentStatus
+}
+
 export type EnumVoucherTypeFieldUpdateOperationsInput = {
   set?: $Enums.VoucherType
 }
@@ -682,6 +708,7 @@ export type TransactionInfoCreateWithoutPartyInput = {
   voucherNo: string
   invoiceNo?: string | null
   status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
   date?: Date | string
   voucherType: $Enums.VoucherType
   createdAt?: Date | string
@@ -700,6 +727,7 @@ export type TransactionInfoUncheckedCreateWithoutPartyInput = {
   voucherNo: string
   invoiceNo?: string | null
   status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
   date?: Date | string
   voucherType: $Enums.VoucherType
   createdAt?: Date | string
@@ -747,6 +775,7 @@ export type TransactionInfoScalarWhereInput = {
   voucherNo?: Prisma.StringFilter<"TransactionInfo"> | string
   invoiceNo?: Prisma.StringNullableFilter<"TransactionInfo"> | string | null
   status?: Prisma.EnumTxStatusFilter<"TransactionInfo"> | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFilter<"TransactionInfo"> | $Enums.PaymentStatus
   date?: Prisma.DateTimeFilter<"TransactionInfo"> | Date | string
   partyId?: Prisma.IntNullableFilter<"TransactionInfo"> | number | null
   voucherType?: Prisma.EnumVoucherTypeFilter<"TransactionInfo"> | $Enums.VoucherType
@@ -758,6 +787,7 @@ export type TransactionInfoCreateWithoutBankTransactionInput = {
   voucherNo: string
   invoiceNo?: string | null
   status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
   date?: Date | string
   voucherType: $Enums.VoucherType
   createdAt?: Date | string
@@ -776,6 +806,7 @@ export type TransactionInfoUncheckedCreateWithoutBankTransactionInput = {
   voucherNo: string
   invoiceNo?: string | null
   status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
   date?: Date | string
   partyId?: number | null
   voucherType: $Enums.VoucherType
@@ -809,6 +840,7 @@ export type TransactionInfoUpdateWithoutBankTransactionInput = {
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -827,6 +859,7 @@ export type TransactionInfoUncheckedUpdateWithoutBankTransactionInput = {
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   partyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
@@ -844,6 +877,7 @@ export type TransactionInfoCreateWithoutInventoryInput = {
   voucherNo: string
   invoiceNo?: string | null
   status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
   date?: Date | string
   voucherType: $Enums.VoucherType
   createdAt?: Date | string
@@ -862,6 +896,7 @@ export type TransactionInfoUncheckedCreateWithoutInventoryInput = {
   voucherNo: string
   invoiceNo?: string | null
   status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
   date?: Date | string
   partyId?: number | null
   voucherType: $Enums.VoucherType
@@ -895,6 +930,7 @@ export type TransactionInfoUpdateWithoutInventoryInput = {
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -913,6 +949,7 @@ export type TransactionInfoUncheckedUpdateWithoutInventoryInput = {
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   partyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
@@ -930,6 +967,7 @@ export type TransactionInfoCreateWithoutPminventoriesInput = {
   voucherNo: string
   invoiceNo?: string | null
   status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
   date?: Date | string
   voucherType: $Enums.VoucherType
   createdAt?: Date | string
@@ -948,6 +986,7 @@ export type TransactionInfoUncheckedCreateWithoutPminventoriesInput = {
   voucherNo: string
   invoiceNo?: string | null
   status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
   date?: Date | string
   partyId?: number | null
   voucherType: $Enums.VoucherType
@@ -981,6 +1020,7 @@ export type TransactionInfoUpdateWithoutPminventoriesInput = {
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -999,6 +1039,7 @@ export type TransactionInfoUncheckedUpdateWithoutPminventoriesInput = {
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   partyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
@@ -1016,6 +1057,7 @@ export type TransactionInfoCreateWithoutRequestInventoriesInput = {
   voucherNo: string
   invoiceNo?: string | null
   status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
   date?: Date | string
   voucherType: $Enums.VoucherType
   createdAt?: Date | string
@@ -1034,6 +1076,7 @@ export type TransactionInfoUncheckedCreateWithoutRequestInventoriesInput = {
   voucherNo: string
   invoiceNo?: string | null
   status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
   date?: Date | string
   partyId?: number | null
   voucherType: $Enums.VoucherType
@@ -1067,6 +1110,7 @@ export type TransactionInfoUpdateWithoutRequestInventoriesInput = {
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1085,6 +1129,7 @@ export type TransactionInfoUncheckedUpdateWithoutRequestInventoriesInput = {
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   partyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
@@ -1102,6 +1147,7 @@ export type TransactionInfoCreateWithoutJournalInput = {
   voucherNo: string
   invoiceNo?: string | null
   status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
   date?: Date | string
   voucherType: $Enums.VoucherType
   createdAt?: Date | string
@@ -1120,6 +1166,7 @@ export type TransactionInfoUncheckedCreateWithoutJournalInput = {
   voucherNo: string
   invoiceNo?: string | null
   status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
   date?: Date | string
   partyId?: number | null
   voucherType: $Enums.VoucherType
@@ -1153,6 +1200,7 @@ export type TransactionInfoUpdateWithoutJournalInput = {
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1171,6 +1219,7 @@ export type TransactionInfoUncheckedUpdateWithoutJournalInput = {
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   partyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
@@ -1188,6 +1237,7 @@ export type TransactionInfoCreateWithoutProductionExpensesInventoryInput = {
   voucherNo: string
   invoiceNo?: string | null
   status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
   date?: Date | string
   voucherType: $Enums.VoucherType
   createdAt?: Date | string
@@ -1206,6 +1256,7 @@ export type TransactionInfoUncheckedCreateWithoutProductionExpensesInventoryInpu
   voucherNo: string
   invoiceNo?: string | null
   status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
   date?: Date | string
   partyId?: number | null
   voucherType: $Enums.VoucherType
@@ -1239,6 +1290,7 @@ export type TransactionInfoUpdateWithoutProductionExpensesInventoryInput = {
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1257,6 +1309,7 @@ export type TransactionInfoUncheckedUpdateWithoutProductionExpensesInventoryInpu
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   partyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
@@ -1274,6 +1327,7 @@ export type TransactionInfoCreateWithoutProductioniteminfoInput = {
   voucherNo: string
   invoiceNo?: string | null
   status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
   date?: Date | string
   voucherType: $Enums.VoucherType
   createdAt?: Date | string
@@ -1292,6 +1346,7 @@ export type TransactionInfoUncheckedCreateWithoutProductioniteminfoInput = {
   voucherNo: string
   invoiceNo?: string | null
   status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
   date?: Date | string
   partyId?: number | null
   voucherType: $Enums.VoucherType
@@ -1325,6 +1380,7 @@ export type TransactionInfoUpdateWithoutProductioniteminfoInput = {
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1343,6 +1399,7 @@ export type TransactionInfoUncheckedUpdateWithoutProductioniteminfoInput = {
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   partyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
@@ -1361,6 +1418,7 @@ export type TransactionInfoCreateManyPartyInput = {
   voucherNo: string
   invoiceNo?: string | null
   status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
   date?: Date | string
   voucherType: $Enums.VoucherType
   createdAt?: Date | string
@@ -1371,6 +1429,7 @@ export type TransactionInfoUpdateWithoutPartyInput = {
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1389,6 +1448,7 @@ export type TransactionInfoUncheckedUpdateWithoutPartyInput = {
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1407,6 +1467,7 @@ export type TransactionInfoUncheckedUpdateManyWithoutPartyInput = {
   voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1494,6 +1555,7 @@ export type TransactionInfoSelect<ExtArgs extends runtime.Types.Extensions.Inter
   voucherNo?: boolean
   invoiceNo?: boolean
   status?: boolean
+  paymentStatus?: boolean
   date?: boolean
   partyId?: boolean
   voucherType?: boolean
@@ -1517,6 +1579,7 @@ export type TransactionInfoSelectScalar = {
   voucherNo?: boolean
   invoiceNo?: boolean
   status?: boolean
+  paymentStatus?: boolean
   date?: boolean
   partyId?: boolean
   voucherType?: boolean
@@ -1524,7 +1587,7 @@ export type TransactionInfoSelectScalar = {
   updatedAt?: boolean
 }
 
-export type TransactionInfoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "voucherNo" | "invoiceNo" | "status" | "date" | "partyId" | "voucherType" | "createdAt" | "updatedAt", ExtArgs["result"]["transactionInfo"]>
+export type TransactionInfoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "voucherNo" | "invoiceNo" | "status" | "paymentStatus" | "date" | "partyId" | "voucherType" | "createdAt" | "updatedAt", ExtArgs["result"]["transactionInfo"]>
 export type TransactionInfoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bankTransaction?: boolean | Prisma.TransactionInfo$bankTransactionArgs<ExtArgs>
   inventory?: boolean | Prisma.TransactionInfo$inventoryArgs<ExtArgs>
@@ -1554,6 +1617,7 @@ export type $TransactionInfoPayload<ExtArgs extends runtime.Types.Extensions.Int
     voucherNo: string
     invoiceNo: string | null
     status: $Enums.TxStatus
+    paymentStatus: $Enums.PaymentStatus
     date: Date
     partyId: number | null
     voucherType: $Enums.VoucherType
@@ -1940,6 +2004,7 @@ export interface TransactionInfoFieldRefs {
   readonly voucherNo: Prisma.FieldRef<"TransactionInfo", 'String'>
   readonly invoiceNo: Prisma.FieldRef<"TransactionInfo", 'String'>
   readonly status: Prisma.FieldRef<"TransactionInfo", 'TxStatus'>
+  readonly paymentStatus: Prisma.FieldRef<"TransactionInfo", 'PaymentStatus'>
   readonly date: Prisma.FieldRef<"TransactionInfo", 'DateTime'>
   readonly partyId: Prisma.FieldRef<"TransactionInfo", 'Int'>
   readonly voucherType: Prisma.FieldRef<"TransactionInfo", 'VoucherType'>

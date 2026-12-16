@@ -22,6 +22,7 @@ import { ProductIngradientRoute } from "../modules/ProductIngradient/productIngr
 import { PackingMaterialRoute } from "../modules/PackingMaterial/packingMaterials.route";
 import { ProductionExpItemRoute } from "../modules/ProductionExpItem/ProductionExpItem.route";
 import { InternalTransaction } from "../modules/InternalTransaction/InternalTransaction.route";
+import { NotesRoute } from "../modules/notes/notes.route";
 
 const router = express.Router();
 
@@ -125,6 +126,10 @@ const moduleRoutes = [
   {
     path: "/internal-transaction",
     route: InternalTransaction,
+  },
+  {
+    path: "/notes",
+    route: NotesRoute,
   },
 ];
 

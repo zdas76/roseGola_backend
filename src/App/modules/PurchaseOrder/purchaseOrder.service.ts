@@ -10,7 +10,7 @@ import {
   CreatePurchaseOrder,
   UpdatePurchaseOrder,
 } from "./purchaseOrder.validation";
-import { Prisma, Status } from "../../../generated/prisma/client";
+import { NoteStatus, Prisma, Status } from "../../../generated/prisma/client";
 
 const createPurchaseOrder = async (payload: CreatePurchaseOrder) => {
   const orderNo = await GenerateVoucherNumber("ReqO");
@@ -35,9 +35,9 @@ const createPurchaseOrder = async (payload: CreatePurchaseOrder) => {
         partyId: payload.partyId,
       },
     });
-    if (payload.inventory?.length) {
+    if (payload.requisitionInventoryItems?.length) {
       await Promise.all(
-        payload.inventory.map(
+        payload.requisitionInventoryItems.map(
           async (item) =>
             await tx.purchaseOrderInventory.create({
               data: {
@@ -51,6 +51,7 @@ const createPurchaseOrder = async (payload: CreatePurchaseOrder) => {
         ),
       );
     }
+
     return orderInfo;
   });
 
@@ -174,20 +175,25 @@ const getAllPurchaseOrders = async (
         select: {
           id: true,
           name: true,
-          contactNo: true,
-          address: true,
         },
       },
-      purchaseOrder: {
-        include: {
-          product: {
+      notes: {
+        select: {
+          id: true,
+          status: true,
+          user: {
             select: {
               id: true,
               name: true,
-            },
-          },
-          raWMaterial: true,
-        },
+              role: true,
+              designation: {
+                select: {
+                  name: true,
+                }
+              },
+            }
+          }
+        }
       },
     },
   });
@@ -223,8 +229,16 @@ const getPurchaseOrderById = async (id: number) => {
       },
     },
   });
-
-  return result;
+  const isgranted = await prisma.notes.findFirst({
+    where: {
+      purchaseOrderInfoId: result?.id,
+      status: NoteStatus.PENDING
+    }
+  })
+  if (isgranted) {
+    return result;
+  }
+  return []
 };
 
 const getPurchaseOrderByOrderNo = async (orderNo: string) => {

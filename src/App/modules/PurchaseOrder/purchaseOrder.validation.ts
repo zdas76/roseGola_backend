@@ -3,17 +3,18 @@ import z from "zod";
 const purchaseOrderInventoryItemSchema = z.object({
   productId: z.number().optional(),
   rawId: z.number().optional(),
+  packingMaterialId: z.number().optional(),
   unitPrice: z.number().default(0),
   quantity: z.number().default(0),
   amount: z.number().optional(),
   remarks: z.string()
+
 });
 
 const createPurchaseOrderSchema = z.object({
   date: z.string(),
   partyId: z.number(),
-  inventory: z.array(purchaseOrderInventoryItemSchema).optional(),
-
+  requisitionInventoryItems: z.array(purchaseOrderInventoryItemSchema).optional(),
 });
 
 export type PurchaseOrderInventoryItem = z.infer<

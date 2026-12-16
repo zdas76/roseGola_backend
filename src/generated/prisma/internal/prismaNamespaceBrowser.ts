@@ -57,6 +57,7 @@ export const ModelName = {
   AccountHead: 'AccountHead',
   AccountsItem: 'AccountsItem',
   User: 'User',
+  Designation: 'Designation',
   Employee: 'Employee',
   Party: 'Party',
   Product: 'Product',
@@ -77,7 +78,8 @@ export const ModelName = {
   IngredientExpneseItems: 'IngredientExpneseItems',
   ProductionExpensesInventory: 'ProductionExpensesInventory',
   Productionexpenseitem: 'Productionexpenseitem',
-  Productioniteminfo: 'Productioniteminfo'
+  Productioniteminfo: 'Productioniteminfo',
+  Notes: 'Notes'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -152,6 +154,7 @@ export type AccountsItemScalarFieldEnum = (typeof AccountsItemScalarFieldEnum)[k
 
 export const UserScalarFieldEnum = {
   id: 'id',
+  designationId: 'designationId',
   email: 'email',
   password: 'password',
   name: 'name',
@@ -163,6 +166,18 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const DesignationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  qualification: 'qualification',
+  responsibility: 'responsibility',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DesignationScalarFieldEnum = (typeof DesignationScalarFieldEnum)[keyof typeof DesignationScalarFieldEnum]
 
 
 export const EmployeeScalarFieldEnum = {
@@ -374,6 +389,7 @@ export const TransactionInfoScalarFieldEnum = {
   voucherNo: 'voucherNo',
   invoiceNo: 'invoiceNo',
   status: 'status',
+  paymentStatus: 'paymentStatus',
   date: 'date',
   partyId: 'partyId',
   voucherType: 'voucherType',
@@ -505,6 +521,21 @@ export const ProductioniteminfoScalarFieldEnum = {
 export type ProductioniteminfoScalarFieldEnum = (typeof ProductioniteminfoScalarFieldEnum)[keyof typeof ProductioniteminfoScalarFieldEnum]
 
 
+export const NotesScalarFieldEnum = {
+  id: 'id',
+  purchaseOrderInfoId: 'purchaseOrderInfoId',
+  referenceNo: 'referenceNo',
+  userId: 'userId',
+  note: 'note',
+  noteTime: 'noteTime',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NotesScalarFieldEnum = (typeof NotesScalarFieldEnum)[keyof typeof NotesScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -552,6 +583,7 @@ export type AccountsItemOrderByRelevanceFieldEnum = (typeof AccountsItemOrderByR
 
 
 export const UserOrderByRelevanceFieldEnum = {
+  id: 'id',
   email: 'email',
   password: 'password',
   name: 'name',
@@ -567,6 +599,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const DesignationOrderByRelevanceFieldEnum = {
+  name: 'name',
+  qualification: 'qualification',
+  responsibility: 'responsibility'
+} as const
+
+export type DesignationOrderByRelevanceFieldEnum = (typeof DesignationOrderByRelevanceFieldEnum)[keyof typeof DesignationOrderByRelevanceFieldEnum]
 
 
 export const EmployeeOrderByRelevanceFieldEnum = {
@@ -673,4 +714,13 @@ export const ProductioniteminfoOrderByRelevanceFieldEnum = {
 } as const
 
 export type ProductioniteminfoOrderByRelevanceFieldEnum = (typeof ProductioniteminfoOrderByRelevanceFieldEnum)[keyof typeof ProductioniteminfoOrderByRelevanceFieldEnum]
+
+
+export const NotesOrderByRelevanceFieldEnum = {
+  referenceNo: 'referenceNo',
+  userId: 'userId',
+  note: 'note'
+} as const
+
+export type NotesOrderByRelevanceFieldEnum = (typeof NotesOrderByRelevanceFieldEnum)[keyof typeof NotesOrderByRelevanceFieldEnum]
 

@@ -528,6 +528,7 @@ model Productioniteminfo {
   updatedAt        DateTime                  @updatedAt
   products         Product                   @relation(fields: [productId], references: [id], map: "ProductionItemInfo_productId_fkey")
   transaction_info TransactionInfo           @relation(fields: [transactionId], references: [id], map: "ProductionItemInfo_transactionId_fkey")
+
   @@index([productId], map: "ProductionItemInfo_productId_fkey")
 }
 
@@ -541,8 +542,8 @@ model Notes {
   noteTime            DateTime
   status              NoteStatus        @default(PENDING)
   purchaseOrderInfo   PurchaseOrderInfo @relation(fields: [purchaseOrderInfoId], references: [id])
-  createdAt           DateTime
-  updatedAt           DateTime
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt()
 }
 
 enum NoteStatus {

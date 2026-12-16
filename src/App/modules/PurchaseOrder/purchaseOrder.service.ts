@@ -11,6 +11,7 @@ import {
   UpdatePurchaseOrder,
 } from "./purchaseOrder.validation";
 import { NoteStatus, Prisma, Status } from "../../../generated/prisma/client";
+import { noteStatus } from "../notes/notes.const";
 
 const createPurchaseOrder = async (payload: CreatePurchaseOrder) => {
   const orderNo = await GenerateVoucherNumber("ReqO");
@@ -51,8 +52,20 @@ const createPurchaseOrder = async (payload: CreatePurchaseOrder) => {
         ),
       );
     }
-
+    // create a note and link with this purchase order info
+    const notes = await prisma.notes.create({
+      data: {
+        note: payload.note || "",
+        referenceNo: orderNo,
+        purchaseOrderInfoId: orderInfo.id,
+        status: noteStatus.PENDING,
+        noteTime: new Date(),
+        userId: "7f3a9c2e-8b41-4d76-a5e9-2c6f1b8d304a",
+      }
+    })
+    console.log("order info", orderInfo)
     return orderInfo;
+
   });
 
   const resutl = await prisma.purchaseOrderInfo.findFirst({
@@ -216,6 +229,8 @@ const getPurchaseOrderById = async (id: number) => {
           address: true,
         },
       },
+      // check if the requesition is approved by both admin
+
       purchaseOrder: {
         include: {
           product: {

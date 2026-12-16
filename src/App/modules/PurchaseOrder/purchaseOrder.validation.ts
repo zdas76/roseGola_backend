@@ -4,14 +4,15 @@ const purchaseOrderInventoryItemSchema = z.object({
   productId: z.number().optional(),
   rawId: z.number().optional(),
   packingMaterialId: z.number().optional(),
-  unitPrice: z.number().default(0),
+  unitPrice: z.number().default(0).optional(),
   quantity: z.number().default(0),
   amount: z.number().optional(),
-  remarks: z.string()
+  remarks: z.string().optional()
 
 });
 
 const createPurchaseOrderSchema = z.object({
+  note: z.string().optional(),
   date: z.string(),
   partyId: z.number(),
   requisitionInventoryItems: z.array(purchaseOrderInventoryItemSchema).optional(),

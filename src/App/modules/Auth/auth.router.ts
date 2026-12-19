@@ -13,7 +13,7 @@ router.post(
   AuthControllers.loginUser,
 );
 
-router.get("/me:email", auth(), AuthControllers.me);
+router.get("/me", auth(), AuthControllers.me);
 
 router.post("/refresh-token", auth(), AuthControllers.refreshToken);
 

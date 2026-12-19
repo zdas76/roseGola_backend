@@ -11,9 +11,10 @@ router.post("/refresh-token", AuthControllers.refreshToken);
 
 router.post(
   "/change-password",
-  auth(UserRole.SUPER_ADMIN, UserRole.ADMIN),
+  auth(UserRole.SUPER_ADMIN),
   AuthControllers.changePassword,
 );
+
 
 router.post("/forgot-password", AuthControllers.forgotPassword);
 

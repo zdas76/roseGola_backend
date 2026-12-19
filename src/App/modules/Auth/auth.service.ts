@@ -16,8 +16,12 @@ const loginUser = async (payLoad: { email: string; password: string }) => {
     },
   });
 
-  if (!userData) {
-    throw new Error("User name or password not found");
+  if (!userData && !payLoad.password) {
+    throw new Error("User email or password not found");
+  }
+
+  if (payLoad.password.length < 6) {
+    throw new Error("Password incorrect!!");
   }
 
   const isCurrentPasword = await bcrypt.compare(
@@ -31,9 +35,8 @@ const loginUser = async (payLoad: { email: string; password: string }) => {
 
   const accessToken = jwtHelpers.generateToken(
     {
-      id: userData.id,
       email: userData?.email,
-      name: userData.name,
+      name: userData?.name,
       role: userData?.role,
     },
     config.jwt.jwt_secret as Secret,
@@ -42,9 +45,8 @@ const loginUser = async (payLoad: { email: string; password: string }) => {
 
   const refreshToken = jwtHelpers.generateToken(
     {
-      id: userData.id,
       email: userData?.email,
-      name: userData.name,
+      name: userData?.name,
       role: userData?.role,
     },
     config.jwt.refresh_token_secret as Secret,
@@ -56,21 +58,44 @@ const loginUser = async (payLoad: { email: string; password: string }) => {
   };
 };
 
-const refreshToken = async (token: string) => {
+const me = async (email: string) => {
+  const user = await prisma.user.findUnique({
+    where: { email },
+    select: {
+      id: true,
+      email: true,
+      name: true,
+      role: true,
+    },
+  });
+
+  if (!user) {
+    throw new AppError(StatusCodes.UNAUTHORIZED, "User Not found");
+  }
+
+  return {
+    user: {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      role: user.role,
+    },
+  };
+};
+
+const refreshToken = async (refreshToken: string) => {
   let userData;
   try {
     userData = jwtHelpers.verifyToken(
-      token,
+      refreshToken,
       config.jwt.refresh_token_secret as Secret,
     );
   } catch (error) {
     throw new AppError(StatusCodes.UNAUTHORIZED, "Your are not Authorized");
   }
 
-
   const accessToken = jwtHelpers.generateToken(
     {
-      id: userData.id,
       email: userData?.email,
       name: userData.name,
       role: userData?.role,
@@ -86,7 +111,7 @@ const refreshToken = async (token: string) => {
 
 const changePassword = async (
   user: { email: string; role: string; iat: number; exp: number },
-  data: { olePassword: string; newPassword: string },
+  data: { oldPassword: string; newPassword: string },
 ) => {
   const userData = await prisma.user.findUniqueOrThrow({
     where: {
@@ -94,7 +119,7 @@ const changePassword = async (
     },
   });
   const isCorrectPassword: boolean = await bcrypt.compare(
-    data.olePassword,
+    data.oldPassword,
     userData.password,
   );
 
@@ -156,7 +181,7 @@ const forgotPassword = async (playLoad: { email: string }) => {
 
 const resetPassword = async (
   token: string,
-  payLoad: { email: string; passWord: string },
+  payLoad: { email: string; password: string },
 ) => {
   const userData = await prisma.employee.findUniqueOrThrow({
     where: {
@@ -174,7 +199,7 @@ const resetPassword = async (
     throw new AppError(StatusCodes.UNAUTHORIZED, "Your are not Authorized");
   }
   const hassPassWord: string = await bcrypt.hash(
-    payLoad.passWord,
+    payLoad.password,
     parseInt(config.hash_round as string),
   );
   await prisma.user.update({
@@ -190,6 +215,7 @@ const resetPassword = async (
 
 export const AuthService = {
   loginUser,
+  me,
   refreshToken,
   forgotPassword,
   changePassword,

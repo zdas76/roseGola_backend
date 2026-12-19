@@ -24,6 +24,18 @@ const loginUser = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const me = catchAsync(async (req: Request, res: Response) => {
+  const email = req.params.email as string;
+  const result = await AuthService.me(email);
+
+  sendResponse(res, {
+    statusCode: StatusCodes.OK,
+    success: true,
+    message: "Logged in successfully!",
+    data: result,
+  });
+});
+
 const refreshToken = catchAsync(async (req, res) => {
   const { refreshToken } = req.cookies;
 
@@ -51,7 +63,7 @@ const changePassword = catchAsync(
       message: "Password Change Succesfully",
       data: result,
     });
-  }
+  },
 );
 
 const forgotPassword = catchAsync(
@@ -64,7 +76,7 @@ const forgotPassword = catchAsync(
       message: "check your email",
       data: null,
     });
-  }
+  },
 );
 
 const resetPassword = catchAsync(
@@ -79,7 +91,7 @@ const resetPassword = catchAsync(
       message: "Password reset Succesfully",
       data: null,
     });
-  }
+  },
 );
 
 export const AuthControllers = {
@@ -88,4 +100,5 @@ export const AuthControllers = {
   changePassword,
   refreshToken,
   resetPassword,
+  me,
 };

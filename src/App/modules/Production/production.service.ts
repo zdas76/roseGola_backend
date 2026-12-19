@@ -10,7 +10,10 @@ import {
   Status,
   VoucherType,
 } from "../../../generated/prisma/enums";
-import { getUnitPriceFromRawInventory, getUnitPriceFromProduct } from "../../../helpars/getUnitPrice";
+import {
+  getUnitPriceFromRawInventory,
+  getUnitPriceFromProduct,
+} from "../../../helpars/getUnitPrice";
 import status from "http-status";
 const createProduction = async (
   id: number | undefined,
@@ -91,7 +94,9 @@ const createProduction = async (
             department: Department.PRODUCTION,
             quantityAdd: Number(payload?.productinfo?.quantityAdd),
             integratedUnitPrice: payload.productinfo.integratedUnitPrice,
-            integratedDebitAmount: Number(payload?.productinfo?.quantityAdd) * Number(payload.productinfo.integratedUnitPrice),
+            integratedDebitAmount:
+              Number(payload?.productinfo?.quantityAdd) *
+              Number(payload.productinfo.integratedUnitPrice),
             unitPrice: Number(payload?.productinfo?.unitPrice) || 0,
             debitAmount:
               (Number(payload?.productinfo?.quantityAdd) || 0) *
@@ -111,7 +116,9 @@ const createProduction = async (
               (Number(payload?.productinfo?.quantityAdd) || 0) *
               (Number(payload?.productinfo?.unitPrice) || 0),
             integratedUnitPrice: payload.productinfo.integratedUnitPrice,
-            integratedDebitAmount: Number(payload?.productinfo?.quantityAdd) * Number(payload.productinfo.integratedUnitPrice),
+            integratedDebitAmount:
+              Number(payload?.productinfo?.quantityAdd) *
+              Number(payload.productinfo.integratedUnitPrice),
           },
         });
       }
@@ -139,11 +146,15 @@ const createProduction = async (
             `Raw Material with ID ${item.rawId} not found`,
           );
         }
-        const { unitPrice, integretedUnitePrice, totalqty } = await getUnitPriceFromRawInventory(rawMaterial.id, "PRODUCTION")
+        const { unitPrice, integretedUnitePrice, totalqty } =
+          await getUnitPriceFromRawInventory(rawMaterial.id, "PRODUCTION");
         // return user if quantity not in stock
         // console.log("total qty=", totalqty, "item qty", item.quantity)
         if (totalqty < item.quantity) {
-          throw new AppError(status.NOT_FOUND, `Not Enough {${rawMaterial.name}} in stock`)
+          throw new AppError(
+            status.NOT_FOUND,
+            `Not Enough {${rawMaterial.name}} in stock`,
+          );
         }
         await tx.inventory.create({
           data: {
@@ -156,7 +167,8 @@ const createProduction = async (
             creditAmount:
               (Number(item.quantity) || 0) * (Number(unitPrice) || 0),
             integratedUnitPrice: integretedUnitePrice,
-            integratedCreditAmount: Number(item.quantity) * integretedUnitePrice
+            integratedCreditAmount:
+              Number(item.quantity) * integretedUnitePrice,
           },
         });
       }
@@ -228,13 +240,17 @@ const createProduction = async (
             quantityLess: Number(packmaterial.qty) || 0,
             creditAmount:
               Number(packmaterial.perUnitCost) *
-              (Number(packmaterial.qty) || 0) || 0,
+                (Number(packmaterial.qty) || 0) || 0,
           },
         });
       }
     }
     // 5. Add Final packed Products
-    if (payload.status === "COMPLETE" && payload?.products && payload.products.length > 0) {
+    if (
+      payload.status === "COMPLETE" &&
+      payload?.products &&
+      payload.products.length > 0
+    ) {
       for (const product of payload.products) {
         // if();
         const isProduct = await tx.product.findFirst({
@@ -249,7 +265,8 @@ const createProduction = async (
             `Packing Material Item with ID not found`,
           );
         }
-        const { productIntegretedUnitePrice, productUnitPrice, totalqty } = await getUnitPriceFromProduct(product.productId, "PRODUCTION")
+        const { productIntegretedUnitePrice, productUnitPrice, totalqty } =
+          await getUnitPriceFromProduct(product.productId, "PRODUCTION");
 
         await tx.inventory.create({
           data: {
@@ -267,8 +284,12 @@ const createProduction = async (
               Number(product.unitPrice) * (Number(product.quantityLess) || 0) ||
               null,
             integratedUnitPrice: productIntegretedUnitePrice || 0,
-            integratedDebitAmount: Number(product.quantityAdd || 0) * productIntegretedUnitePrice || 0,
-            integratedCreditAmount: Number(product.quantityLess || 0) * productIntegretedUnitePrice || 0,
+            integratedDebitAmount:
+              Number(product.quantityAdd || 0) * productIntegretedUnitePrice ||
+              0,
+            integratedCreditAmount:
+              Number(product.quantityLess || 0) * productIntegretedUnitePrice ||
+              0,
           },
         });
       }

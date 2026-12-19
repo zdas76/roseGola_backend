@@ -8,6 +8,25 @@ import AppError from "../../errors/AppError";
 import { StatusCodes } from "http-status-codes";
 
 const creatUserToDB = async (payload: TUser) => {
+  const checkUser = await prisma.user.findUnique({
+    where: {
+      email: payload.email,
+    },
+  });
+
+  if (checkUser) {
+    throw new AppError(StatusCodes.BAD_REQUEST, "This email already Used");
+  }
+
+  const checkDesignation = await prisma.designation.findFirst({
+    where: {
+      id: payload.designationId,
+    },
+  });
+
+  if (!checkDesignation) {
+    throw new AppError(StatusCodes.BAD_REQUEST, "No Designation Found");
+  }
   const hashedPassword = bcrypt.hashSync(
     payload.password,
     parseInt(config.hash_round as any),
@@ -20,7 +39,7 @@ const creatUserToDB = async (payload: TUser) => {
       name: payload.name,
       phone: payload.phone,
       role: payload.role,
-      designationId: payload.designationId
+      designationId: payload.designationId,
     },
   });
   return createUser;
@@ -58,7 +77,7 @@ const getUserById = async (id: string) => {
       status: true,
       designation: true,
       notes: true,
-      role: true
+      role: true,
     },
   });
   return result;
@@ -86,7 +105,7 @@ const deleteUserById = async (id: string) => {
   //   },
   // });
   // return null;
-  throw new AppError(StatusCodes.UNAUTHORIZED, "Not possible right now.")
+  throw new AppError(StatusCodes.UNAUTHORIZED, "Not possible right now.");
 };
 
 export const UserService = {

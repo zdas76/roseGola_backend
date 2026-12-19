@@ -71,7 +71,7 @@ model User {
   id            String      @id @default(uuid())
   // userId (recommanded)
   designationId Int
-  email         String      @unique @db.VarChar(30)
+  email         String      @unique @db.VarChar(50)
   password      String
   name          String      @db.VarChar(50)
   phone         String      @db.VarChar(14)
@@ -542,19 +542,19 @@ model Productioniteminfo {
 }
 
 model Notes {
-  id                  Int               @id @default(autoincrement())
+  id                  Int                @id @default(autoincrement())
   purchaseOrderInfoId Int?
   referenceNo         String
   transactionInfoId   Int?
   userId              String
-  user                User              @relation(fields: [userId], references: [id])
+  user                User               @relation(fields: [userId], references: [id])
   note                String
   noteTime            DateTime
-  status              NoteStatus        @default(PENDING)
+  status              NoteStatus         @default(PENDING)
   purchaseOrderInfo   PurchaseOrderInfo? @relation(fields: [purchaseOrderInfoId], references: [id])
   transactionInfo     TransactionInfo?   @relation(fields: [transactionInfoId], references: [id])
-  createdAt           DateTime          @default(now())
-  updatedAt           DateTime          @updatedAt()
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt()
 }
 
 enum NoteStatus {

@@ -62,7 +62,7 @@ export const GenerateVoucherNumber = async (type: string): Promise<string> => {
   if (type === "PRPMV") {
     const lastVoucher = await prisma.transactionInfo.findFirst({
       where: {
-        voucherType: VoucherType.PURCHASE
+        voucherType: VoucherType.PURCHASE,
       },
       orderBy: { id: "desc" },
       select: { voucherNo: true },

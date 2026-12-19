@@ -4,6 +4,8 @@ import config from "../../../config";
 import { TUser } from "./user.validation";
 import { Status } from "../../../generated/prisma/enums";
 import { User } from "../../../generated/prisma/client";
+import AppError from "../../errors/AppError";
+import { StatusCodes } from "http-status-codes";
 
 const creatUserToDB = async (payload: TUser) => {
   const hashedPassword = bcrypt.hashSync(
@@ -17,6 +19,8 @@ const creatUserToDB = async (payload: TUser) => {
       password: hashedPassword,
       name: payload.name,
       phone: payload.phone,
+      role: payload.role,
+      designationId: payload.designationId
     },
   });
   return createUser;
@@ -33,13 +37,14 @@ const getAllUser = async () => {
       name: true,
       phone: true,
       status: true,
+      role: true,
     },
   });
 
   return result;
 };
 
-const getUserById = async (id: number) => {
+const getUserById = async (id: string) => {
   const result = await prisma.user.findFirst({
     where: {
       id: id,
@@ -51,12 +56,15 @@ const getUserById = async (id: number) => {
       name: true,
       phone: true,
       status: true,
+      designation: true,
+      notes: true,
+      role: true
     },
   });
   return result;
 };
 
-const updateUserById = async (id: number, payload: Partial<User>) => {
+const updateUserById = async (id: string, payload: Partial<User>) => {
   const result = await prisma.user.update({
     where: {
       id: id,
@@ -67,17 +75,18 @@ const updateUserById = async (id: number, payload: Partial<User>) => {
   return result;
 };
 
-const deleteUserById = async (id: number) => {
-  const result = await prisma.user.update({
-    where: {
-      id: id,
-      status: Status.ACTIVE,
-    },
-    data: {
-      status: Status.DELETED,
-    },
-  });
-  return result;
+const deleteUserById = async (id: string) => {
+  // const result = await prisma.user.update({
+  //   where: {
+  //     id: id,
+  //     status: Status.ACTIVE,
+  //   },
+  //   data: {
+  //     status: Status.DELETED,
+  //   },
+  // });
+  // return null;
+  throw new AppError(StatusCodes.UNAUTHORIZED, "Not possible right now.")
 };
 
 export const UserService = {

@@ -70,6 +70,11 @@ export type AccountsItem = Prisma.AccountsItemModel
  */
 export type User = Prisma.UserModel
 /**
+ * Model Designation
+ * 
+ */
+export type Designation = Prisma.DesignationModel
+/**
  * Model Employee
  * 
  */
@@ -174,3 +179,8 @@ export type Productionexpenseitem = Prisma.ProductionexpenseitemModel
  * 
  */
 export type Productioniteminfo = Prisma.ProductioniteminfoModel
+/**
+ * Model Notes
+ * 
+ */
+export type Notes = Prisma.NotesModel

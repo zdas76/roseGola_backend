@@ -39,6 +39,7 @@ export type PurchaseOrderInfoSumAggregateOutputType = {
 export type PurchaseOrderInfoMinAggregateOutputType = {
   id: number | null
   orderNo: string | null
+  requisitionType: $Enums.requisitionType | null
   date: Date | null
   partyId: number | null
   status: $Enums.Status | null
@@ -49,6 +50,7 @@ export type PurchaseOrderInfoMinAggregateOutputType = {
 export type PurchaseOrderInfoMaxAggregateOutputType = {
   id: number | null
   orderNo: string | null
+  requisitionType: $Enums.requisitionType | null
   date: Date | null
   partyId: number | null
   status: $Enums.Status | null
@@ -59,6 +61,7 @@ export type PurchaseOrderInfoMaxAggregateOutputType = {
 export type PurchaseOrderInfoCountAggregateOutputType = {
   id: number
   orderNo: number
+  requisitionType: number
   date: number
   partyId: number
   status: number
@@ -81,6 +84,7 @@ export type PurchaseOrderInfoSumAggregateInputType = {
 export type PurchaseOrderInfoMinAggregateInputType = {
   id?: true
   orderNo?: true
+  requisitionType?: true
   date?: true
   partyId?: true
   status?: true
@@ -91,6 +95,7 @@ export type PurchaseOrderInfoMinAggregateInputType = {
 export type PurchaseOrderInfoMaxAggregateInputType = {
   id?: true
   orderNo?: true
+  requisitionType?: true
   date?: true
   partyId?: true
   status?: true
@@ -101,6 +106,7 @@ export type PurchaseOrderInfoMaxAggregateInputType = {
 export type PurchaseOrderInfoCountAggregateInputType = {
   id?: true
   orderNo?: true
+  requisitionType?: true
   date?: true
   partyId?: true
   status?: true
@@ -198,6 +204,7 @@ export type PurchaseOrderInfoGroupByArgs<ExtArgs extends runtime.Types.Extension
 export type PurchaseOrderInfoGroupByOutputType = {
   id: number
   orderNo: string
+  requisitionType: $Enums.requisitionType
   date: Date | null
   partyId: number | null
   status: $Enums.Status
@@ -231,6 +238,7 @@ export type PurchaseOrderInfoWhereInput = {
   NOT?: Prisma.PurchaseOrderInfoWhereInput | Prisma.PurchaseOrderInfoWhereInput[]
   id?: Prisma.IntFilter<"PurchaseOrderInfo"> | number
   orderNo?: Prisma.StringFilter<"PurchaseOrderInfo"> | string
+  requisitionType?: Prisma.EnumrequisitionTypeFilter<"PurchaseOrderInfo"> | $Enums.requisitionType
   date?: Prisma.DateTimeNullableFilter<"PurchaseOrderInfo"> | Date | string | null
   partyId?: Prisma.IntNullableFilter<"PurchaseOrderInfo"> | number | null
   status?: Prisma.EnumStatusFilter<"PurchaseOrderInfo"> | $Enums.Status
@@ -238,11 +246,13 @@ export type PurchaseOrderInfoWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"PurchaseOrderInfo"> | Date | string
   party?: Prisma.XOR<Prisma.PartyNullableScalarRelationFilter, Prisma.PartyWhereInput> | null
   purchaseOrder?: Prisma.PurchaseOrderInventoryListRelationFilter
+  notes?: Prisma.NotesListRelationFilter
 }
 
 export type PurchaseOrderInfoOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   orderNo?: Prisma.SortOrder
+  requisitionType?: Prisma.SortOrder
   date?: Prisma.SortOrderInput | Prisma.SortOrder
   partyId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -250,6 +260,7 @@ export type PurchaseOrderInfoOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   party?: Prisma.PartyOrderByWithRelationInput
   purchaseOrder?: Prisma.PurchaseOrderInventoryOrderByRelationAggregateInput
+  notes?: Prisma.NotesOrderByRelationAggregateInput
   _relevance?: Prisma.PurchaseOrderInfoOrderByRelevanceInput
 }
 
@@ -259,6 +270,7 @@ export type PurchaseOrderInfoWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.PurchaseOrderInfoWhereInput | Prisma.PurchaseOrderInfoWhereInput[]
   OR?: Prisma.PurchaseOrderInfoWhereInput[]
   NOT?: Prisma.PurchaseOrderInfoWhereInput | Prisma.PurchaseOrderInfoWhereInput[]
+  requisitionType?: Prisma.EnumrequisitionTypeFilter<"PurchaseOrderInfo"> | $Enums.requisitionType
   date?: Prisma.DateTimeNullableFilter<"PurchaseOrderInfo"> | Date | string | null
   partyId?: Prisma.IntNullableFilter<"PurchaseOrderInfo"> | number | null
   status?: Prisma.EnumStatusFilter<"PurchaseOrderInfo"> | $Enums.Status
@@ -266,11 +278,13 @@ export type PurchaseOrderInfoWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"PurchaseOrderInfo"> | Date | string
   party?: Prisma.XOR<Prisma.PartyNullableScalarRelationFilter, Prisma.PartyWhereInput> | null
   purchaseOrder?: Prisma.PurchaseOrderInventoryListRelationFilter
+  notes?: Prisma.NotesListRelationFilter
 }, "id" | "orderNo">
 
 export type PurchaseOrderInfoOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   orderNo?: Prisma.SortOrder
+  requisitionType?: Prisma.SortOrder
   date?: Prisma.SortOrderInput | Prisma.SortOrder
   partyId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -289,6 +303,7 @@ export type PurchaseOrderInfoScalarWhereWithAggregatesInput = {
   NOT?: Prisma.PurchaseOrderInfoScalarWhereWithAggregatesInput | Prisma.PurchaseOrderInfoScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"PurchaseOrderInfo"> | number
   orderNo?: Prisma.StringWithAggregatesFilter<"PurchaseOrderInfo"> | string
+  requisitionType?: Prisma.EnumrequisitionTypeWithAggregatesFilter<"PurchaseOrderInfo"> | $Enums.requisitionType
   date?: Prisma.DateTimeNullableWithAggregatesFilter<"PurchaseOrderInfo"> | Date | string | null
   partyId?: Prisma.IntNullableWithAggregatesFilter<"PurchaseOrderInfo"> | number | null
   status?: Prisma.EnumStatusWithAggregatesFilter<"PurchaseOrderInfo"> | $Enums.Status
@@ -298,49 +313,58 @@ export type PurchaseOrderInfoScalarWhereWithAggregatesInput = {
 
 export type PurchaseOrderInfoCreateInput = {
   orderNo: string
+  requisitionType: $Enums.requisitionType
   date?: Date | string | null
   status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
   party?: Prisma.PartyCreateNestedOneWithoutPurchaseOrderInfosInput
   purchaseOrder?: Prisma.PurchaseOrderInventoryCreateNestedManyWithoutPurchaseOrderInput
+  notes?: Prisma.NotesCreateNestedManyWithoutPurchaseOrderInfoInput
 }
 
 export type PurchaseOrderInfoUncheckedCreateInput = {
   id?: number
   orderNo: string
+  requisitionType: $Enums.requisitionType
   date?: Date | string | null
   partyId?: number | null
   status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
   purchaseOrder?: Prisma.PurchaseOrderInventoryUncheckedCreateNestedManyWithoutPurchaseOrderInput
+  notes?: Prisma.NotesUncheckedCreateNestedManyWithoutPurchaseOrderInfoInput
 }
 
 export type PurchaseOrderInfoUpdateInput = {
   orderNo?: Prisma.StringFieldUpdateOperationsInput | string
+  requisitionType?: Prisma.EnumrequisitionTypeFieldUpdateOperationsInput | $Enums.requisitionType
   date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   party?: Prisma.PartyUpdateOneWithoutPurchaseOrderInfosNestedInput
   purchaseOrder?: Prisma.PurchaseOrderInventoryUpdateManyWithoutPurchaseOrderNestedInput
+  notes?: Prisma.NotesUpdateManyWithoutPurchaseOrderInfoNestedInput
 }
 
 export type PurchaseOrderInfoUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   orderNo?: Prisma.StringFieldUpdateOperationsInput | string
+  requisitionType?: Prisma.EnumrequisitionTypeFieldUpdateOperationsInput | $Enums.requisitionType
   date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   partyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   purchaseOrder?: Prisma.PurchaseOrderInventoryUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+  notes?: Prisma.NotesUncheckedUpdateManyWithoutPurchaseOrderInfoNestedInput
 }
 
 export type PurchaseOrderInfoCreateManyInput = {
   id?: number
   orderNo: string
+  requisitionType: $Enums.requisitionType
   date?: Date | string | null
   partyId?: number | null
   status?: $Enums.Status
@@ -350,6 +374,7 @@ export type PurchaseOrderInfoCreateManyInput = {
 
 export type PurchaseOrderInfoUpdateManyMutationInput = {
   orderNo?: Prisma.StringFieldUpdateOperationsInput | string
+  requisitionType?: Prisma.EnumrequisitionTypeFieldUpdateOperationsInput | $Enums.requisitionType
   date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -359,6 +384,7 @@ export type PurchaseOrderInfoUpdateManyMutationInput = {
 export type PurchaseOrderInfoUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   orderNo?: Prisma.StringFieldUpdateOperationsInput | string
+  requisitionType?: Prisma.EnumrequisitionTypeFieldUpdateOperationsInput | $Enums.requisitionType
   date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   partyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
@@ -385,6 +411,7 @@ export type PurchaseOrderInfoOrderByRelevanceInput = {
 export type PurchaseOrderInfoCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   orderNo?: Prisma.SortOrder
+  requisitionType?: Prisma.SortOrder
   date?: Prisma.SortOrder
   partyId?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -400,6 +427,7 @@ export type PurchaseOrderInfoAvgOrderByAggregateInput = {
 export type PurchaseOrderInfoMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   orderNo?: Prisma.SortOrder
+  requisitionType?: Prisma.SortOrder
   date?: Prisma.SortOrder
   partyId?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -410,6 +438,7 @@ export type PurchaseOrderInfoMaxOrderByAggregateInput = {
 export type PurchaseOrderInfoMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   orderNo?: Prisma.SortOrder
+  requisitionType?: Prisma.SortOrder
   date?: Prisma.SortOrder
   partyId?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -469,6 +498,10 @@ export type PurchaseOrderInfoUncheckedUpdateManyWithoutPartyNestedInput = {
   deleteMany?: Prisma.PurchaseOrderInfoScalarWhereInput | Prisma.PurchaseOrderInfoScalarWhereInput[]
 }
 
+export type EnumrequisitionTypeFieldUpdateOperationsInput = {
+  set?: $Enums.requisitionType
+}
+
 export type PurchaseOrderInfoCreateNestedOneWithoutPurchaseOrderInput = {
   create?: Prisma.XOR<Prisma.PurchaseOrderInfoCreateWithoutPurchaseOrderInput, Prisma.PurchaseOrderInfoUncheckedCreateWithoutPurchaseOrderInput>
   connectOrCreate?: Prisma.PurchaseOrderInfoCreateOrConnectWithoutPurchaseOrderInput
@@ -483,23 +516,41 @@ export type PurchaseOrderInfoUpdateOneRequiredWithoutPurchaseOrderNestedInput = 
   update?: Prisma.XOR<Prisma.XOR<Prisma.PurchaseOrderInfoUpdateToOneWithWhereWithoutPurchaseOrderInput, Prisma.PurchaseOrderInfoUpdateWithoutPurchaseOrderInput>, Prisma.PurchaseOrderInfoUncheckedUpdateWithoutPurchaseOrderInput>
 }
 
+export type PurchaseOrderInfoCreateNestedOneWithoutNotesInput = {
+  create?: Prisma.XOR<Prisma.PurchaseOrderInfoCreateWithoutNotesInput, Prisma.PurchaseOrderInfoUncheckedCreateWithoutNotesInput>
+  connectOrCreate?: Prisma.PurchaseOrderInfoCreateOrConnectWithoutNotesInput
+  connect?: Prisma.PurchaseOrderInfoWhereUniqueInput
+}
+
+export type PurchaseOrderInfoUpdateOneRequiredWithoutNotesNestedInput = {
+  create?: Prisma.XOR<Prisma.PurchaseOrderInfoCreateWithoutNotesInput, Prisma.PurchaseOrderInfoUncheckedCreateWithoutNotesInput>
+  connectOrCreate?: Prisma.PurchaseOrderInfoCreateOrConnectWithoutNotesInput
+  upsert?: Prisma.PurchaseOrderInfoUpsertWithoutNotesInput
+  connect?: Prisma.PurchaseOrderInfoWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PurchaseOrderInfoUpdateToOneWithWhereWithoutNotesInput, Prisma.PurchaseOrderInfoUpdateWithoutNotesInput>, Prisma.PurchaseOrderInfoUncheckedUpdateWithoutNotesInput>
+}
+
 export type PurchaseOrderInfoCreateWithoutPartyInput = {
   orderNo: string
+  requisitionType: $Enums.requisitionType
   date?: Date | string | null
   status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
   purchaseOrder?: Prisma.PurchaseOrderInventoryCreateNestedManyWithoutPurchaseOrderInput
+  notes?: Prisma.NotesCreateNestedManyWithoutPurchaseOrderInfoInput
 }
 
 export type PurchaseOrderInfoUncheckedCreateWithoutPartyInput = {
   id?: number
   orderNo: string
+  requisitionType: $Enums.requisitionType
   date?: Date | string | null
   status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
   purchaseOrder?: Prisma.PurchaseOrderInventoryUncheckedCreateNestedManyWithoutPurchaseOrderInput
+  notes?: Prisma.NotesUncheckedCreateNestedManyWithoutPurchaseOrderInfoInput
 }
 
 export type PurchaseOrderInfoCreateOrConnectWithoutPartyInput = {
@@ -534,6 +585,7 @@ export type PurchaseOrderInfoScalarWhereInput = {
   NOT?: Prisma.PurchaseOrderInfoScalarWhereInput | Prisma.PurchaseOrderInfoScalarWhereInput[]
   id?: Prisma.IntFilter<"PurchaseOrderInfo"> | number
   orderNo?: Prisma.StringFilter<"PurchaseOrderInfo"> | string
+  requisitionType?: Prisma.EnumrequisitionTypeFilter<"PurchaseOrderInfo"> | $Enums.requisitionType
   date?: Prisma.DateTimeNullableFilter<"PurchaseOrderInfo"> | Date | string | null
   partyId?: Prisma.IntNullableFilter<"PurchaseOrderInfo"> | number | null
   status?: Prisma.EnumStatusFilter<"PurchaseOrderInfo"> | $Enums.Status
@@ -543,21 +595,25 @@ export type PurchaseOrderInfoScalarWhereInput = {
 
 export type PurchaseOrderInfoCreateWithoutPurchaseOrderInput = {
   orderNo: string
+  requisitionType: $Enums.requisitionType
   date?: Date | string | null
   status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
   party?: Prisma.PartyCreateNestedOneWithoutPurchaseOrderInfosInput
+  notes?: Prisma.NotesCreateNestedManyWithoutPurchaseOrderInfoInput
 }
 
 export type PurchaseOrderInfoUncheckedCreateWithoutPurchaseOrderInput = {
   id?: number
   orderNo: string
+  requisitionType: $Enums.requisitionType
   date?: Date | string | null
   partyId?: number | null
   status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
+  notes?: Prisma.NotesUncheckedCreateNestedManyWithoutPurchaseOrderInfoInput
 }
 
 export type PurchaseOrderInfoCreateOrConnectWithoutPurchaseOrderInput = {
@@ -578,26 +634,93 @@ export type PurchaseOrderInfoUpdateToOneWithWhereWithoutPurchaseOrderInput = {
 
 export type PurchaseOrderInfoUpdateWithoutPurchaseOrderInput = {
   orderNo?: Prisma.StringFieldUpdateOperationsInput | string
+  requisitionType?: Prisma.EnumrequisitionTypeFieldUpdateOperationsInput | $Enums.requisitionType
   date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   party?: Prisma.PartyUpdateOneWithoutPurchaseOrderInfosNestedInput
+  notes?: Prisma.NotesUpdateManyWithoutPurchaseOrderInfoNestedInput
 }
 
 export type PurchaseOrderInfoUncheckedUpdateWithoutPurchaseOrderInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   orderNo?: Prisma.StringFieldUpdateOperationsInput | string
+  requisitionType?: Prisma.EnumrequisitionTypeFieldUpdateOperationsInput | $Enums.requisitionType
   date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   partyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notes?: Prisma.NotesUncheckedUpdateManyWithoutPurchaseOrderInfoNestedInput
+}
+
+export type PurchaseOrderInfoCreateWithoutNotesInput = {
+  orderNo: string
+  requisitionType: $Enums.requisitionType
+  date?: Date | string | null
+  status?: $Enums.Status
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  party?: Prisma.PartyCreateNestedOneWithoutPurchaseOrderInfosInput
+  purchaseOrder?: Prisma.PurchaseOrderInventoryCreateNestedManyWithoutPurchaseOrderInput
+}
+
+export type PurchaseOrderInfoUncheckedCreateWithoutNotesInput = {
+  id?: number
+  orderNo: string
+  requisitionType: $Enums.requisitionType
+  date?: Date | string | null
+  partyId?: number | null
+  status?: $Enums.Status
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  purchaseOrder?: Prisma.PurchaseOrderInventoryUncheckedCreateNestedManyWithoutPurchaseOrderInput
+}
+
+export type PurchaseOrderInfoCreateOrConnectWithoutNotesInput = {
+  where: Prisma.PurchaseOrderInfoWhereUniqueInput
+  create: Prisma.XOR<Prisma.PurchaseOrderInfoCreateWithoutNotesInput, Prisma.PurchaseOrderInfoUncheckedCreateWithoutNotesInput>
+}
+
+export type PurchaseOrderInfoUpsertWithoutNotesInput = {
+  update: Prisma.XOR<Prisma.PurchaseOrderInfoUpdateWithoutNotesInput, Prisma.PurchaseOrderInfoUncheckedUpdateWithoutNotesInput>
+  create: Prisma.XOR<Prisma.PurchaseOrderInfoCreateWithoutNotesInput, Prisma.PurchaseOrderInfoUncheckedCreateWithoutNotesInput>
+  where?: Prisma.PurchaseOrderInfoWhereInput
+}
+
+export type PurchaseOrderInfoUpdateToOneWithWhereWithoutNotesInput = {
+  where?: Prisma.PurchaseOrderInfoWhereInput
+  data: Prisma.XOR<Prisma.PurchaseOrderInfoUpdateWithoutNotesInput, Prisma.PurchaseOrderInfoUncheckedUpdateWithoutNotesInput>
+}
+
+export type PurchaseOrderInfoUpdateWithoutNotesInput = {
+  orderNo?: Prisma.StringFieldUpdateOperationsInput | string
+  requisitionType?: Prisma.EnumrequisitionTypeFieldUpdateOperationsInput | $Enums.requisitionType
+  date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  party?: Prisma.PartyUpdateOneWithoutPurchaseOrderInfosNestedInput
+  purchaseOrder?: Prisma.PurchaseOrderInventoryUpdateManyWithoutPurchaseOrderNestedInput
+}
+
+export type PurchaseOrderInfoUncheckedUpdateWithoutNotesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  orderNo?: Prisma.StringFieldUpdateOperationsInput | string
+  requisitionType?: Prisma.EnumrequisitionTypeFieldUpdateOperationsInput | $Enums.requisitionType
+  date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  partyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchaseOrder?: Prisma.PurchaseOrderInventoryUncheckedUpdateManyWithoutPurchaseOrderNestedInput
 }
 
 export type PurchaseOrderInfoCreateManyPartyInput = {
   id?: number
   orderNo: string
+  requisitionType: $Enums.requisitionType
   date?: Date | string | null
   status?: $Enums.Status
   createdAt?: Date | string
@@ -606,26 +729,31 @@ export type PurchaseOrderInfoCreateManyPartyInput = {
 
 export type PurchaseOrderInfoUpdateWithoutPartyInput = {
   orderNo?: Prisma.StringFieldUpdateOperationsInput | string
+  requisitionType?: Prisma.EnumrequisitionTypeFieldUpdateOperationsInput | $Enums.requisitionType
   date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   purchaseOrder?: Prisma.PurchaseOrderInventoryUpdateManyWithoutPurchaseOrderNestedInput
+  notes?: Prisma.NotesUpdateManyWithoutPurchaseOrderInfoNestedInput
 }
 
 export type PurchaseOrderInfoUncheckedUpdateWithoutPartyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   orderNo?: Prisma.StringFieldUpdateOperationsInput | string
+  requisitionType?: Prisma.EnumrequisitionTypeFieldUpdateOperationsInput | $Enums.requisitionType
   date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   purchaseOrder?: Prisma.PurchaseOrderInventoryUncheckedUpdateManyWithoutPurchaseOrderNestedInput
+  notes?: Prisma.NotesUncheckedUpdateManyWithoutPurchaseOrderInfoNestedInput
 }
 
 export type PurchaseOrderInfoUncheckedUpdateManyWithoutPartyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   orderNo?: Prisma.StringFieldUpdateOperationsInput | string
+  requisitionType?: Prisma.EnumrequisitionTypeFieldUpdateOperationsInput | $Enums.requisitionType
   date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -639,10 +767,12 @@ export type PurchaseOrderInfoUncheckedUpdateManyWithoutPartyInput = {
 
 export type PurchaseOrderInfoCountOutputType = {
   purchaseOrder: number
+  notes: number
 }
 
 export type PurchaseOrderInfoCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   purchaseOrder?: boolean | PurchaseOrderInfoCountOutputTypeCountPurchaseOrderArgs
+  notes?: boolean | PurchaseOrderInfoCountOutputTypeCountNotesArgs
 }
 
 /**
@@ -662,10 +792,18 @@ export type PurchaseOrderInfoCountOutputTypeCountPurchaseOrderArgs<ExtArgs exten
   where?: Prisma.PurchaseOrderInventoryWhereInput
 }
 
+/**
+ * PurchaseOrderInfoCountOutputType without action
+ */
+export type PurchaseOrderInfoCountOutputTypeCountNotesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotesWhereInput
+}
+
 
 export type PurchaseOrderInfoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   orderNo?: boolean
+  requisitionType?: boolean
   date?: boolean
   partyId?: boolean
   status?: boolean
@@ -673,6 +811,7 @@ export type PurchaseOrderInfoSelect<ExtArgs extends runtime.Types.Extensions.Int
   updatedAt?: boolean
   party?: boolean | Prisma.PurchaseOrderInfo$partyArgs<ExtArgs>
   purchaseOrder?: boolean | Prisma.PurchaseOrderInfo$purchaseOrderArgs<ExtArgs>
+  notes?: boolean | Prisma.PurchaseOrderInfo$notesArgs<ExtArgs>
   _count?: boolean | Prisma.PurchaseOrderInfoCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["purchaseOrderInfo"]>
 
@@ -681,6 +820,7 @@ export type PurchaseOrderInfoSelect<ExtArgs extends runtime.Types.Extensions.Int
 export type PurchaseOrderInfoSelectScalar = {
   id?: boolean
   orderNo?: boolean
+  requisitionType?: boolean
   date?: boolean
   partyId?: boolean
   status?: boolean
@@ -688,10 +828,11 @@ export type PurchaseOrderInfoSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PurchaseOrderInfoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderNo" | "date" | "partyId" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["purchaseOrderInfo"]>
+export type PurchaseOrderInfoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderNo" | "requisitionType" | "date" | "partyId" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["purchaseOrderInfo"]>
 export type PurchaseOrderInfoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   party?: boolean | Prisma.PurchaseOrderInfo$partyArgs<ExtArgs>
   purchaseOrder?: boolean | Prisma.PurchaseOrderInfo$purchaseOrderArgs<ExtArgs>
+  notes?: boolean | Prisma.PurchaseOrderInfo$notesArgs<ExtArgs>
   _count?: boolean | Prisma.PurchaseOrderInfoCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -700,10 +841,12 @@ export type $PurchaseOrderInfoPayload<ExtArgs extends runtime.Types.Extensions.I
   objects: {
     party: Prisma.$PartyPayload<ExtArgs> | null
     purchaseOrder: Prisma.$PurchaseOrderInventoryPayload<ExtArgs>[]
+    notes: Prisma.$NotesPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     orderNo: string
+    requisitionType: $Enums.requisitionType
     date: Date | null
     partyId: number | null
     status: $Enums.Status
@@ -1051,6 +1194,7 @@ export interface Prisma__PurchaseOrderInfoClient<T, Null = never, ExtArgs extend
   readonly [Symbol.toStringTag]: "PrismaPromise"
   party<T extends Prisma.PurchaseOrderInfo$partyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseOrderInfo$partyArgs<ExtArgs>>): Prisma.Prisma__PartyClient<runtime.Types.Result.GetResult<Prisma.$PartyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   purchaseOrder<T extends Prisma.PurchaseOrderInfo$purchaseOrderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseOrderInfo$purchaseOrderArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderInventoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notes<T extends Prisma.PurchaseOrderInfo$notesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseOrderInfo$notesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1082,6 +1226,7 @@ export interface Prisma__PurchaseOrderInfoClient<T, Null = never, ExtArgs extend
 export interface PurchaseOrderInfoFieldRefs {
   readonly id: Prisma.FieldRef<"PurchaseOrderInfo", 'Int'>
   readonly orderNo: Prisma.FieldRef<"PurchaseOrderInfo", 'String'>
+  readonly requisitionType: Prisma.FieldRef<"PurchaseOrderInfo", 'requisitionType'>
   readonly date: Prisma.FieldRef<"PurchaseOrderInfo", 'DateTime'>
   readonly partyId: Prisma.FieldRef<"PurchaseOrderInfo", 'Int'>
   readonly status: Prisma.FieldRef<"PurchaseOrderInfo", 'Status'>
@@ -1475,6 +1620,30 @@ export type PurchaseOrderInfo$purchaseOrderArgs<ExtArgs extends runtime.Types.Ex
   take?: number
   skip?: number
   distinct?: Prisma.PurchaseOrderInventoryScalarFieldEnum | Prisma.PurchaseOrderInventoryScalarFieldEnum[]
+}
+
+/**
+ * PurchaseOrderInfo.notes
+ */
+export type PurchaseOrderInfo$notesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Notes
+   */
+  select?: Prisma.NotesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Notes
+   */
+  omit?: Prisma.NotesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotesInclude<ExtArgs> | null
+  where?: Prisma.NotesWhereInput
+  orderBy?: Prisma.NotesOrderByWithRelationInput | Prisma.NotesOrderByWithRelationInput[]
+  cursor?: Prisma.NotesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotesScalarFieldEnum | Prisma.NotesScalarFieldEnum[]
 }
 
 /**

@@ -403,6 +403,7 @@ export const ModelName = {
   AccountHead: 'AccountHead',
   AccountsItem: 'AccountsItem',
   User: 'User',
+  Designation: 'Designation',
   Employee: 'Employee',
   Party: 'Party',
   Product: 'Product',
@@ -423,7 +424,8 @@ export const ModelName = {
   IngredientExpneseItems: 'IngredientExpneseItems',
   ProductionExpensesInventory: 'ProductionExpensesInventory',
   Productionexpenseitem: 'Productionexpenseitem',
-  Productioniteminfo: 'Productioniteminfo'
+  Productioniteminfo: 'Productioniteminfo',
+  Notes: 'Notes'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -439,7 +441,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "category" | "subCategory" | "unit" | "accountHead" | "accountsItem" | "user" | "employee" | "party" | "product" | "rawMaterial" | "packingMaterial" | "purchaseOrderInfo" | "purchaseOrderInventory" | "bankAccount" | "bankTransaction" | "inventory" | "pMInventory" | "transactionInfo" | "requestInventory" | "journal" | "productionIngradient" | "ingredientRawMaterial" | "ingredientPackingMaterial" | "ingredientExpneseItems" | "productionExpensesInventory" | "productionexpenseitem" | "productioniteminfo"
+    modelProps: "category" | "subCategory" | "unit" | "accountHead" | "accountsItem" | "user" | "designation" | "employee" | "party" | "product" | "rawMaterial" | "packingMaterial" | "purchaseOrderInfo" | "purchaseOrderInventory" | "bankAccount" | "bankTransaction" | "inventory" | "pMInventory" | "transactionInfo" | "requestInventory" | "journal" | "productionIngradient" | "ingredientRawMaterial" | "ingredientPackingMaterial" | "ingredientExpneseItems" | "productionExpensesInventory" | "productionexpenseitem" | "productioniteminfo" | "notes"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -836,6 +838,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
+        }
+      }
+    }
+    Designation: {
+      payload: Prisma.$DesignationPayload<ExtArgs>
+      fields: Prisma.DesignationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DesignationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DesignationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DesignationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DesignationPayload>
+        }
+        findFirst: {
+          args: Prisma.DesignationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DesignationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DesignationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DesignationPayload>
+        }
+        findMany: {
+          args: Prisma.DesignationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DesignationPayload>[]
+        }
+        create: {
+          args: Prisma.DesignationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DesignationPayload>
+        }
+        createMany: {
+          args: Prisma.DesignationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.DesignationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DesignationPayload>
+        }
+        update: {
+          args: Prisma.DesignationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DesignationPayload>
+        }
+        deleteMany: {
+          args: Prisma.DesignationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DesignationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.DesignationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DesignationPayload>
+        }
+        aggregate: {
+          args: Prisma.DesignationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDesignation>
+        }
+        groupBy: {
+          args: Prisma.DesignationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DesignationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DesignationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DesignationCountAggregateOutputType> | number
         }
       }
     }
@@ -2225,6 +2293,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Notes: {
+      payload: Prisma.$NotesPayload<ExtArgs>
+      fields: Prisma.NotesFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NotesFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotesPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NotesFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotesPayload>
+        }
+        findFirst: {
+          args: Prisma.NotesFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotesPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NotesFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotesPayload>
+        }
+        findMany: {
+          args: Prisma.NotesFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotesPayload>[]
+        }
+        create: {
+          args: Prisma.NotesCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotesPayload>
+        }
+        createMany: {
+          args: Prisma.NotesCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.NotesDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotesPayload>
+        }
+        update: {
+          args: Prisma.NotesUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotesPayload>
+        }
+        deleteMany: {
+          args: Prisma.NotesDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NotesUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.NotesUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotesPayload>
+        }
+        aggregate: {
+          args: Prisma.NotesAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNotes>
+        }
+        groupBy: {
+          args: Prisma.NotesGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NotesGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NotesCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NotesCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2320,6 +2454,7 @@ export type AccountsItemScalarFieldEnum = (typeof AccountsItemScalarFieldEnum)[k
 
 export const UserScalarFieldEnum = {
   id: 'id',
+  designationId: 'designationId',
   email: 'email',
   password: 'password',
   name: 'name',
@@ -2331,6 +2466,18 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const DesignationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  qualification: 'qualification',
+  responsibility: 'responsibility',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DesignationScalarFieldEnum = (typeof DesignationScalarFieldEnum)[keyof typeof DesignationScalarFieldEnum]
 
 
 export const EmployeeScalarFieldEnum = {
@@ -2374,6 +2521,7 @@ export const ProductScalarFieldEnum = {
   subCategoryId: 'subCategoryId',
   minPrice: 'minPrice',
   size: 'size',
+  minimumSalePrice: 'minimumSalePrice',
   quantity: 'quantity',
   unitPrice: 'unitPrice',
   alertQuantity: 'alertQuantity',
@@ -2430,6 +2578,7 @@ export type PackingMaterialScalarFieldEnum = (typeof PackingMaterialScalarFieldE
 export const PurchaseOrderInfoScalarFieldEnum = {
   id: 'id',
   orderNo: 'orderNo',
+  requisitionType: 'requisitionType',
   date: 'date',
   partyId: 'partyId',
   status: 'status',
@@ -2445,14 +2594,14 @@ export const PurchaseOrderInventoryScalarFieldEnum = {
   purchaseOrderId: 'purchaseOrderId',
   productId: 'productId',
   rawId: 'rawId',
+  packingMaterialId: 'packingMaterialId',
   unitPrice: 'unitPrice',
   quantity: 'quantity',
   remarks: 'remarks',
   amount: 'amount',
   status: 'status',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  packingMaterialId: 'packingMaterialId'
+  updatedAt: 'updatedAt'
 } as const
 
 export type PurchaseOrderInventoryScalarFieldEnum = (typeof PurchaseOrderInventoryScalarFieldEnum)[keyof typeof PurchaseOrderInventoryScalarFieldEnum]
@@ -2542,6 +2691,7 @@ export const TransactionInfoScalarFieldEnum = {
   voucherNo: 'voucherNo',
   invoiceNo: 'invoiceNo',
   status: 'status',
+  paymentStatus: 'paymentStatus',
   date: 'date',
   partyId: 'partyId',
   voucherType: 'voucherType',
@@ -2673,6 +2823,22 @@ export const ProductioniteminfoScalarFieldEnum = {
 export type ProductioniteminfoScalarFieldEnum = (typeof ProductioniteminfoScalarFieldEnum)[keyof typeof ProductioniteminfoScalarFieldEnum]
 
 
+export const NotesScalarFieldEnum = {
+  id: 'id',
+  purchaseOrderInfoId: 'purchaseOrderInfoId',
+  referenceNo: 'referenceNo',
+  transactionInfoId: 'transactionInfoId',
+  userId: 'userId',
+  note: 'note',
+  noteTime: 'noteTime',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NotesScalarFieldEnum = (typeof NotesScalarFieldEnum)[keyof typeof NotesScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2720,6 +2886,7 @@ export type AccountsItemOrderByRelevanceFieldEnum = (typeof AccountsItemOrderByR
 
 
 export const UserOrderByRelevanceFieldEnum = {
+  id: 'id',
   email: 'email',
   password: 'password',
   name: 'name',
@@ -2735,6 +2902,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const DesignationOrderByRelevanceFieldEnum = {
+  name: 'name',
+  qualification: 'qualification',
+  responsibility: 'responsibility'
+} as const
+
+export type DesignationOrderByRelevanceFieldEnum = (typeof DesignationOrderByRelevanceFieldEnum)[keyof typeof DesignationOrderByRelevanceFieldEnum]
 
 
 export const EmployeeOrderByRelevanceFieldEnum = {
@@ -2843,6 +3019,15 @@ export const ProductioniteminfoOrderByRelevanceFieldEnum = {
 export type ProductioniteminfoOrderByRelevanceFieldEnum = (typeof ProductioniteminfoOrderByRelevanceFieldEnum)[keyof typeof ProductioniteminfoOrderByRelevanceFieldEnum]
 
 
+export const NotesOrderByRelevanceFieldEnum = {
+  referenceNo: 'referenceNo',
+  userId: 'userId',
+  note: 'note'
+} as const
+
+export type NotesOrderByRelevanceFieldEnum = (typeof NotesOrderByRelevanceFieldEnum)[keyof typeof NotesOrderByRelevanceFieldEnum]
+
+
 
 /**
  * Field references
@@ -2906,6 +3091,13 @@ export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
+ * Reference to a field of type 'requisitionType'
+ */
+export type EnumrequisitionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'requisitionType'>
+    
+
+
+/**
  * Reference to a field of type 'Department'
  */
 export type EnumDepartmentFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Department'>
@@ -2927,6 +3119,13 @@ export type EnumTxStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'PaymentStatus'
+ */
+export type EnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus'>
+    
+
+
+/**
  * Reference to a field of type 'VoucherType'
  */
 export type EnumVoucherTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'VoucherType'>
@@ -2937,6 +3136,13 @@ export type EnumVoucherTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
  * Reference to a field of type 'productioniteminfo_status'
  */
 export type Enumproductioniteminfo_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'productioniteminfo_status'>
+    
+
+
+/**
+ * Reference to a field of type 'NoteStatus'
+ */
+export type EnumNoteStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NoteStatus'>
     
 
 /**
@@ -3096,6 +3302,7 @@ export type GlobalOmitConfig = {
   accountHead?: Prisma.AccountHeadOmit
   accountsItem?: Prisma.AccountsItemOmit
   user?: Prisma.UserOmit
+  designation?: Prisma.DesignationOmit
   employee?: Prisma.EmployeeOmit
   party?: Prisma.PartyOmit
   product?: Prisma.ProductOmit
@@ -3117,6 +3324,7 @@ export type GlobalOmitConfig = {
   productionExpensesInventory?: Prisma.ProductionExpensesInventoryOmit
   productionexpenseitem?: Prisma.ProductionexpenseitemOmit
   productioniteminfo?: Prisma.ProductioniteminfoOmit
+  notes?: Prisma.NotesOmit
 }
 
 /* Types for Logging */

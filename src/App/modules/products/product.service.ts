@@ -26,6 +26,7 @@ const createProduct = async (payload: TcreateProduct) => {
       unitId: payload.unitId,
       subCategoryId: payload.subCategoryId,
       minPrice: payload.minPrice || 0,
+      minimumSalePrice: payload.minimumSalePrice,
       size: Number(payload.size),
       openingDate: new Date(payload.initialStock.date),
       openingAmount: Number(payload.initialStock.amount),
@@ -49,6 +50,9 @@ const createProduct = async (payload: TcreateProduct) => {
 
 const gerProduct = async () => {
   const result = await prisma.product.findMany({
+    where: {
+      isDeleted: false
+    },
     include: {
       unit: {
         select: {
@@ -62,6 +66,9 @@ const gerProduct = async () => {
         },
       },
     },
+    orderBy: {
+      id: "desc"
+    }
   });
 
   return result;
@@ -71,6 +78,7 @@ const gerProductById = async (id: number) => {
   const result = await prisma.product.findFirst({
     where: {
       id: id,
+      isDeleted: true
     },
   });
 
@@ -96,6 +104,7 @@ const updateProductById = async (id: number, payload: Partial<Product>) => {
       unitId: payload.unitId,
       subCategoryId: payload.subCategoryId,
       minPrice: payload.minPrice || 0,
+      minimumSalePrice: payload.minimumSalePrice,
       size: payload.size,
       alertQuantity: payload.alertQuantity,
     },

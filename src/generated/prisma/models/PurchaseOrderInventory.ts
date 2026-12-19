@@ -31,10 +31,10 @@ export type PurchaseOrderInventoryAvgAggregateOutputType = {
   purchaseOrderId: number | null
   productId: number | null
   rawId: number | null
+  packingMaterialId: number | null
   unitPrice: number | null
   quantity: number | null
   amount: number | null
-  packingMaterialId: number | null
 }
 
 export type PurchaseOrderInventorySumAggregateOutputType = {
@@ -42,10 +42,10 @@ export type PurchaseOrderInventorySumAggregateOutputType = {
   purchaseOrderId: number | null
   productId: number | null
   rawId: number | null
+  packingMaterialId: number | null
   unitPrice: number | null
   quantity: number | null
   amount: number | null
-  packingMaterialId: number | null
 }
 
 export type PurchaseOrderInventoryMinAggregateOutputType = {
@@ -53,6 +53,7 @@ export type PurchaseOrderInventoryMinAggregateOutputType = {
   purchaseOrderId: number | null
   productId: number | null
   rawId: number | null
+  packingMaterialId: number | null
   unitPrice: number | null
   quantity: number | null
   remarks: string | null
@@ -60,7 +61,6 @@ export type PurchaseOrderInventoryMinAggregateOutputType = {
   status: $Enums.Status | null
   createdAt: Date | null
   updatedAt: Date | null
-  packingMaterialId: number | null
 }
 
 export type PurchaseOrderInventoryMaxAggregateOutputType = {
@@ -68,6 +68,7 @@ export type PurchaseOrderInventoryMaxAggregateOutputType = {
   purchaseOrderId: number | null
   productId: number | null
   rawId: number | null
+  packingMaterialId: number | null
   unitPrice: number | null
   quantity: number | null
   remarks: string | null
@@ -75,7 +76,6 @@ export type PurchaseOrderInventoryMaxAggregateOutputType = {
   status: $Enums.Status | null
   createdAt: Date | null
   updatedAt: Date | null
-  packingMaterialId: number | null
 }
 
 export type PurchaseOrderInventoryCountAggregateOutputType = {
@@ -83,6 +83,7 @@ export type PurchaseOrderInventoryCountAggregateOutputType = {
   purchaseOrderId: number
   productId: number
   rawId: number
+  packingMaterialId: number
   unitPrice: number
   quantity: number
   remarks: number
@@ -90,7 +91,6 @@ export type PurchaseOrderInventoryCountAggregateOutputType = {
   status: number
   createdAt: number
   updatedAt: number
-  packingMaterialId: number
   _all: number
 }
 
@@ -100,10 +100,10 @@ export type PurchaseOrderInventoryAvgAggregateInputType = {
   purchaseOrderId?: true
   productId?: true
   rawId?: true
+  packingMaterialId?: true
   unitPrice?: true
   quantity?: true
   amount?: true
-  packingMaterialId?: true
 }
 
 export type PurchaseOrderInventorySumAggregateInputType = {
@@ -111,10 +111,10 @@ export type PurchaseOrderInventorySumAggregateInputType = {
   purchaseOrderId?: true
   productId?: true
   rawId?: true
+  packingMaterialId?: true
   unitPrice?: true
   quantity?: true
   amount?: true
-  packingMaterialId?: true
 }
 
 export type PurchaseOrderInventoryMinAggregateInputType = {
@@ -122,6 +122,7 @@ export type PurchaseOrderInventoryMinAggregateInputType = {
   purchaseOrderId?: true
   productId?: true
   rawId?: true
+  packingMaterialId?: true
   unitPrice?: true
   quantity?: true
   remarks?: true
@@ -129,7 +130,6 @@ export type PurchaseOrderInventoryMinAggregateInputType = {
   status?: true
   createdAt?: true
   updatedAt?: true
-  packingMaterialId?: true
 }
 
 export type PurchaseOrderInventoryMaxAggregateInputType = {
@@ -137,6 +137,7 @@ export type PurchaseOrderInventoryMaxAggregateInputType = {
   purchaseOrderId?: true
   productId?: true
   rawId?: true
+  packingMaterialId?: true
   unitPrice?: true
   quantity?: true
   remarks?: true
@@ -144,7 +145,6 @@ export type PurchaseOrderInventoryMaxAggregateInputType = {
   status?: true
   createdAt?: true
   updatedAt?: true
-  packingMaterialId?: true
 }
 
 export type PurchaseOrderInventoryCountAggregateInputType = {
@@ -152,6 +152,7 @@ export type PurchaseOrderInventoryCountAggregateInputType = {
   purchaseOrderId?: true
   productId?: true
   rawId?: true
+  packingMaterialId?: true
   unitPrice?: true
   quantity?: true
   remarks?: true
@@ -159,7 +160,6 @@ export type PurchaseOrderInventoryCountAggregateInputType = {
   status?: true
   createdAt?: true
   updatedAt?: true
-  packingMaterialId?: true
   _all?: true
 }
 
@@ -254,6 +254,7 @@ export type PurchaseOrderInventoryGroupByOutputType = {
   purchaseOrderId: number
   productId: number | null
   rawId: number | null
+  packingMaterialId: number | null
   unitPrice: number
   quantity: number
   remarks: string | null
@@ -261,7 +262,6 @@ export type PurchaseOrderInventoryGroupByOutputType = {
   status: $Enums.Status
   createdAt: Date
   updatedAt: Date
-  packingMaterialId: number | null
   _count: PurchaseOrderInventoryCountAggregateOutputType | null
   _avg: PurchaseOrderInventoryAvgAggregateOutputType | null
   _sum: PurchaseOrderInventorySumAggregateOutputType | null
@@ -292,6 +292,7 @@ export type PurchaseOrderInventoryWhereInput = {
   purchaseOrderId?: Prisma.IntFilter<"PurchaseOrderInventory"> | number
   productId?: Prisma.IntNullableFilter<"PurchaseOrderInventory"> | number | null
   rawId?: Prisma.IntNullableFilter<"PurchaseOrderInventory"> | number | null
+  packingMaterialId?: Prisma.IntNullableFilter<"PurchaseOrderInventory"> | number | null
   unitPrice?: Prisma.FloatFilter<"PurchaseOrderInventory"> | number
   quantity?: Prisma.FloatFilter<"PurchaseOrderInventory"> | number
   remarks?: Prisma.StringNullableFilter<"PurchaseOrderInventory"> | string | null
@@ -299,7 +300,6 @@ export type PurchaseOrderInventoryWhereInput = {
   status?: Prisma.EnumStatusFilter<"PurchaseOrderInventory"> | $Enums.Status
   createdAt?: Prisma.DateTimeFilter<"PurchaseOrderInventory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PurchaseOrderInventory"> | Date | string
-  packingMaterialId?: Prisma.IntNullableFilter<"PurchaseOrderInventory"> | number | null
   packingMaterial?: Prisma.XOR<Prisma.PackingMaterialNullableScalarRelationFilter, Prisma.PackingMaterialWhereInput> | null
   product?: Prisma.XOR<Prisma.ProductNullableScalarRelationFilter, Prisma.ProductWhereInput> | null
   purchaseOrder?: Prisma.XOR<Prisma.PurchaseOrderInfoScalarRelationFilter, Prisma.PurchaseOrderInfoWhereInput>
@@ -311,6 +311,7 @@ export type PurchaseOrderInventoryOrderByWithRelationInput = {
   purchaseOrderId?: Prisma.SortOrder
   productId?: Prisma.SortOrderInput | Prisma.SortOrder
   rawId?: Prisma.SortOrderInput | Prisma.SortOrder
+  packingMaterialId?: Prisma.SortOrderInput | Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   remarks?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -318,7 +319,6 @@ export type PurchaseOrderInventoryOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  packingMaterialId?: Prisma.SortOrderInput | Prisma.SortOrder
   packingMaterial?: Prisma.PackingMaterialOrderByWithRelationInput
   product?: Prisma.ProductOrderByWithRelationInput
   purchaseOrder?: Prisma.PurchaseOrderInfoOrderByWithRelationInput
@@ -334,6 +334,7 @@ export type PurchaseOrderInventoryWhereUniqueInput = Prisma.AtLeast<{
   purchaseOrderId?: Prisma.IntFilter<"PurchaseOrderInventory"> | number
   productId?: Prisma.IntNullableFilter<"PurchaseOrderInventory"> | number | null
   rawId?: Prisma.IntNullableFilter<"PurchaseOrderInventory"> | number | null
+  packingMaterialId?: Prisma.IntNullableFilter<"PurchaseOrderInventory"> | number | null
   unitPrice?: Prisma.FloatFilter<"PurchaseOrderInventory"> | number
   quantity?: Prisma.FloatFilter<"PurchaseOrderInventory"> | number
   remarks?: Prisma.StringNullableFilter<"PurchaseOrderInventory"> | string | null
@@ -341,7 +342,6 @@ export type PurchaseOrderInventoryWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumStatusFilter<"PurchaseOrderInventory"> | $Enums.Status
   createdAt?: Prisma.DateTimeFilter<"PurchaseOrderInventory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PurchaseOrderInventory"> | Date | string
-  packingMaterialId?: Prisma.IntNullableFilter<"PurchaseOrderInventory"> | number | null
   packingMaterial?: Prisma.XOR<Prisma.PackingMaterialNullableScalarRelationFilter, Prisma.PackingMaterialWhereInput> | null
   product?: Prisma.XOR<Prisma.ProductNullableScalarRelationFilter, Prisma.ProductWhereInput> | null
   purchaseOrder?: Prisma.XOR<Prisma.PurchaseOrderInfoScalarRelationFilter, Prisma.PurchaseOrderInfoWhereInput>
@@ -353,6 +353,7 @@ export type PurchaseOrderInventoryOrderByWithAggregationInput = {
   purchaseOrderId?: Prisma.SortOrder
   productId?: Prisma.SortOrderInput | Prisma.SortOrder
   rawId?: Prisma.SortOrderInput | Prisma.SortOrder
+  packingMaterialId?: Prisma.SortOrderInput | Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   remarks?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -360,7 +361,6 @@ export type PurchaseOrderInventoryOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  packingMaterialId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PurchaseOrderInventoryCountOrderByAggregateInput
   _avg?: Prisma.PurchaseOrderInventoryAvgOrderByAggregateInput
   _max?: Prisma.PurchaseOrderInventoryMaxOrderByAggregateInput
@@ -376,6 +376,7 @@ export type PurchaseOrderInventoryScalarWhereWithAggregatesInput = {
   purchaseOrderId?: Prisma.IntWithAggregatesFilter<"PurchaseOrderInventory"> | number
   productId?: Prisma.IntNullableWithAggregatesFilter<"PurchaseOrderInventory"> | number | null
   rawId?: Prisma.IntNullableWithAggregatesFilter<"PurchaseOrderInventory"> | number | null
+  packingMaterialId?: Prisma.IntNullableWithAggregatesFilter<"PurchaseOrderInventory"> | number | null
   unitPrice?: Prisma.FloatWithAggregatesFilter<"PurchaseOrderInventory"> | number
   quantity?: Prisma.FloatWithAggregatesFilter<"PurchaseOrderInventory"> | number
   remarks?: Prisma.StringNullableWithAggregatesFilter<"PurchaseOrderInventory"> | string | null
@@ -383,7 +384,6 @@ export type PurchaseOrderInventoryScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumStatusWithAggregatesFilter<"PurchaseOrderInventory"> | $Enums.Status
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PurchaseOrderInventory"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PurchaseOrderInventory"> | Date | string
-  packingMaterialId?: Prisma.IntNullableWithAggregatesFilter<"PurchaseOrderInventory"> | number | null
 }
 
 export type PurchaseOrderInventoryCreateInput = {
@@ -405,6 +405,7 @@ export type PurchaseOrderInventoryUncheckedCreateInput = {
   purchaseOrderId: number
   productId?: number | null
   rawId?: number | null
+  packingMaterialId?: number | null
   unitPrice?: number
   quantity?: number
   remarks?: string | null
@@ -412,7 +413,6 @@ export type PurchaseOrderInventoryUncheckedCreateInput = {
   status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
-  packingMaterialId?: number | null
 }
 
 export type PurchaseOrderInventoryUpdateInput = {
@@ -434,6 +434,7 @@ export type PurchaseOrderInventoryUncheckedUpdateInput = {
   purchaseOrderId?: Prisma.IntFieldUpdateOperationsInput | number
   productId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   rawId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  packingMaterialId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -441,7 +442,6 @@ export type PurchaseOrderInventoryUncheckedUpdateInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  packingMaterialId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type PurchaseOrderInventoryCreateManyInput = {
@@ -449,6 +449,7 @@ export type PurchaseOrderInventoryCreateManyInput = {
   purchaseOrderId: number
   productId?: number | null
   rawId?: number | null
+  packingMaterialId?: number | null
   unitPrice?: number
   quantity?: number
   remarks?: string | null
@@ -456,7 +457,6 @@ export type PurchaseOrderInventoryCreateManyInput = {
   status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
-  packingMaterialId?: number | null
 }
 
 export type PurchaseOrderInventoryUpdateManyMutationInput = {
@@ -474,6 +474,7 @@ export type PurchaseOrderInventoryUncheckedUpdateManyInput = {
   purchaseOrderId?: Prisma.IntFieldUpdateOperationsInput | number
   productId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   rawId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  packingMaterialId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -481,7 +482,6 @@ export type PurchaseOrderInventoryUncheckedUpdateManyInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  packingMaterialId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type PurchaseOrderInventoryListRelationFilter = {
@@ -505,6 +505,7 @@ export type PurchaseOrderInventoryCountOrderByAggregateInput = {
   purchaseOrderId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   rawId?: Prisma.SortOrder
+  packingMaterialId?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
@@ -512,7 +513,6 @@ export type PurchaseOrderInventoryCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  packingMaterialId?: Prisma.SortOrder
 }
 
 export type PurchaseOrderInventoryAvgOrderByAggregateInput = {
@@ -520,10 +520,10 @@ export type PurchaseOrderInventoryAvgOrderByAggregateInput = {
   purchaseOrderId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   rawId?: Prisma.SortOrder
+  packingMaterialId?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   amount?: Prisma.SortOrder
-  packingMaterialId?: Prisma.SortOrder
 }
 
 export type PurchaseOrderInventoryMaxOrderByAggregateInput = {
@@ -531,6 +531,7 @@ export type PurchaseOrderInventoryMaxOrderByAggregateInput = {
   purchaseOrderId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   rawId?: Prisma.SortOrder
+  packingMaterialId?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
@@ -538,7 +539,6 @@ export type PurchaseOrderInventoryMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  packingMaterialId?: Prisma.SortOrder
 }
 
 export type PurchaseOrderInventoryMinOrderByAggregateInput = {
@@ -546,6 +546,7 @@ export type PurchaseOrderInventoryMinOrderByAggregateInput = {
   purchaseOrderId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   rawId?: Prisma.SortOrder
+  packingMaterialId?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   remarks?: Prisma.SortOrder
@@ -553,7 +554,6 @@ export type PurchaseOrderInventoryMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  packingMaterialId?: Prisma.SortOrder
 }
 
 export type PurchaseOrderInventorySumOrderByAggregateInput = {
@@ -561,10 +561,10 @@ export type PurchaseOrderInventorySumOrderByAggregateInput = {
   purchaseOrderId?: Prisma.SortOrder
   productId?: Prisma.SortOrder
   rawId?: Prisma.SortOrder
+  packingMaterialId?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   amount?: Prisma.SortOrder
-  packingMaterialId?: Prisma.SortOrder
 }
 
 export type PurchaseOrderInventoryCreateNestedManyWithoutProductInput = {
@@ -752,6 +752,7 @@ export type PurchaseOrderInventoryUncheckedCreateWithoutProductInput = {
   id?: number
   purchaseOrderId: number
   rawId?: number | null
+  packingMaterialId?: number | null
   unitPrice?: number
   quantity?: number
   remarks?: string | null
@@ -759,7 +760,6 @@ export type PurchaseOrderInventoryUncheckedCreateWithoutProductInput = {
   status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
-  packingMaterialId?: number | null
 }
 
 export type PurchaseOrderInventoryCreateOrConnectWithoutProductInput = {
@@ -796,6 +796,7 @@ export type PurchaseOrderInventoryScalarWhereInput = {
   purchaseOrderId?: Prisma.IntFilter<"PurchaseOrderInventory"> | number
   productId?: Prisma.IntNullableFilter<"PurchaseOrderInventory"> | number | null
   rawId?: Prisma.IntNullableFilter<"PurchaseOrderInventory"> | number | null
+  packingMaterialId?: Prisma.IntNullableFilter<"PurchaseOrderInventory"> | number | null
   unitPrice?: Prisma.FloatFilter<"PurchaseOrderInventory"> | number
   quantity?: Prisma.FloatFilter<"PurchaseOrderInventory"> | number
   remarks?: Prisma.StringNullableFilter<"PurchaseOrderInventory"> | string | null
@@ -803,7 +804,6 @@ export type PurchaseOrderInventoryScalarWhereInput = {
   status?: Prisma.EnumStatusFilter<"PurchaseOrderInventory"> | $Enums.Status
   createdAt?: Prisma.DateTimeFilter<"PurchaseOrderInventory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PurchaseOrderInventory"> | Date | string
-  packingMaterialId?: Prisma.IntNullableFilter<"PurchaseOrderInventory"> | number | null
 }
 
 export type PurchaseOrderInventoryCreateWithoutRaWMaterialInput = {
@@ -823,6 +823,7 @@ export type PurchaseOrderInventoryUncheckedCreateWithoutRaWMaterialInput = {
   id?: number
   purchaseOrderId: number
   productId?: number | null
+  packingMaterialId?: number | null
   unitPrice?: number
   quantity?: number
   remarks?: string | null
@@ -830,7 +831,6 @@ export type PurchaseOrderInventoryUncheckedCreateWithoutRaWMaterialInput = {
   status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
-  packingMaterialId?: number | null
 }
 
 export type PurchaseOrderInventoryCreateOrConnectWithoutRaWMaterialInput = {
@@ -929,6 +929,7 @@ export type PurchaseOrderInventoryUncheckedCreateWithoutPurchaseOrderInput = {
   id?: number
   productId?: number | null
   rawId?: number | null
+  packingMaterialId?: number | null
   unitPrice?: number
   quantity?: number
   remarks?: string | null
@@ -936,7 +937,6 @@ export type PurchaseOrderInventoryUncheckedCreateWithoutPurchaseOrderInput = {
   status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
-  packingMaterialId?: number | null
 }
 
 export type PurchaseOrderInventoryCreateOrConnectWithoutPurchaseOrderInput = {
@@ -969,6 +969,7 @@ export type PurchaseOrderInventoryCreateManyProductInput = {
   id?: number
   purchaseOrderId: number
   rawId?: number | null
+  packingMaterialId?: number | null
   unitPrice?: number
   quantity?: number
   remarks?: string | null
@@ -976,7 +977,6 @@ export type PurchaseOrderInventoryCreateManyProductInput = {
   status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
-  packingMaterialId?: number | null
 }
 
 export type PurchaseOrderInventoryUpdateWithoutProductInput = {
@@ -996,6 +996,7 @@ export type PurchaseOrderInventoryUncheckedUpdateWithoutProductInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   purchaseOrderId?: Prisma.IntFieldUpdateOperationsInput | number
   rawId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  packingMaterialId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1003,13 +1004,13 @@ export type PurchaseOrderInventoryUncheckedUpdateWithoutProductInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  packingMaterialId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type PurchaseOrderInventoryUncheckedUpdateManyWithoutProductInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   purchaseOrderId?: Prisma.IntFieldUpdateOperationsInput | number
   rawId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  packingMaterialId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1017,13 +1018,13 @@ export type PurchaseOrderInventoryUncheckedUpdateManyWithoutProductInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  packingMaterialId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type PurchaseOrderInventoryCreateManyRaWMaterialInput = {
   id?: number
   purchaseOrderId: number
   productId?: number | null
+  packingMaterialId?: number | null
   unitPrice?: number
   quantity?: number
   remarks?: string | null
@@ -1031,7 +1032,6 @@ export type PurchaseOrderInventoryCreateManyRaWMaterialInput = {
   status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
-  packingMaterialId?: number | null
 }
 
 export type PurchaseOrderInventoryUpdateWithoutRaWMaterialInput = {
@@ -1051,6 +1051,7 @@ export type PurchaseOrderInventoryUncheckedUpdateWithoutRaWMaterialInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   purchaseOrderId?: Prisma.IntFieldUpdateOperationsInput | number
   productId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  packingMaterialId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1058,13 +1059,13 @@ export type PurchaseOrderInventoryUncheckedUpdateWithoutRaWMaterialInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  packingMaterialId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type PurchaseOrderInventoryUncheckedUpdateManyWithoutRaWMaterialInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   purchaseOrderId?: Prisma.IntFieldUpdateOperationsInput | number
   productId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  packingMaterialId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1072,7 +1073,6 @@ export type PurchaseOrderInventoryUncheckedUpdateManyWithoutRaWMaterialInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  packingMaterialId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type PurchaseOrderInventoryCreateManyPackingMaterialInput = {
@@ -1134,6 +1134,7 @@ export type PurchaseOrderInventoryCreateManyPurchaseOrderInput = {
   id?: number
   productId?: number | null
   rawId?: number | null
+  packingMaterialId?: number | null
   unitPrice?: number
   quantity?: number
   remarks?: string | null
@@ -1141,7 +1142,6 @@ export type PurchaseOrderInventoryCreateManyPurchaseOrderInput = {
   status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
-  packingMaterialId?: number | null
 }
 
 export type PurchaseOrderInventoryUpdateWithoutPurchaseOrderInput = {
@@ -1161,6 +1161,7 @@ export type PurchaseOrderInventoryUncheckedUpdateWithoutPurchaseOrderInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   productId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   rawId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  packingMaterialId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1168,13 +1169,13 @@ export type PurchaseOrderInventoryUncheckedUpdateWithoutPurchaseOrderInput = {
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  packingMaterialId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type PurchaseOrderInventoryUncheckedUpdateManyWithoutPurchaseOrderInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   productId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   rawId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  packingMaterialId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1182,7 +1183,6 @@ export type PurchaseOrderInventoryUncheckedUpdateManyWithoutPurchaseOrderInput =
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  packingMaterialId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 
@@ -1192,6 +1192,7 @@ export type PurchaseOrderInventorySelect<ExtArgs extends runtime.Types.Extension
   purchaseOrderId?: boolean
   productId?: boolean
   rawId?: boolean
+  packingMaterialId?: boolean
   unitPrice?: boolean
   quantity?: boolean
   remarks?: boolean
@@ -1199,7 +1200,6 @@ export type PurchaseOrderInventorySelect<ExtArgs extends runtime.Types.Extension
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  packingMaterialId?: boolean
   packingMaterial?: boolean | Prisma.PurchaseOrderInventory$packingMaterialArgs<ExtArgs>
   product?: boolean | Prisma.PurchaseOrderInventory$productArgs<ExtArgs>
   purchaseOrder?: boolean | Prisma.PurchaseOrderInfoDefaultArgs<ExtArgs>
@@ -1213,6 +1213,7 @@ export type PurchaseOrderInventorySelectScalar = {
   purchaseOrderId?: boolean
   productId?: boolean
   rawId?: boolean
+  packingMaterialId?: boolean
   unitPrice?: boolean
   quantity?: boolean
   remarks?: boolean
@@ -1220,10 +1221,9 @@ export type PurchaseOrderInventorySelectScalar = {
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  packingMaterialId?: boolean
 }
 
-export type PurchaseOrderInventoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "purchaseOrderId" | "productId" | "rawId" | "unitPrice" | "quantity" | "remarks" | "amount" | "status" | "createdAt" | "updatedAt" | "packingMaterialId", ExtArgs["result"]["purchaseOrderInventory"]>
+export type PurchaseOrderInventoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "purchaseOrderId" | "productId" | "rawId" | "packingMaterialId" | "unitPrice" | "quantity" | "remarks" | "amount" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["purchaseOrderInventory"]>
 export type PurchaseOrderInventoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   packingMaterial?: boolean | Prisma.PurchaseOrderInventory$packingMaterialArgs<ExtArgs>
   product?: boolean | Prisma.PurchaseOrderInventory$productArgs<ExtArgs>
@@ -1244,6 +1244,7 @@ export type $PurchaseOrderInventoryPayload<ExtArgs extends runtime.Types.Extensi
     purchaseOrderId: number
     productId: number | null
     rawId: number | null
+    packingMaterialId: number | null
     unitPrice: number
     quantity: number
     remarks: string | null
@@ -1251,7 +1252,6 @@ export type $PurchaseOrderInventoryPayload<ExtArgs extends runtime.Types.Extensi
     status: $Enums.Status
     createdAt: Date
     updatedAt: Date
-    packingMaterialId: number | null
   }, ExtArgs["result"]["purchaseOrderInventory"]>
   composites: {}
 }
@@ -1629,6 +1629,7 @@ export interface PurchaseOrderInventoryFieldRefs {
   readonly purchaseOrderId: Prisma.FieldRef<"PurchaseOrderInventory", 'Int'>
   readonly productId: Prisma.FieldRef<"PurchaseOrderInventory", 'Int'>
   readonly rawId: Prisma.FieldRef<"PurchaseOrderInventory", 'Int'>
+  readonly packingMaterialId: Prisma.FieldRef<"PurchaseOrderInventory", 'Int'>
   readonly unitPrice: Prisma.FieldRef<"PurchaseOrderInventory", 'Float'>
   readonly quantity: Prisma.FieldRef<"PurchaseOrderInventory", 'Float'>
   readonly remarks: Prisma.FieldRef<"PurchaseOrderInventory", 'String'>
@@ -1636,7 +1637,6 @@ export interface PurchaseOrderInventoryFieldRefs {
   readonly status: Prisma.FieldRef<"PurchaseOrderInventory", 'Status'>
   readonly createdAt: Prisma.FieldRef<"PurchaseOrderInventory", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"PurchaseOrderInventory", 'DateTime'>
-  readonly packingMaterialId: Prisma.FieldRef<"PurchaseOrderInventory", 'Int'>
 }
     
 

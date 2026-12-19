@@ -17,11 +17,13 @@ import { ReportRouter } from "../modules/Reports/report.route";
 import { VoucherRoute } from "../modules/TransctionVoucher/transction.route";
 import { UserRoute } from "../modules/User/user.route";
 import { ProductionRouter } from "../modules/Production/production.route";
-import { PurchaseOrderRoute } from "../modules/PurchaseOrder/purchaseOrder.route";
+import { PurchaseOrderRoute } from "../modules/PurchaseRequisition/purchaseOrder.route";
 import { ProductIngradientRoute } from "../modules/ProductIngradient/productIngradient.route";
 import { PackingMaterialRoute } from "../modules/PackingMaterial/packingMaterials.route";
 import { ProductionExpItemRoute } from "../modules/ProductionExpItem/ProductionExpItem.route";
 import { InternalTransaction } from "../modules/InternalTransaction/InternalTransaction.route";
+import { NotesRoute } from "../modules/notes/notes.route";
+import { DesignationRoute } from "../modules/designation/designation.route";
 
 const router = express.Router();
 
@@ -125,6 +127,14 @@ const moduleRoutes = [
   {
     path: "/internal-transaction",
     route: InternalTransaction,
+  },
+  {
+    path: "/notes",
+    route: NotesRoute,
+  },
+  {
+    path: "/designation",
+    route: DesignationRoute,
   },
 ];
 

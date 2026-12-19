@@ -68,18 +68,32 @@ model AccountsItem {
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  email     String   @unique @db.VarChar(30)
-  password  String
-  name      String   @db.VarChar(50)
-  phone     String   @db.VarChar(14)
-  role      UserRole @default(USER)
-  status    Status   @default(ACTIVE)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id            String      @id @default(uuid())
+  // userId (recommanded)
+  designationId Int
+  email         String      @unique @db.VarChar(30)
+  password      String
+  name          String      @db.VarChar(50)
+  phone         String      @db.VarChar(14)
+  role          UserRole
+  status        Status      @default(ACTIVE)
+  designation   Designation @relation(fields: [designationId], references: [id])
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  notes         Notes[]
 
   @@index([email])
   @@map("user")
+}
+
+model Designation {
+  id             Int      @id @default(autoincrement())
+  name           String   @db.VarChar(50)
+  qualification  String?  @db.VarChar(500)
+  responsibility String?  @db.VarChar(500)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  users          User[]
 }
 
 model Employee {
@@ -124,6 +138,7 @@ model Product {
   subCategoryId            Int
   minPrice                 Int?
   size                     Int?
+  minimumSalePrice         Int?
   quantity                 Float
   unitPrice                Float
   alertQuantity            Int                      @default(0)
@@ -195,19 +210,27 @@ model PackingMaterial {
 }
 
 model PurchaseOrderInfo {
-  id            Int                      @id @default(autoincrement())
-  orderNo       String                   @unique
-  date          DateTime?                @default(now())
-  partyId       Int?
-  status        Status                   @default(PENDING)
-  createdAt     DateTime                 @default(now())
-  updatedAt     DateTime                 @updatedAt
-  party         Party?                   @relation(fields: [partyId], references: [id])
-  purchaseOrder PurchaseOrderInventory[]
+  id              Int                      @id @default(autoincrement())
+  orderNo         String                   @unique
+  requisitionType requisitionType
+  date            DateTime?                @default(now())
+  partyId         Int?
+  status          Status                   @default(PENDING)
+  createdAt       DateTime                 @default(now())
+  updatedAt       DateTime                 @updatedAt
+  party           Party?                   @relation(fields: [partyId], references: [id])
+  purchaseOrder   PurchaseOrderInventory[]
+  notes           Notes[]
 
   @@index([orderNo, partyId])
   @@index([partyId])
   @@map("purchase_order_info")
+}
+
+enum requisitionType {
+  RAW
+  PRODUCT
+  PACKING
 }
 
 model PurchaseOrderInventory {
@@ -215,6 +238,7 @@ model PurchaseOrderInventory {
   purchaseOrderId   Int
   productId         Int?
   rawId             Int?
+  packingMaterialId Int?
   unitPrice         Float             @default(0)
   quantity          Float             @default(0)
   remarks           String?
@@ -222,7 +246,6 @@ model PurchaseOrderInventory {
   status            Status            @default(PENDING)
   createdAt         DateTime          @default(now())
   updatedAt         DateTime          @updatedAt
-  packingMaterialId Int?
   packingMaterial   PackingMaterial?  @relation(fields: [packingMaterialId], references: [id])
   product           Product?          @relation(fields: [productId], references: [id])
   purchaseOrder     PurchaseOrderInfo @relation(fields: [purchaseOrderId], references: [id])
@@ -332,6 +355,7 @@ model TransactionInfo {
   voucherNo                   String                        @unique
   invoiceNo                   String?
   status                      TxStatus                      @default(CONFIRMED)
+  paymentStatus               PaymentStatus                 @default(DUE)
   date                        DateTime                      @default(now())
   partyId                     Int?
   voucherType                 VoucherType
@@ -345,10 +369,35 @@ model TransactionInfo {
   productioniteminfo          Productioniteminfo?
   party                       Party?                        @relation(fields: [partyId], references: [id])
   requestInventories          RequestInventory[]
+  notes                       Notes[]
 
   @@index([voucherNo, voucherType, partyId])
   @@index([partyId], map: "transaction_info_partyId_fkey")
   @@map("transaction_info")
+}
+
+enum TxStatus {
+  PENDING
+  CONFIRMED
+}
+
+enum PaymentStatus {
+  PARTIAL
+  PAID
+  DUE
+}
+
+enum VoucherType {
+  SALES
+  PURCHASE
+  RECEIVED
+  PAYMENT
+  JOURNAL
+  CONTRA
+  PRODUCTION
+  REQUISITION
+  TRANSFER
+  REQUEST
 }
 
 model RequestInventory {
@@ -372,27 +421,6 @@ model RequestInventory {
   transactionInfo   TransactionInfo? @relation(fields: [transactionId], references: [id])
 
   @@map("request_inventory")
-}
-
-enum TxStatus {
-  PARTIAL
-  PAID
-  DUE
-  PENDING
-  CONFIRMED
-}
-
-enum VoucherType {
-  SALES
-  PURCHASE
-  RECEIVED
-  PAYMENT
-  JOURNAL
-  CONTRA
-  PRODUCTION
-  REQUISITION
-  TRANSFER
-  REQUEST
 }
 
 model Journal {
@@ -513,8 +541,29 @@ model Productioniteminfo {
   @@index([productId], map: "ProductionItemInfo_productId_fkey")
 }
 
-// internal transaction related schema will go here.
+model Notes {
+  id                  Int               @id @default(autoincrement())
+  purchaseOrderInfoId Int
+  referenceNo         String
+  transactionInfoId   Int
+  userId              String
+  user                User              @relation(fields: [userId], references: [id])
+  note                String
+  noteTime            DateTime
+  status              NoteStatus        @default(PENDING)
+  purchaseOrderInfo   PurchaseOrderInfo @relation(fields: [purchaseOrderInfoId], references: [id])
+  transactionInfo     TransactionInfo   @relation(fields: [transactionInfoId], references: [id])
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt()
+}
 
+enum NoteStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+// internal transaction related schema will go here.
 enum Department {
   PRODUCTION
   RMPM_STORE
@@ -523,8 +572,14 @@ enum Department {
 
 enum UserRole {
   SUPER_ADMIN
-  ADMIN
-  USER
+  ADMIN1
+  ADMIN2
+  PRODUCTION
+  PURCHSE
+  FG_STORE
+  ACCOUNTS
+  MARKETING
+  SALES
 }
 
 enum Status {
@@ -536,10 +591,9 @@ enum Status {
 }
 
 enum PartyType {
-  VENDOR
   CUSTOMER
   SUPPLIER
-  DISTRIBUTOR
+  DEALER
 }
 
 enum productioniteminfo_status {

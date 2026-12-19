@@ -26,6 +26,9 @@ const createSubCategoryToDB = async (payLoad: SubCategory) => {
 
 const getSubCategory = async (): Promise<SubCategory[] | SubCategory> => {
   const result = await prisma.subCategory.findMany({
+    orderBy: {
+      id: 'desc'
+    },
     include: {
       category: true,
     },

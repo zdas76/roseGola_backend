@@ -24,7 +24,11 @@ const createCategoryToDB = async (payLoad: Category) => {
 };
 
 const getCategory = async (): Promise<Category[]> => {
-  const result = await prisma.category.findMany({});
+  const result = await prisma.category.findMany({
+    orderBy: {
+      id: "desc"
+    }
+  });
 
   return result;
 };

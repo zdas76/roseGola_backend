@@ -12,7 +12,6 @@ import {
 } from "../../../generated/prisma/enums";
 import { getUnitPriceFromRawInventory, getUnitPriceFromProduct } from "../../../helpars/getUnitPrice";
 import status from "http-status";
-
 const createProduction = async (
   id: number | undefined,
   payload: Production,
@@ -26,14 +25,12 @@ const createProduction = async (
   if (!isProductExisted) {
     throw new AppError(StatusCodes.BAD_REQUEST, "Product not found");
   }
-
   const addProduction = await prisma.$transaction(async (tx) => {
     let transactionInfo;
     if (id && id > 0) {
       const existingTx = await tx.transactionInfo.findUnique({
         where: { id: Number(id) },
       });
-
       if (!existingTx) {
         throw new AppError(
           StatusCodes.NOT_FOUND,
@@ -144,8 +141,9 @@ const createProduction = async (
         }
         const { unitPrice, integretedUnitePrice, totalqty } = await getUnitPriceFromRawInventory(rawMaterial.id, "PRODUCTION")
         // return user if quantity not in stock
+        // console.log("total qty=", totalqty, "item qty", item.quantity)
         if (totalqty < item.quantity) {
-          throw new AppError(status.NOT_FOUND, `Not Enough ${rawMaterial.name} in stock`)
+          throw new AppError(status.NOT_FOUND, `Not Enough {${rawMaterial.name}} in stock`)
         }
         await tx.inventory.create({
           data: {

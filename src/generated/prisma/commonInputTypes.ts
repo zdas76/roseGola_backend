@@ -307,6 +307,23 @@ export type FloatWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedFloatFilter<$PrismaModel>
 }
 
+export type EnumrequisitionTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.requisitionType | Prisma.EnumrequisitionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.requisitionType[]
+  notIn?: $Enums.requisitionType[]
+  not?: Prisma.NestedEnumrequisitionTypeFilter<$PrismaModel> | $Enums.requisitionType
+}
+
+export type EnumrequisitionTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.requisitionType | Prisma.EnumrequisitionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.requisitionType[]
+  notIn?: $Enums.requisitionType[]
+  not?: Prisma.NestedEnumrequisitionTypeWithAggregatesFilter<$PrismaModel> | $Enums.requisitionType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumrequisitionTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumrequisitionTypeFilter<$PrismaModel>
+}
+
 export type EnumDepartmentFilter<$PrismaModel = never> = {
   equals?: $Enums.Department | Prisma.EnumDepartmentFieldRefInput<$PrismaModel>
   in?: $Enums.Department[]
@@ -749,6 +766,23 @@ export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedFloatFilter<$PrismaModel>
   _min?: Prisma.NestedFloatFilter<$PrismaModel>
   _max?: Prisma.NestedFloatFilter<$PrismaModel>
+}
+
+export type NestedEnumrequisitionTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.requisitionType | Prisma.EnumrequisitionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.requisitionType[]
+  notIn?: $Enums.requisitionType[]
+  not?: Prisma.NestedEnumrequisitionTypeFilter<$PrismaModel> | $Enums.requisitionType
+}
+
+export type NestedEnumrequisitionTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.requisitionType | Prisma.EnumrequisitionTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.requisitionType[]
+  notIn?: $Enums.requisitionType[]
+  not?: Prisma.NestedEnumrequisitionTypeWithAggregatesFilter<$PrismaModel> | $Enums.requisitionType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumrequisitionTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumrequisitionTypeFilter<$PrismaModel>
 }
 
 export type NestedEnumDepartmentFilter<$PrismaModel = never> = {

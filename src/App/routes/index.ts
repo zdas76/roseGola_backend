@@ -17,7 +17,7 @@ import { ReportRouter } from "../modules/Reports/report.route";
 import { VoucherRoute } from "../modules/TransctionVoucher/transction.route";
 import { UserRoute } from "../modules/User/user.route";
 import { ProductionRouter } from "../modules/Production/production.route";
-import { PurchaseOrderRoute } from "../modules/PurchaseOrder/purchaseOrder.route";
+import { PurchaseOrderRoute } from "../modules/PurchaseRequisition/purchaseOrder.route";
 import { ProductIngradientRoute } from "../modules/ProductIngradient/productIngradient.route";
 import { PackingMaterialRoute } from "../modules/PackingMaterial/packingMaterials.route";
 import { ProductionExpItemRoute } from "../modules/ProductionExpItem/ProductionExpItem.route";

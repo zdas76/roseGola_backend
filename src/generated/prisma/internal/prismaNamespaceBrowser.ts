@@ -221,6 +221,7 @@ export const ProductScalarFieldEnum = {
   subCategoryId: 'subCategoryId',
   minPrice: 'minPrice',
   size: 'size',
+  minimumSalePrice: 'minimumSalePrice',
   quantity: 'quantity',
   unitPrice: 'unitPrice',
   alertQuantity: 'alertQuantity',
@@ -277,6 +278,7 @@ export type PackingMaterialScalarFieldEnum = (typeof PackingMaterialScalarFieldE
 export const PurchaseOrderInfoScalarFieldEnum = {
   id: 'id',
   orderNo: 'orderNo',
+  requisitionType: 'requisitionType',
   date: 'date',
   partyId: 'partyId',
   status: 'status',
@@ -292,14 +294,14 @@ export const PurchaseOrderInventoryScalarFieldEnum = {
   purchaseOrderId: 'purchaseOrderId',
   productId: 'productId',
   rawId: 'rawId',
+  packingMaterialId: 'packingMaterialId',
   unitPrice: 'unitPrice',
   quantity: 'quantity',
   remarks: 'remarks',
   amount: 'amount',
   status: 'status',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
-  packingMaterialId: 'packingMaterialId'
+  updatedAt: 'updatedAt'
 } as const
 
 export type PurchaseOrderInventoryScalarFieldEnum = (typeof PurchaseOrderInventoryScalarFieldEnum)[keyof typeof PurchaseOrderInventoryScalarFieldEnum]
@@ -525,6 +527,7 @@ export const NotesScalarFieldEnum = {
   id: 'id',
   purchaseOrderInfoId: 'purchaseOrderInfoId',
   referenceNo: 'referenceNo',
+  transactionInfoId: 'transactionInfoId',
   userId: 'userId',
   note: 'note',
   noteTime: 'noteTime',

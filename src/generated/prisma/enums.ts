@@ -9,6 +9,15 @@
 * 🟢 You can import this file directly.
 */
 
+export const requisitionType = {
+  RAW: 'RAW',
+  PRODUCT: 'PRODUCT',
+  PACKING: 'PACKING'
+} as const
+
+export type requisitionType = (typeof requisitionType)[keyof typeof requisitionType]
+
+
 export const TxStatus = {
   PENDING: 'PENDING',
   CONFIRMED: 'CONFIRMED'

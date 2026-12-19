@@ -2,6 +2,7 @@ import {
   AccountsItem,
   Department,
   Party,
+  PaymentStatus,
   TransactionInfo,
   TxStatus,
   VoucherType,
@@ -36,14 +37,12 @@ const createPurchestReceivedIntoDB = async (payload: ICreatePurchasePayload) => 
           partyId: partyExists.id,
         },
       });
-
     if (!Array.isArray(payload.items) || payload.items.length === 0) {
       throw new Error("Invalid data: items must be a non-empty array");
     }
     let inventoryData: any = [];
     //step 3: Prepare Inventory Data
     if (payload.itemType === "RAW_MATERIAL") {
-
       await Promise.all(
         payload.items.map(async (item: IRawOrProductItem) => {
           const integratedUnitPrice = Number(
@@ -218,7 +217,7 @@ const createPurchestReceivedIntoDB = async (payload: ICreatePurchasePayload) => 
         debitAmount: item.amount,
         narration: item?.narration,
         date: new Date(payload.date),
-        status: TxStatus.DUE,
+        status: PaymentStatus.DUE,
       })
     })
     // tx.journal
@@ -382,7 +381,7 @@ const createPurchestReceivedPackingMaterialIntoDB = async (payload: PurchasePayl
         debitAmount: item.amount,
         narration: item?.narration,
         date: new Date(payload.date),
-        status: TxStatus.DUE,
+        status: PaymentStatus.DUE,
       })
     }))
     return createTransactionInfo;
@@ -395,7 +394,6 @@ const createPurchestReceivedPackingMaterialIntoDB = async (payload: PurchasePayl
 const createSalesVoucher = async (payload: any) => {
   const createSalseVoucher = await prisma.$transaction(async (tx) => {
     let isParty: Party | null = null;
-
     if (payload.partyType === "DISTRIBUTOR") {
       isParty = await tx.party.findFirst({
         where: {

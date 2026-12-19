@@ -29,17 +29,20 @@ export type AggregateNotes = {
 export type NotesAvgAggregateOutputType = {
   id: number | null
   purchaseOrderInfoId: number | null
+  transactionInfoId: number | null
 }
 
 export type NotesSumAggregateOutputType = {
   id: number | null
   purchaseOrderInfoId: number | null
+  transactionInfoId: number | null
 }
 
 export type NotesMinAggregateOutputType = {
   id: number | null
   purchaseOrderInfoId: number | null
   referenceNo: string | null
+  transactionInfoId: number | null
   userId: string | null
   note: string | null
   noteTime: Date | null
@@ -52,6 +55,7 @@ export type NotesMaxAggregateOutputType = {
   id: number | null
   purchaseOrderInfoId: number | null
   referenceNo: string | null
+  transactionInfoId: number | null
   userId: string | null
   note: string | null
   noteTime: Date | null
@@ -64,6 +68,7 @@ export type NotesCountAggregateOutputType = {
   id: number
   purchaseOrderInfoId: number
   referenceNo: number
+  transactionInfoId: number
   userId: number
   note: number
   noteTime: number
@@ -77,17 +82,20 @@ export type NotesCountAggregateOutputType = {
 export type NotesAvgAggregateInputType = {
   id?: true
   purchaseOrderInfoId?: true
+  transactionInfoId?: true
 }
 
 export type NotesSumAggregateInputType = {
   id?: true
   purchaseOrderInfoId?: true
+  transactionInfoId?: true
 }
 
 export type NotesMinAggregateInputType = {
   id?: true
   purchaseOrderInfoId?: true
   referenceNo?: true
+  transactionInfoId?: true
   userId?: true
   note?: true
   noteTime?: true
@@ -100,6 +108,7 @@ export type NotesMaxAggregateInputType = {
   id?: true
   purchaseOrderInfoId?: true
   referenceNo?: true
+  transactionInfoId?: true
   userId?: true
   note?: true
   noteTime?: true
@@ -112,6 +121,7 @@ export type NotesCountAggregateInputType = {
   id?: true
   purchaseOrderInfoId?: true
   referenceNo?: true
+  transactionInfoId?: true
   userId?: true
   note?: true
   noteTime?: true
@@ -211,6 +221,7 @@ export type NotesGroupByOutputType = {
   id: number
   purchaseOrderInfoId: number
   referenceNo: string
+  transactionInfoId: number
   userId: string
   note: string
   noteTime: Date
@@ -246,6 +257,7 @@ export type NotesWhereInput = {
   id?: Prisma.IntFilter<"Notes"> | number
   purchaseOrderInfoId?: Prisma.IntFilter<"Notes"> | number
   referenceNo?: Prisma.StringFilter<"Notes"> | string
+  transactionInfoId?: Prisma.IntFilter<"Notes"> | number
   userId?: Prisma.StringFilter<"Notes"> | string
   note?: Prisma.StringFilter<"Notes"> | string
   noteTime?: Prisma.DateTimeFilter<"Notes"> | Date | string
@@ -254,12 +266,14 @@ export type NotesWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Notes"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   purchaseOrderInfo?: Prisma.XOR<Prisma.PurchaseOrderInfoScalarRelationFilter, Prisma.PurchaseOrderInfoWhereInput>
+  transactionInfo?: Prisma.XOR<Prisma.TransactionInfoScalarRelationFilter, Prisma.TransactionInfoWhereInput>
 }
 
 export type NotesOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   purchaseOrderInfoId?: Prisma.SortOrder
   referenceNo?: Prisma.SortOrder
+  transactionInfoId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   note?: Prisma.SortOrder
   noteTime?: Prisma.SortOrder
@@ -268,6 +282,7 @@ export type NotesOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   purchaseOrderInfo?: Prisma.PurchaseOrderInfoOrderByWithRelationInput
+  transactionInfo?: Prisma.TransactionInfoOrderByWithRelationInput
   _relevance?: Prisma.NotesOrderByRelevanceInput
 }
 
@@ -278,6 +293,7 @@ export type NotesWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.NotesWhereInput | Prisma.NotesWhereInput[]
   purchaseOrderInfoId?: Prisma.IntFilter<"Notes"> | number
   referenceNo?: Prisma.StringFilter<"Notes"> | string
+  transactionInfoId?: Prisma.IntFilter<"Notes"> | number
   userId?: Prisma.StringFilter<"Notes"> | string
   note?: Prisma.StringFilter<"Notes"> | string
   noteTime?: Prisma.DateTimeFilter<"Notes"> | Date | string
@@ -286,12 +302,14 @@ export type NotesWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Notes"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   purchaseOrderInfo?: Prisma.XOR<Prisma.PurchaseOrderInfoScalarRelationFilter, Prisma.PurchaseOrderInfoWhereInput>
+  transactionInfo?: Prisma.XOR<Prisma.TransactionInfoScalarRelationFilter, Prisma.TransactionInfoWhereInput>
 }, "id">
 
 export type NotesOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   purchaseOrderInfoId?: Prisma.SortOrder
   referenceNo?: Prisma.SortOrder
+  transactionInfoId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   note?: Prisma.SortOrder
   noteTime?: Prisma.SortOrder
@@ -312,6 +330,7 @@ export type NotesScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Notes"> | number
   purchaseOrderInfoId?: Prisma.IntWithAggregatesFilter<"Notes"> | number
   referenceNo?: Prisma.StringWithAggregatesFilter<"Notes"> | string
+  transactionInfoId?: Prisma.IntWithAggregatesFilter<"Notes"> | number
   userId?: Prisma.StringWithAggregatesFilter<"Notes"> | string
   note?: Prisma.StringWithAggregatesFilter<"Notes"> | string
   noteTime?: Prisma.DateTimeWithAggregatesFilter<"Notes"> | Date | string
@@ -329,12 +348,14 @@ export type NotesCreateInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutNotesInput
   purchaseOrderInfo: Prisma.PurchaseOrderInfoCreateNestedOneWithoutNotesInput
+  transactionInfo: Prisma.TransactionInfoCreateNestedOneWithoutNotesInput
 }
 
 export type NotesUncheckedCreateInput = {
   id?: number
   purchaseOrderInfoId: number
   referenceNo: string
+  transactionInfoId: number
   userId: string
   note: string
   noteTime: Date | string
@@ -352,12 +373,14 @@ export type NotesUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutNotesNestedInput
   purchaseOrderInfo?: Prisma.PurchaseOrderInfoUpdateOneRequiredWithoutNotesNestedInput
+  transactionInfo?: Prisma.TransactionInfoUpdateOneRequiredWithoutNotesNestedInput
 }
 
 export type NotesUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   purchaseOrderInfoId?: Prisma.IntFieldUpdateOperationsInput | number
   referenceNo?: Prisma.StringFieldUpdateOperationsInput | string
+  transactionInfoId?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.StringFieldUpdateOperationsInput | string
   noteTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -370,6 +393,7 @@ export type NotesCreateManyInput = {
   id?: number
   purchaseOrderInfoId: number
   referenceNo: string
+  transactionInfoId: number
   userId: string
   note: string
   noteTime: Date | string
@@ -391,6 +415,7 @@ export type NotesUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   purchaseOrderInfoId?: Prisma.IntFieldUpdateOperationsInput | number
   referenceNo?: Prisma.StringFieldUpdateOperationsInput | string
+  transactionInfoId?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.StringFieldUpdateOperationsInput | string
   noteTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -419,6 +444,7 @@ export type NotesCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   purchaseOrderInfoId?: Prisma.SortOrder
   referenceNo?: Prisma.SortOrder
+  transactionInfoId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   note?: Prisma.SortOrder
   noteTime?: Prisma.SortOrder
@@ -430,12 +456,14 @@ export type NotesCountOrderByAggregateInput = {
 export type NotesAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   purchaseOrderInfoId?: Prisma.SortOrder
+  transactionInfoId?: Prisma.SortOrder
 }
 
 export type NotesMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   purchaseOrderInfoId?: Prisma.SortOrder
   referenceNo?: Prisma.SortOrder
+  transactionInfoId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   note?: Prisma.SortOrder
   noteTime?: Prisma.SortOrder
@@ -448,6 +476,7 @@ export type NotesMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   purchaseOrderInfoId?: Prisma.SortOrder
   referenceNo?: Prisma.SortOrder
+  transactionInfoId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   note?: Prisma.SortOrder
   noteTime?: Prisma.SortOrder
@@ -459,6 +488,7 @@ export type NotesMinOrderByAggregateInput = {
 export type NotesSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   purchaseOrderInfoId?: Prisma.SortOrder
+  transactionInfoId?: Prisma.SortOrder
 }
 
 export type NotesCreateNestedManyWithoutUserInput = {
@@ -545,6 +575,48 @@ export type NotesUncheckedUpdateManyWithoutPurchaseOrderInfoNestedInput = {
   deleteMany?: Prisma.NotesScalarWhereInput | Prisma.NotesScalarWhereInput[]
 }
 
+export type NotesCreateNestedManyWithoutTransactionInfoInput = {
+  create?: Prisma.XOR<Prisma.NotesCreateWithoutTransactionInfoInput, Prisma.NotesUncheckedCreateWithoutTransactionInfoInput> | Prisma.NotesCreateWithoutTransactionInfoInput[] | Prisma.NotesUncheckedCreateWithoutTransactionInfoInput[]
+  connectOrCreate?: Prisma.NotesCreateOrConnectWithoutTransactionInfoInput | Prisma.NotesCreateOrConnectWithoutTransactionInfoInput[]
+  createMany?: Prisma.NotesCreateManyTransactionInfoInputEnvelope
+  connect?: Prisma.NotesWhereUniqueInput | Prisma.NotesWhereUniqueInput[]
+}
+
+export type NotesUncheckedCreateNestedManyWithoutTransactionInfoInput = {
+  create?: Prisma.XOR<Prisma.NotesCreateWithoutTransactionInfoInput, Prisma.NotesUncheckedCreateWithoutTransactionInfoInput> | Prisma.NotesCreateWithoutTransactionInfoInput[] | Prisma.NotesUncheckedCreateWithoutTransactionInfoInput[]
+  connectOrCreate?: Prisma.NotesCreateOrConnectWithoutTransactionInfoInput | Prisma.NotesCreateOrConnectWithoutTransactionInfoInput[]
+  createMany?: Prisma.NotesCreateManyTransactionInfoInputEnvelope
+  connect?: Prisma.NotesWhereUniqueInput | Prisma.NotesWhereUniqueInput[]
+}
+
+export type NotesUpdateManyWithoutTransactionInfoNestedInput = {
+  create?: Prisma.XOR<Prisma.NotesCreateWithoutTransactionInfoInput, Prisma.NotesUncheckedCreateWithoutTransactionInfoInput> | Prisma.NotesCreateWithoutTransactionInfoInput[] | Prisma.NotesUncheckedCreateWithoutTransactionInfoInput[]
+  connectOrCreate?: Prisma.NotesCreateOrConnectWithoutTransactionInfoInput | Prisma.NotesCreateOrConnectWithoutTransactionInfoInput[]
+  upsert?: Prisma.NotesUpsertWithWhereUniqueWithoutTransactionInfoInput | Prisma.NotesUpsertWithWhereUniqueWithoutTransactionInfoInput[]
+  createMany?: Prisma.NotesCreateManyTransactionInfoInputEnvelope
+  set?: Prisma.NotesWhereUniqueInput | Prisma.NotesWhereUniqueInput[]
+  disconnect?: Prisma.NotesWhereUniqueInput | Prisma.NotesWhereUniqueInput[]
+  delete?: Prisma.NotesWhereUniqueInput | Prisma.NotesWhereUniqueInput[]
+  connect?: Prisma.NotesWhereUniqueInput | Prisma.NotesWhereUniqueInput[]
+  update?: Prisma.NotesUpdateWithWhereUniqueWithoutTransactionInfoInput | Prisma.NotesUpdateWithWhereUniqueWithoutTransactionInfoInput[]
+  updateMany?: Prisma.NotesUpdateManyWithWhereWithoutTransactionInfoInput | Prisma.NotesUpdateManyWithWhereWithoutTransactionInfoInput[]
+  deleteMany?: Prisma.NotesScalarWhereInput | Prisma.NotesScalarWhereInput[]
+}
+
+export type NotesUncheckedUpdateManyWithoutTransactionInfoNestedInput = {
+  create?: Prisma.XOR<Prisma.NotesCreateWithoutTransactionInfoInput, Prisma.NotesUncheckedCreateWithoutTransactionInfoInput> | Prisma.NotesCreateWithoutTransactionInfoInput[] | Prisma.NotesUncheckedCreateWithoutTransactionInfoInput[]
+  connectOrCreate?: Prisma.NotesCreateOrConnectWithoutTransactionInfoInput | Prisma.NotesCreateOrConnectWithoutTransactionInfoInput[]
+  upsert?: Prisma.NotesUpsertWithWhereUniqueWithoutTransactionInfoInput | Prisma.NotesUpsertWithWhereUniqueWithoutTransactionInfoInput[]
+  createMany?: Prisma.NotesCreateManyTransactionInfoInputEnvelope
+  set?: Prisma.NotesWhereUniqueInput | Prisma.NotesWhereUniqueInput[]
+  disconnect?: Prisma.NotesWhereUniqueInput | Prisma.NotesWhereUniqueInput[]
+  delete?: Prisma.NotesWhereUniqueInput | Prisma.NotesWhereUniqueInput[]
+  connect?: Prisma.NotesWhereUniqueInput | Prisma.NotesWhereUniqueInput[]
+  update?: Prisma.NotesUpdateWithWhereUniqueWithoutTransactionInfoInput | Prisma.NotesUpdateWithWhereUniqueWithoutTransactionInfoInput[]
+  updateMany?: Prisma.NotesUpdateManyWithWhereWithoutTransactionInfoInput | Prisma.NotesUpdateManyWithWhereWithoutTransactionInfoInput[]
+  deleteMany?: Prisma.NotesScalarWhereInput | Prisma.NotesScalarWhereInput[]
+}
+
 export type EnumNoteStatusFieldUpdateOperationsInput = {
   set?: $Enums.NoteStatus
 }
@@ -557,12 +629,14 @@ export type NotesCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   purchaseOrderInfo: Prisma.PurchaseOrderInfoCreateNestedOneWithoutNotesInput
+  transactionInfo: Prisma.TransactionInfoCreateNestedOneWithoutNotesInput
 }
 
 export type NotesUncheckedCreateWithoutUserInput = {
   id?: number
   purchaseOrderInfoId: number
   referenceNo: string
+  transactionInfoId: number
   note: string
   noteTime: Date | string
   status?: $Enums.NoteStatus
@@ -603,6 +677,7 @@ export type NotesScalarWhereInput = {
   id?: Prisma.IntFilter<"Notes"> | number
   purchaseOrderInfoId?: Prisma.IntFilter<"Notes"> | number
   referenceNo?: Prisma.StringFilter<"Notes"> | string
+  transactionInfoId?: Prisma.IntFilter<"Notes"> | number
   userId?: Prisma.StringFilter<"Notes"> | string
   note?: Prisma.StringFilter<"Notes"> | string
   noteTime?: Prisma.DateTimeFilter<"Notes"> | Date | string
@@ -619,11 +694,13 @@ export type NotesCreateWithoutPurchaseOrderInfoInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutNotesInput
+  transactionInfo: Prisma.TransactionInfoCreateNestedOneWithoutNotesInput
 }
 
 export type NotesUncheckedCreateWithoutPurchaseOrderInfoInput = {
   id?: number
   referenceNo: string
+  transactionInfoId: number
   userId: string
   note: string
   noteTime: Date | string
@@ -658,10 +735,60 @@ export type NotesUpdateManyWithWhereWithoutPurchaseOrderInfoInput = {
   data: Prisma.XOR<Prisma.NotesUpdateManyMutationInput, Prisma.NotesUncheckedUpdateManyWithoutPurchaseOrderInfoInput>
 }
 
+export type NotesCreateWithoutTransactionInfoInput = {
+  referenceNo: string
+  note: string
+  noteTime: Date | string
+  status?: $Enums.NoteStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutNotesInput
+  purchaseOrderInfo: Prisma.PurchaseOrderInfoCreateNestedOneWithoutNotesInput
+}
+
+export type NotesUncheckedCreateWithoutTransactionInfoInput = {
+  id?: number
+  purchaseOrderInfoId: number
+  referenceNo: string
+  userId: string
+  note: string
+  noteTime: Date | string
+  status?: $Enums.NoteStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type NotesCreateOrConnectWithoutTransactionInfoInput = {
+  where: Prisma.NotesWhereUniqueInput
+  create: Prisma.XOR<Prisma.NotesCreateWithoutTransactionInfoInput, Prisma.NotesUncheckedCreateWithoutTransactionInfoInput>
+}
+
+export type NotesCreateManyTransactionInfoInputEnvelope = {
+  data: Prisma.NotesCreateManyTransactionInfoInput | Prisma.NotesCreateManyTransactionInfoInput[]
+  skipDuplicates?: boolean
+}
+
+export type NotesUpsertWithWhereUniqueWithoutTransactionInfoInput = {
+  where: Prisma.NotesWhereUniqueInput
+  update: Prisma.XOR<Prisma.NotesUpdateWithoutTransactionInfoInput, Prisma.NotesUncheckedUpdateWithoutTransactionInfoInput>
+  create: Prisma.XOR<Prisma.NotesCreateWithoutTransactionInfoInput, Prisma.NotesUncheckedCreateWithoutTransactionInfoInput>
+}
+
+export type NotesUpdateWithWhereUniqueWithoutTransactionInfoInput = {
+  where: Prisma.NotesWhereUniqueInput
+  data: Prisma.XOR<Prisma.NotesUpdateWithoutTransactionInfoInput, Prisma.NotesUncheckedUpdateWithoutTransactionInfoInput>
+}
+
+export type NotesUpdateManyWithWhereWithoutTransactionInfoInput = {
+  where: Prisma.NotesScalarWhereInput
+  data: Prisma.XOR<Prisma.NotesUpdateManyMutationInput, Prisma.NotesUncheckedUpdateManyWithoutTransactionInfoInput>
+}
+
 export type NotesCreateManyUserInput = {
   id?: number
   purchaseOrderInfoId: number
   referenceNo: string
+  transactionInfoId: number
   note: string
   noteTime: Date | string
   status?: $Enums.NoteStatus
@@ -677,12 +804,14 @@ export type NotesUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   purchaseOrderInfo?: Prisma.PurchaseOrderInfoUpdateOneRequiredWithoutNotesNestedInput
+  transactionInfo?: Prisma.TransactionInfoUpdateOneRequiredWithoutNotesNestedInput
 }
 
 export type NotesUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   purchaseOrderInfoId?: Prisma.IntFieldUpdateOperationsInput | number
   referenceNo?: Prisma.StringFieldUpdateOperationsInput | string
+  transactionInfoId?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.StringFieldUpdateOperationsInput | string
   noteTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumNoteStatusFieldUpdateOperationsInput | $Enums.NoteStatus
@@ -694,6 +823,7 @@ export type NotesUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   purchaseOrderInfoId?: Prisma.IntFieldUpdateOperationsInput | number
   referenceNo?: Prisma.StringFieldUpdateOperationsInput | string
+  transactionInfoId?: Prisma.IntFieldUpdateOperationsInput | number
   note?: Prisma.StringFieldUpdateOperationsInput | string
   noteTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumNoteStatusFieldUpdateOperationsInput | $Enums.NoteStatus
@@ -704,6 +834,7 @@ export type NotesUncheckedUpdateManyWithoutUserInput = {
 export type NotesCreateManyPurchaseOrderInfoInput = {
   id?: number
   referenceNo: string
+  transactionInfoId: number
   userId: string
   note: string
   noteTime: Date | string
@@ -720,11 +851,13 @@ export type NotesUpdateWithoutPurchaseOrderInfoInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutNotesNestedInput
+  transactionInfo?: Prisma.TransactionInfoUpdateOneRequiredWithoutNotesNestedInput
 }
 
 export type NotesUncheckedUpdateWithoutPurchaseOrderInfoInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   referenceNo?: Prisma.StringFieldUpdateOperationsInput | string
+  transactionInfoId?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.StringFieldUpdateOperationsInput | string
   noteTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -735,6 +868,54 @@ export type NotesUncheckedUpdateWithoutPurchaseOrderInfoInput = {
 
 export type NotesUncheckedUpdateManyWithoutPurchaseOrderInfoInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  referenceNo?: Prisma.StringFieldUpdateOperationsInput | string
+  transactionInfoId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  note?: Prisma.StringFieldUpdateOperationsInput | string
+  noteTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumNoteStatusFieldUpdateOperationsInput | $Enums.NoteStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type NotesCreateManyTransactionInfoInput = {
+  id?: number
+  purchaseOrderInfoId: number
+  referenceNo: string
+  userId: string
+  note: string
+  noteTime: Date | string
+  status?: $Enums.NoteStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type NotesUpdateWithoutTransactionInfoInput = {
+  referenceNo?: Prisma.StringFieldUpdateOperationsInput | string
+  note?: Prisma.StringFieldUpdateOperationsInput | string
+  noteTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumNoteStatusFieldUpdateOperationsInput | $Enums.NoteStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutNotesNestedInput
+  purchaseOrderInfo?: Prisma.PurchaseOrderInfoUpdateOneRequiredWithoutNotesNestedInput
+}
+
+export type NotesUncheckedUpdateWithoutTransactionInfoInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  purchaseOrderInfoId?: Prisma.IntFieldUpdateOperationsInput | number
+  referenceNo?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  note?: Prisma.StringFieldUpdateOperationsInput | string
+  noteTime?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumNoteStatusFieldUpdateOperationsInput | $Enums.NoteStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type NotesUncheckedUpdateManyWithoutTransactionInfoInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  purchaseOrderInfoId?: Prisma.IntFieldUpdateOperationsInput | number
   referenceNo?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.StringFieldUpdateOperationsInput | string
@@ -750,6 +931,7 @@ export type NotesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   id?: boolean
   purchaseOrderInfoId?: boolean
   referenceNo?: boolean
+  transactionInfoId?: boolean
   userId?: boolean
   note?: boolean
   noteTime?: boolean
@@ -758,6 +940,7 @@ export type NotesSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   purchaseOrderInfo?: boolean | Prisma.PurchaseOrderInfoDefaultArgs<ExtArgs>
+  transactionInfo?: boolean | Prisma.TransactionInfoDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["notes"]>
 
 
@@ -766,6 +949,7 @@ export type NotesSelectScalar = {
   id?: boolean
   purchaseOrderInfoId?: boolean
   referenceNo?: boolean
+  transactionInfoId?: boolean
   userId?: boolean
   note?: boolean
   noteTime?: boolean
@@ -774,10 +958,11 @@ export type NotesSelectScalar = {
   updatedAt?: boolean
 }
 
-export type NotesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "purchaseOrderInfoId" | "referenceNo" | "userId" | "note" | "noteTime" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["notes"]>
+export type NotesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "purchaseOrderInfoId" | "referenceNo" | "transactionInfoId" | "userId" | "note" | "noteTime" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["notes"]>
 export type NotesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   purchaseOrderInfo?: boolean | Prisma.PurchaseOrderInfoDefaultArgs<ExtArgs>
+  transactionInfo?: boolean | Prisma.TransactionInfoDefaultArgs<ExtArgs>
 }
 
 export type $NotesPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -785,11 +970,13 @@ export type $NotesPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     purchaseOrderInfo: Prisma.$PurchaseOrderInfoPayload<ExtArgs>
+    transactionInfo: Prisma.$TransactionInfoPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     purchaseOrderInfoId: number
     referenceNo: string
+    transactionInfoId: number
     userId: string
     note: string
     noteTime: Date
@@ -1138,6 +1325,7 @@ export interface Prisma__NotesClient<T, Null = never, ExtArgs extends runtime.Ty
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   purchaseOrderInfo<T extends Prisma.PurchaseOrderInfoDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PurchaseOrderInfoDefaultArgs<ExtArgs>>): Prisma.Prisma__PurchaseOrderInfoClient<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderInfoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  transactionInfo<T extends Prisma.TransactionInfoDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TransactionInfoDefaultArgs<ExtArgs>>): Prisma.Prisma__TransactionInfoClient<runtime.Types.Result.GetResult<Prisma.$TransactionInfoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1170,6 +1358,7 @@ export interface NotesFieldRefs {
   readonly id: Prisma.FieldRef<"Notes", 'Int'>
   readonly purchaseOrderInfoId: Prisma.FieldRef<"Notes", 'Int'>
   readonly referenceNo: Prisma.FieldRef<"Notes", 'String'>
+  readonly transactionInfoId: Prisma.FieldRef<"Notes", 'Int'>
   readonly userId: Prisma.FieldRef<"Notes", 'String'>
   readonly note: Prisma.FieldRef<"Notes", 'String'>
   readonly noteTime: Prisma.FieldRef<"Notes", 'DateTime'>

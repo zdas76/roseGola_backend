@@ -31,6 +31,7 @@ export type ProductAvgAggregateOutputType = {
   subCategoryId: number | null
   minPrice: number | null
   size: number | null
+  minimumSalePrice: number | null
   quantity: number | null
   unitPrice: number | null
   alertQuantity: number | null
@@ -43,6 +44,7 @@ export type ProductSumAggregateOutputType = {
   subCategoryId: number | null
   minPrice: number | null
   size: number | null
+  minimumSalePrice: number | null
   quantity: number | null
   unitPrice: number | null
   alertQuantity: number | null
@@ -57,6 +59,7 @@ export type ProductMinAggregateOutputType = {
   subCategoryId: number | null
   minPrice: number | null
   size: number | null
+  minimumSalePrice: number | null
   quantity: number | null
   unitPrice: number | null
   alertQuantity: number | null
@@ -76,6 +79,7 @@ export type ProductMaxAggregateOutputType = {
   subCategoryId: number | null
   minPrice: number | null
   size: number | null
+  minimumSalePrice: number | null
   quantity: number | null
   unitPrice: number | null
   alertQuantity: number | null
@@ -95,6 +99,7 @@ export type ProductCountAggregateOutputType = {
   subCategoryId: number
   minPrice: number
   size: number
+  minimumSalePrice: number
   quantity: number
   unitPrice: number
   alertQuantity: number
@@ -114,6 +119,7 @@ export type ProductAvgAggregateInputType = {
   subCategoryId?: true
   minPrice?: true
   size?: true
+  minimumSalePrice?: true
   quantity?: true
   unitPrice?: true
   alertQuantity?: true
@@ -126,6 +132,7 @@ export type ProductSumAggregateInputType = {
   subCategoryId?: true
   minPrice?: true
   size?: true
+  minimumSalePrice?: true
   quantity?: true
   unitPrice?: true
   alertQuantity?: true
@@ -140,6 +147,7 @@ export type ProductMinAggregateInputType = {
   subCategoryId?: true
   minPrice?: true
   size?: true
+  minimumSalePrice?: true
   quantity?: true
   unitPrice?: true
   alertQuantity?: true
@@ -159,6 +167,7 @@ export type ProductMaxAggregateInputType = {
   subCategoryId?: true
   minPrice?: true
   size?: true
+  minimumSalePrice?: true
   quantity?: true
   unitPrice?: true
   alertQuantity?: true
@@ -178,6 +187,7 @@ export type ProductCountAggregateInputType = {
   subCategoryId?: true
   minPrice?: true
   size?: true
+  minimumSalePrice?: true
   quantity?: true
   unitPrice?: true
   alertQuantity?: true
@@ -284,6 +294,7 @@ export type ProductGroupByOutputType = {
   subCategoryId: number
   minPrice: number | null
   size: number | null
+  minimumSalePrice: number | null
   quantity: number
   unitPrice: number
   alertQuantity: number
@@ -326,6 +337,7 @@ export type ProductWhereInput = {
   subCategoryId?: Prisma.IntFilter<"Product"> | number
   minPrice?: Prisma.IntNullableFilter<"Product"> | number | null
   size?: Prisma.IntNullableFilter<"Product"> | number | null
+  minimumSalePrice?: Prisma.IntNullableFilter<"Product"> | number | null
   quantity?: Prisma.FloatFilter<"Product"> | number
   unitPrice?: Prisma.FloatFilter<"Product"> | number
   alertQuantity?: Prisma.IntFilter<"Product"> | number
@@ -351,6 +363,7 @@ export type ProductOrderByWithRelationInput = {
   subCategoryId?: Prisma.SortOrder
   minPrice?: Prisma.SortOrderInput | Prisma.SortOrder
   size?: Prisma.SortOrderInput | Prisma.SortOrder
+  minimumSalePrice?: Prisma.SortOrderInput | Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   alertQuantity?: Prisma.SortOrder
@@ -380,6 +393,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   subCategoryId?: Prisma.IntFilter<"Product"> | number
   minPrice?: Prisma.IntNullableFilter<"Product"> | number | null
   size?: Prisma.IntNullableFilter<"Product"> | number | null
+  minimumSalePrice?: Prisma.IntNullableFilter<"Product"> | number | null
   quantity?: Prisma.FloatFilter<"Product"> | number
   unitPrice?: Prisma.FloatFilter<"Product"> | number
   alertQuantity?: Prisma.IntFilter<"Product"> | number
@@ -405,6 +419,7 @@ export type ProductOrderByWithAggregationInput = {
   subCategoryId?: Prisma.SortOrder
   minPrice?: Prisma.SortOrderInput | Prisma.SortOrder
   size?: Prisma.SortOrderInput | Prisma.SortOrder
+  minimumSalePrice?: Prisma.SortOrderInput | Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   alertQuantity?: Prisma.SortOrder
@@ -432,6 +447,7 @@ export type ProductScalarWhereWithAggregatesInput = {
   subCategoryId?: Prisma.IntWithAggregatesFilter<"Product"> | number
   minPrice?: Prisma.IntNullableWithAggregatesFilter<"Product"> | number | null
   size?: Prisma.IntNullableWithAggregatesFilter<"Product"> | number | null
+  minimumSalePrice?: Prisma.IntNullableWithAggregatesFilter<"Product"> | number | null
   quantity?: Prisma.FloatWithAggregatesFilter<"Product"> | number
   unitPrice?: Prisma.FloatWithAggregatesFilter<"Product"> | number
   alertQuantity?: Prisma.IntWithAggregatesFilter<"Product"> | number
@@ -449,6 +465,7 @@ export type ProductCreateInput = {
   description?: string | null
   minPrice?: number | null
   size?: number | null
+  minimumSalePrice?: number | null
   quantity: number
   unitPrice: number
   alertQuantity?: number
@@ -473,6 +490,7 @@ export type ProductUncheckedCreateInput = {
   subCategoryId: number
   minPrice?: number | null
   size?: number | null
+  minimumSalePrice?: number | null
   quantity: number
   unitPrice: number
   alertQuantity?: number
@@ -494,6 +512,7 @@ export type ProductUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   size?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  minimumSalePrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   alertQuantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -518,6 +537,7 @@ export type ProductUncheckedUpdateInput = {
   subCategoryId?: Prisma.IntFieldUpdateOperationsInput | number
   minPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   size?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  minimumSalePrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   alertQuantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -541,6 +561,7 @@ export type ProductCreateManyInput = {
   subCategoryId: number
   minPrice?: number | null
   size?: number | null
+  minimumSalePrice?: number | null
   quantity: number
   unitPrice: number
   alertQuantity?: number
@@ -558,6 +579,7 @@ export type ProductUpdateManyMutationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   size?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  minimumSalePrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   alertQuantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -576,6 +598,7 @@ export type ProductUncheckedUpdateManyInput = {
   subCategoryId?: Prisma.IntFieldUpdateOperationsInput | number
   minPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   size?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  minimumSalePrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   alertQuantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -611,6 +634,7 @@ export type ProductCountOrderByAggregateInput = {
   subCategoryId?: Prisma.SortOrder
   minPrice?: Prisma.SortOrder
   size?: Prisma.SortOrder
+  minimumSalePrice?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   alertQuantity?: Prisma.SortOrder
@@ -628,6 +652,7 @@ export type ProductAvgOrderByAggregateInput = {
   subCategoryId?: Prisma.SortOrder
   minPrice?: Prisma.SortOrder
   size?: Prisma.SortOrder
+  minimumSalePrice?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   alertQuantity?: Prisma.SortOrder
@@ -642,6 +667,7 @@ export type ProductMaxOrderByAggregateInput = {
   subCategoryId?: Prisma.SortOrder
   minPrice?: Prisma.SortOrder
   size?: Prisma.SortOrder
+  minimumSalePrice?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   alertQuantity?: Prisma.SortOrder
@@ -661,6 +687,7 @@ export type ProductMinOrderByAggregateInput = {
   subCategoryId?: Prisma.SortOrder
   minPrice?: Prisma.SortOrder
   size?: Prisma.SortOrder
+  minimumSalePrice?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   alertQuantity?: Prisma.SortOrder
@@ -678,6 +705,7 @@ export type ProductSumOrderByAggregateInput = {
   subCategoryId?: Prisma.SortOrder
   minPrice?: Prisma.SortOrder
   size?: Prisma.SortOrder
+  minimumSalePrice?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   alertQuantity?: Prisma.SortOrder
@@ -862,6 +890,7 @@ export type ProductCreateWithoutSubCategoryInput = {
   description?: string | null
   minPrice?: number | null
   size?: number | null
+  minimumSalePrice?: number | null
   quantity: number
   unitPrice: number
   alertQuantity?: number
@@ -884,6 +913,7 @@ export type ProductUncheckedCreateWithoutSubCategoryInput = {
   description?: string | null
   minPrice?: number | null
   size?: number | null
+  minimumSalePrice?: number | null
   quantity: number
   unitPrice: number
   alertQuantity?: number
@@ -936,6 +966,7 @@ export type ProductScalarWhereInput = {
   subCategoryId?: Prisma.IntFilter<"Product"> | number
   minPrice?: Prisma.IntNullableFilter<"Product"> | number | null
   size?: Prisma.IntNullableFilter<"Product"> | number | null
+  minimumSalePrice?: Prisma.IntNullableFilter<"Product"> | number | null
   quantity?: Prisma.FloatFilter<"Product"> | number
   unitPrice?: Prisma.FloatFilter<"Product"> | number
   alertQuantity?: Prisma.IntFilter<"Product"> | number
@@ -953,6 +984,7 @@ export type ProductCreateWithoutUnitInput = {
   description?: string | null
   minPrice?: number | null
   size?: number | null
+  minimumSalePrice?: number | null
   quantity: number
   unitPrice: number
   alertQuantity?: number
@@ -976,6 +1008,7 @@ export type ProductUncheckedCreateWithoutUnitInput = {
   subCategoryId: number
   minPrice?: number | null
   size?: number | null
+  minimumSalePrice?: number | null
   quantity: number
   unitPrice: number
   alertQuantity?: number
@@ -1022,6 +1055,7 @@ export type ProductCreateWithoutPurchaseOrderInventoriesInput = {
   description?: string | null
   minPrice?: number | null
   size?: number | null
+  minimumSalePrice?: number | null
   quantity: number
   unitPrice: number
   alertQuantity?: number
@@ -1045,6 +1079,7 @@ export type ProductUncheckedCreateWithoutPurchaseOrderInventoriesInput = {
   subCategoryId: number
   minPrice?: number | null
   size?: number | null
+  minimumSalePrice?: number | null
   quantity: number
   unitPrice: number
   alertQuantity?: number
@@ -1081,6 +1116,7 @@ export type ProductUpdateWithoutPurchaseOrderInventoriesInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   size?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  minimumSalePrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   alertQuantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1104,6 +1140,7 @@ export type ProductUncheckedUpdateWithoutPurchaseOrderInventoriesInput = {
   subCategoryId?: Prisma.IntFieldUpdateOperationsInput | number
   minPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   size?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  minimumSalePrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   alertQuantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1124,6 +1161,7 @@ export type ProductCreateWithoutInventoryInput = {
   description?: string | null
   minPrice?: number | null
   size?: number | null
+  minimumSalePrice?: number | null
   quantity: number
   unitPrice: number
   alertQuantity?: number
@@ -1147,6 +1185,7 @@ export type ProductUncheckedCreateWithoutInventoryInput = {
   subCategoryId: number
   minPrice?: number | null
   size?: number | null
+  minimumSalePrice?: number | null
   quantity: number
   unitPrice: number
   alertQuantity?: number
@@ -1183,6 +1222,7 @@ export type ProductUpdateWithoutInventoryInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   size?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  minimumSalePrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   alertQuantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1206,6 +1246,7 @@ export type ProductUncheckedUpdateWithoutInventoryInput = {
   subCategoryId?: Prisma.IntFieldUpdateOperationsInput | number
   minPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   size?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  minimumSalePrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   alertQuantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1226,6 +1267,7 @@ export type ProductCreateWithoutRequestInventoriesInput = {
   description?: string | null
   minPrice?: number | null
   size?: number | null
+  minimumSalePrice?: number | null
   quantity: number
   unitPrice: number
   alertQuantity?: number
@@ -1249,6 +1291,7 @@ export type ProductUncheckedCreateWithoutRequestInventoriesInput = {
   subCategoryId: number
   minPrice?: number | null
   size?: number | null
+  minimumSalePrice?: number | null
   quantity: number
   unitPrice: number
   alertQuantity?: number
@@ -1285,6 +1328,7 @@ export type ProductUpdateWithoutRequestInventoriesInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   size?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  minimumSalePrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   alertQuantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1308,6 +1352,7 @@ export type ProductUncheckedUpdateWithoutRequestInventoriesInput = {
   subCategoryId?: Prisma.IntFieldUpdateOperationsInput | number
   minPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   size?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  minimumSalePrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   alertQuantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1328,6 +1373,7 @@ export type ProductCreateWithoutProductioniteminfoInput = {
   description?: string | null
   minPrice?: number | null
   size?: number | null
+  minimumSalePrice?: number | null
   quantity: number
   unitPrice: number
   alertQuantity?: number
@@ -1351,6 +1397,7 @@ export type ProductUncheckedCreateWithoutProductioniteminfoInput = {
   subCategoryId: number
   minPrice?: number | null
   size?: number | null
+  minimumSalePrice?: number | null
   quantity: number
   unitPrice: number
   alertQuantity?: number
@@ -1387,6 +1434,7 @@ export type ProductUpdateWithoutProductioniteminfoInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   size?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  minimumSalePrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   alertQuantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1410,6 +1458,7 @@ export type ProductUncheckedUpdateWithoutProductioniteminfoInput = {
   subCategoryId?: Prisma.IntFieldUpdateOperationsInput | number
   minPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   size?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  minimumSalePrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   alertQuantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1431,6 +1480,7 @@ export type ProductCreateManySubCategoryInput = {
   description?: string | null
   minPrice?: number | null
   size?: number | null
+  minimumSalePrice?: number | null
   quantity: number
   unitPrice: number
   alertQuantity?: number
@@ -1448,6 +1498,7 @@ export type ProductUpdateWithoutSubCategoryInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   size?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  minimumSalePrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   alertQuantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1470,6 +1521,7 @@ export type ProductUncheckedUpdateWithoutSubCategoryInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   size?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  minimumSalePrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   alertQuantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1492,6 +1544,7 @@ export type ProductUncheckedUpdateManyWithoutSubCategoryInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   size?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  minimumSalePrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   alertQuantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1511,6 +1564,7 @@ export type ProductCreateManyUnitInput = {
   subCategoryId: number
   minPrice?: number | null
   size?: number | null
+  minimumSalePrice?: number | null
   quantity: number
   unitPrice: number
   alertQuantity?: number
@@ -1527,6 +1581,7 @@ export type ProductUpdateWithoutUnitInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   minPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   size?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  minimumSalePrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   alertQuantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1550,6 +1605,7 @@ export type ProductUncheckedUpdateWithoutUnitInput = {
   subCategoryId?: Prisma.IntFieldUpdateOperationsInput | number
   minPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   size?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  minimumSalePrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   alertQuantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1572,6 +1628,7 @@ export type ProductUncheckedUpdateManyWithoutUnitInput = {
   subCategoryId?: Prisma.IntFieldUpdateOperationsInput | number
   minPrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   size?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  minimumSalePrice?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   quantity?: Prisma.FloatFieldUpdateOperationsInput | number
   unitPrice?: Prisma.FloatFieldUpdateOperationsInput | number
   alertQuantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1648,6 +1705,7 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   subCategoryId?: boolean
   minPrice?: boolean
   size?: boolean
+  minimumSalePrice?: boolean
   quantity?: boolean
   unitPrice?: boolean
   alertQuantity?: boolean
@@ -1676,6 +1734,7 @@ export type ProductSelectScalar = {
   subCategoryId?: boolean
   minPrice?: boolean
   size?: boolean
+  minimumSalePrice?: boolean
   quantity?: boolean
   unitPrice?: boolean
   alertQuantity?: boolean
@@ -1688,7 +1747,7 @@ export type ProductSelectScalar = {
   updateAt?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "subCategoryId" | "minPrice" | "size" | "quantity" | "unitPrice" | "alertQuantity" | "unitId" | "openingDate" | "openingAmount" | "isDeleted" | "status" | "createdAt" | "updateAt", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "subCategoryId" | "minPrice" | "size" | "minimumSalePrice" | "quantity" | "unitPrice" | "alertQuantity" | "unitId" | "openingDate" | "openingAmount" | "isDeleted" | "status" | "createdAt" | "updateAt", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   inventory?: boolean | Prisma.Product$inventoryArgs<ExtArgs>
   productioniteminfo?: boolean | Prisma.Product$productioniteminfoArgs<ExtArgs>
@@ -1716,6 +1775,7 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     subCategoryId: number
     minPrice: number | null
     size: number | null
+    minimumSalePrice: number | null
     quantity: number
     unitPrice: number
     alertQuantity: number
@@ -2107,6 +2167,7 @@ export interface ProductFieldRefs {
   readonly subCategoryId: Prisma.FieldRef<"Product", 'Int'>
   readonly minPrice: Prisma.FieldRef<"Product", 'Int'>
   readonly size: Prisma.FieldRef<"Product", 'Int'>
+  readonly minimumSalePrice: Prisma.FieldRef<"Product", 'Int'>
   readonly quantity: Prisma.FieldRef<"Product", 'Float'>
   readonly unitPrice: Prisma.FieldRef<"Product", 'Float'>
   readonly alertQuantity: Prisma.FieldRef<"Product", 'Int'>

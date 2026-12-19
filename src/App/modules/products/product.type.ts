@@ -12,6 +12,7 @@ export type TcreateProduct = {
   isDeleted: boolean;
   status: Status;
   alertQuantity?: number | null;
+  minimumSalePrice: number | null;
   initialStock: {
     quantity: number;
     unitPrice: number;

@@ -15,6 +15,7 @@ const createPurchaseOrderSchema = z.object({
   note: z.string().optional(),
   date: z.string(),
   partyId: z.number(),
+  requisitionType: z.enum(["RAW", "PRODUCT", "PACKING"]),
   requisitionInventoryItems: z.array(purchaseOrderInventoryItemSchema).optional(),
 });
 

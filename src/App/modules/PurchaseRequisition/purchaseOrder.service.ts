@@ -27,10 +27,18 @@ const createPurchaseOrder = async (payload: CreatePurchaseOrder) => {
       "This Requisition Number Already Exist",
     );
   }
+  const transactionInfo = await prisma.transactionInfo.create({
+    data: {
+      date: new Date(),
+      voucherNo: orderNo,
+      voucherType: "REQUISITION",
+    }
+  })
   const PurchsedOrder = await prisma.$transaction(async (tx) => {
     const orderInfo = await tx.purchaseOrderInfo.create({
       data: {
         orderNo,
+        requisitionType: payload.requisitionType,
         date: new Date(payload.date),
         partyId: payload.partyId,
       },
@@ -56,6 +64,7 @@ const createPurchaseOrder = async (payload: CreatePurchaseOrder) => {
     const notes = await tx.notes.create({
       data: {
         note: payload.note || "",
+        transactionInfoId: transactionInfo.id,
         referenceNo: orderNo,
         purchaseOrderInfoId: orderInfo.id,
         status: noteStatus.PENDING,

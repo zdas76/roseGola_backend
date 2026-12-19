@@ -69,6 +69,7 @@ model AccountsItem {
 
 model User {
   id            String      @id @default(uuid())
+  // userId (recommanded)
   designationId Int
   email         String      @unique @db.VarChar(30)
   password      String
@@ -137,6 +138,7 @@ model Product {
   subCategoryId            Int
   minPrice                 Int?
   size                     Int?
+  minimumSalePrice         Int?
   quantity                 Float
   unitPrice                Float
   alertQuantity            Int                      @default(0)
@@ -208,20 +210,27 @@ model PackingMaterial {
 }
 
 model PurchaseOrderInfo {
-  id Int @id @default(autoincrement())
-  orderNo       String                   @unique
-  date          DateTime?                @default(now())
-  partyId       Int?
-  status        Status                   @default(PENDING)
-  createdAt     DateTime                 @default(now())
-  updatedAt     DateTime                 @updatedAt
-  party         Party?                   @relation(fields: [partyId], references: [id])
-  purchaseOrder PurchaseOrderInventory[]
-  notes         Notes[]
+  id              Int                      @id @default(autoincrement())
+  orderNo         String                   @unique
+  requisitionType requisitionType
+  date            DateTime?                @default(now())
+  partyId         Int?
+  status          Status                   @default(PENDING)
+  createdAt       DateTime                 @default(now())
+  updatedAt       DateTime                 @updatedAt
+  party           Party?                   @relation(fields: [partyId], references: [id])
+  purchaseOrder   PurchaseOrderInventory[]
+  notes           Notes[]
 
   @@index([orderNo, partyId])
   @@index([partyId])
   @@map("purchase_order_info")
+}
+
+enum requisitionType {
+  RAW
+  PRODUCT
+  PACKING
 }
 
 model PurchaseOrderInventory {
@@ -229,6 +238,7 @@ model PurchaseOrderInventory {
   purchaseOrderId   Int
   productId         Int?
   rawId             Int?
+  packingMaterialId Int?
   unitPrice         Float             @default(0)
   quantity          Float             @default(0)
   remarks           String?
@@ -236,7 +246,6 @@ model PurchaseOrderInventory {
   status            Status            @default(PENDING)
   createdAt         DateTime          @default(now())
   updatedAt         DateTime          @updatedAt
-  packingMaterialId Int?
   packingMaterial   PackingMaterial?  @relation(fields: [packingMaterialId], references: [id])
   product           Product?          @relation(fields: [productId], references: [id])
   purchaseOrder     PurchaseOrderInfo @relation(fields: [purchaseOrderId], references: [id])
@@ -360,6 +369,7 @@ model TransactionInfo {
   productioniteminfo          Productioniteminfo?
   party                       Party?                        @relation(fields: [partyId], references: [id])
   requestInventories          RequestInventory[]
+  notes                       Notes[]
 
   @@index([voucherNo, voucherType, partyId])
   @@index([partyId], map: "transaction_info_partyId_fkey")
@@ -535,12 +545,14 @@ model Notes {
   id                  Int               @id @default(autoincrement())
   purchaseOrderInfoId Int
   referenceNo         String
+  transactionInfoId   Int
   userId              String
   user                User              @relation(fields: [userId], references: [id])
   note                String
   noteTime            DateTime
   status              NoteStatus        @default(PENDING)
   purchaseOrderInfo   PurchaseOrderInfo @relation(fields: [purchaseOrderInfoId], references: [id])
+  transactionInfo     TransactionInfo   @relation(fields: [transactionInfoId], references: [id])
   createdAt           DateTime          @default(now())
   updatedAt           DateTime          @updatedAt()
 }

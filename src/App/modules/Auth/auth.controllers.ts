@@ -24,10 +24,9 @@ const loginUser = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
-const me = catchAsync(async (req: Request, res: Response) => {
-  const email = req.params.email as string;
+const me = catchAsync(async (req: Request & { user?: any }, res: Response) => {
+  const email = req.user.email as string;
   const result = await AuthService.me(email);
-
   sendResponse(res, {
     statusCode: StatusCodes.OK,
     success: true,

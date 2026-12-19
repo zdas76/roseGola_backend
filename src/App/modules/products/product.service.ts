@@ -109,7 +109,6 @@ const updateProductById = async (id: number, payload: Partial<Product>) => {
       alertQuantity: payload.alertQuantity,
     },
   });
-
   return result;
 };
 

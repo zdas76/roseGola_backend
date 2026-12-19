@@ -406,7 +406,7 @@ model RequestInventory {
   productId         Int?
   rawId             Int?
   packingMaterialId Int?
-  transactionId     Int?
+  transactionInfoId Int?
   remarks           String?
   fromDepartment    Department
   toDepartment      Department
@@ -418,7 +418,7 @@ model RequestInventory {
   packingMaterial   PackingMaterial? @relation(fields: [packingMaterialId], references: [id])
   product           Product?         @relation(fields: [productId], references: [id])
   raWMaterial       RawMaterial?     @relation(fields: [rawId], references: [id])
-  transactionInfo   TransactionInfo? @relation(fields: [transactionId], references: [id])
+  transactionInfo   TransactionInfo? @relation(fields: [transactionInfoId], references: [id])
 
   @@map("request_inventory")
 }
@@ -543,16 +543,16 @@ model Productioniteminfo {
 
 model Notes {
   id                  Int               @id @default(autoincrement())
-  purchaseOrderInfoId Int
+  purchaseOrderInfoId Int?
   referenceNo         String
-  transactionInfoId   Int
+  transactionInfoId   Int?
   userId              String
   user                User              @relation(fields: [userId], references: [id])
   note                String
   noteTime            DateTime
   status              NoteStatus        @default(PENDING)
-  purchaseOrderInfo   PurchaseOrderInfo @relation(fields: [purchaseOrderInfoId], references: [id])
-  transactionInfo     TransactionInfo   @relation(fields: [transactionInfoId], references: [id])
+  purchaseOrderInfo   PurchaseOrderInfo? @relation(fields: [purchaseOrderInfoId], references: [id])
+  transactionInfo     TransactionInfo?   @relation(fields: [transactionInfoId], references: [id])
   createdAt           DateTime          @default(now())
   updatedAt           DateTime          @updatedAt()
 }

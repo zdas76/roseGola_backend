@@ -67,19 +67,12 @@ const refreshToken = async (token: string) => {
     throw new AppError(StatusCodes.UNAUTHORIZED, "Your are not Authorized");
   }
 
-  const checkUser = await prisma.employee.findUniqueOrThrow({
-    where: {
-      email: userData.email,
-      status: Status.ACTIVE,
-    },
-  });
 
   const accessToken = jwtHelpers.generateToken(
     {
       id: userData.id,
       email: userData?.email,
       name: userData.name,
-      nid: userData.nid,
       role: userData?.role,
     },
     config.jwt.jwt_secret as Secret,

@@ -15,26 +15,20 @@ import { noteStatus } from "../notes/notes.const";
 
 const createPurchaseOrder = async (payload: CreatePurchaseOrder) => {
   const orderNo = await GenerateVoucherNumber("ReqO");
-  
+
   const isExist = await prisma.purchaseOrderInfo.findFirst({
     where: {
       orderNo: orderNo,
     },
   });
-
+  
   if (isExist) {
     throw new AppError(
       StatusCodes.BAD_REQUEST,
       "This Requisition Number Already Exist",
     );
   }
-  const transactionInfo = await prisma.transactionInfo.create({
-    data: {
-      date: new Date(),
-      voucherNo: orderNo,
-      voucherType: "REQUISITION",
-    }
-  })
+
   const PurchsedOrder = await prisma.$transaction(async (tx) => {
     const orderInfo = await tx.purchaseOrderInfo.create({
       data: {
@@ -65,12 +59,11 @@ const createPurchaseOrder = async (payload: CreatePurchaseOrder) => {
     const notes = await tx.notes.create({
       data: {
         note: payload.note || "",
-        transactionInfoId: transactionInfo.id,
         referenceNo: orderNo,
         purchaseOrderInfoId: orderInfo.id,
         status: noteStatus.PENDING,
         noteTime: new Date(),
-        userId: "4fd254a6-44ec-43d2-b697-e3a216c5a024",
+        userId: "0bd3e74d-5651-4cd5-b807-790874bb7b8d",
       },
     });
 

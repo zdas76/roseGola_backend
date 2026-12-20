@@ -75,11 +75,6 @@ export type User = Prisma.UserModel
  */
 export type Designation = Prisma.DesignationModel
 /**
- * Model Employee
- * 
- */
-export type Employee = Prisma.EmployeeModel
-/**
  * Model Party
  * 
  */

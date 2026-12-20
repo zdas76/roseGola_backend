@@ -492,6 +492,10 @@ export type EnumPartyTypeFieldUpdateOperationsInput = {
   set?: $Enums.PartyType
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
 export type NullableFloatFieldUpdateOperationsInput = {
   set?: number | null
   increment?: number

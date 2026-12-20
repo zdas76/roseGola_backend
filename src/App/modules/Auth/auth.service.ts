@@ -15,15 +15,12 @@ const loginUser = async (payLoad: { email: string; password: string }) => {
       status: Status.ACTIVE,
     },
   });
-
   if (!userData && !payLoad.password) {
     throw new Error("User email or password not found");
   }
-
   if (payLoad.password.length < 6) {
     throw new Error("Password incorrect!!");
   }
-
   const isCurrentPasword = await bcrypt.compare(
     payLoad.password,
     userData?.password as string,

@@ -3,6 +3,7 @@ import { PurchaseOrderControllers } from "./purchaseOrder.controllers";
 import validationRequiest from "../../middlewares/validationRequest";
 import { purchaseOrderValidaton } from "./purchaseOrder.validation";
 import auth from "../../middlewares/auth";
+import { UserRole } from "../../../generated/prisma/enums";
 
 const route = express.Router();
 
@@ -21,7 +22,7 @@ route.get(
 
 route.get(
   "/:id",
-  // auth(UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.USER),
+  auth(UserRole.SUPER_ADMIN, UserRole.ADMIN1, UserRole.ADMIN2, UserRole.PRODUCTION, UserRole.ACCOUNTS, UserRole.PURCHASE),
   PurchaseOrderControllers.getPurchaseOrderById,
 );
 

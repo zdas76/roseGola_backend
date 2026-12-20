@@ -58,7 +58,6 @@ export const ModelName = {
   AccountsItem: 'AccountsItem',
   User: 'User',
   Designation: 'Designation',
-  Employee: 'Employee',
   Party: 'Party',
   Product: 'Product',
   RawMaterial: 'RawMaterial',
@@ -178,24 +177,6 @@ export const DesignationScalarFieldEnum = {
 } as const
 
 export type DesignationScalarFieldEnum = (typeof DesignationScalarFieldEnum)[keyof typeof DesignationScalarFieldEnum]
-
-
-export const EmployeeScalarFieldEnum = {
-  id: 'id',
-  email: 'email',
-  name: 'name',
-  nid: 'nid',
-  dob: 'dob',
-  workingPlase: 'workingPlase',
-  photo: 'photo',
-  address: 'address',
-  mobile: 'mobile',
-  status: 'status',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type EmployeeScalarFieldEnum = (typeof EmployeeScalarFieldEnum)[keyof typeof EmployeeScalarFieldEnum]
 
 
 export const PartyScalarFieldEnum = {
@@ -611,19 +592,6 @@ export const DesignationOrderByRelevanceFieldEnum = {
 } as const
 
 export type DesignationOrderByRelevanceFieldEnum = (typeof DesignationOrderByRelevanceFieldEnum)[keyof typeof DesignationOrderByRelevanceFieldEnum]
-
-
-export const EmployeeOrderByRelevanceFieldEnum = {
-  email: 'email',
-  name: 'name',
-  nid: 'nid',
-  workingPlase: 'workingPlase',
-  photo: 'photo',
-  address: 'address',
-  mobile: 'mobile'
-} as const
-
-export type EmployeeOrderByRelevanceFieldEnum = (typeof EmployeeOrderByRelevanceFieldEnum)[keyof typeof EmployeeOrderByRelevanceFieldEnum]
 
 
 export const PartyOrderByRelevanceFieldEnum = {

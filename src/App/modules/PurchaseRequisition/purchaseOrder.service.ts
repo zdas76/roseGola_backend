@@ -10,8 +10,9 @@ import {
   CreatePurchaseOrder,
   UpdatePurchaseOrder,
 } from "./purchaseOrder.validation";
-import { NoteStatus, Prisma, Status } from "../../../generated/prisma/client";
+import { NoteStatus, Prisma, Status, UserRole } from "../../../generated/prisma/client";
 import { noteStatus } from "../notes/notes.const";
+import { TUser } from "../User/user.validation";
 
 const createPurchaseOrder = async (payload: CreatePurchaseOrder) => {
   const orderNo = await GenerateVoucherNumber("ReqO");
@@ -21,7 +22,7 @@ const createPurchaseOrder = async (payload: CreatePurchaseOrder) => {
       orderNo: orderNo,
     },
   });
-  
+
   if (isExist) {
     throw new AppError(
       StatusCodes.BAD_REQUEST,
@@ -55,7 +56,6 @@ const createPurchaseOrder = async (payload: CreatePurchaseOrder) => {
         ),
       );
     }
-
     const notes = await tx.notes.create({
       data: {
         note: payload.note || "",
@@ -63,7 +63,7 @@ const createPurchaseOrder = async (payload: CreatePurchaseOrder) => {
         purchaseOrderInfoId: orderInfo.id,
         status: noteStatus.PENDING,
         noteTime: new Date(),
-        userId: "0bd3e74d-5651-4cd5-b807-790874bb7b8d",
+        userId: payload.userId,
       },
     });
 
@@ -223,7 +223,9 @@ const getAllPurchaseOrders = async (
   return result;
 };
 
-const getPurchaseOrderById = async (id: number) => {
+const getPurchaseOrderById = async (id: number, user: TUser) => {
+  const role = user.role;
+
   const result = await prisma.purchaseOrderInfo.findFirst({
     where: {
       id,
@@ -251,18 +253,44 @@ const getPurchaseOrderById = async (id: number) => {
           packingMaterial: true,
         },
       },
+      notes: {
+        select: {
+          id: true,
+          note: true,
+          purchaseOrderInfoId: true,
+          status: true,
+          userId: true,
+          user: {
+            select: {
+              id: true,
+              role: true,
+              name: true,
+              email: true,
+              status: true,
+              createdAt: true,
+              designation: {
+                select: {
+                  name: true
+                }
+              }
+            }
+          }
+        }
+      }
     },
   });
-  const isgranted = await prisma.notes.findFirst({
-    where: {
-      purchaseOrderInfoId: result?.id,
-      status: NoteStatus.APPROVED
+  if (role === UserRole.ADMIN1 || role === UserRole.ADMIN2 || role === UserRole.SUPER_ADMIN) {
+    return result
+  }
+
+  const notes = result?.notes?.map(item => {
+    if (item.status === noteStatus.APPROVED && (user.role === UserRole.ADMIN1 || user.role === UserRole.ADMIN2)) {
+      return true
+    }
+    if (notes) {
+      return result
     }
   })
-  if (isgranted) {
-    return result;
-  }
-  return []
 };
 
 const getPurchaseOrderByOrderNo = async (orderNo: string) => {

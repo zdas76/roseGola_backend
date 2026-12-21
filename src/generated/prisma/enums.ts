@@ -36,6 +36,7 @@ export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
 
 
 export const VoucherType = {
+  SALES_ORDER: 'SALES_ORDER',
   SALES: 'SALES',
   PURCHASE: 'PURCHASE',
   RECEIVED: 'RECEIVED',
@@ -85,8 +86,10 @@ export type UserRole = (typeof UserRole)[keyof typeof UserRole]
 
 
 export const Status = {
+  CONFIRMED: 'CONFIRMED',
+  CANCEL: 'CANCEL',
+  APPROVED: 'APPROVED',
   ACTIVE: 'ACTIVE',
-  PUSH: 'PUSH',
   BLOCK: 'BLOCK',
   PENDING: 'PENDING',
   DELETED: 'DELETED'

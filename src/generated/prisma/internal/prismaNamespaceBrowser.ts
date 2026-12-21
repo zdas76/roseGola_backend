@@ -70,6 +70,7 @@ export const ModelName = {
   PMInventory: 'PMInventory',
   TransactionInfo: 'TransactionInfo',
   RequestInventory: 'RequestInventory',
+  SalesOrder: 'SalesOrder',
   Journal: 'Journal',
   ProductionIngradient: 'ProductionIngradient',
   IngredientRawMaterial: 'IngredientRawMaterial',
@@ -403,6 +404,23 @@ export const RequestInventoryScalarFieldEnum = {
 export type RequestInventoryScalarFieldEnum = (typeof RequestInventoryScalarFieldEnum)[keyof typeof RequestInventoryScalarFieldEnum]
 
 
+export const SalesOrderScalarFieldEnum = {
+  id: 'id',
+  orderDate: 'orderDate',
+  productId: 'productId',
+  orderCreatedBy: 'orderCreatedBy',
+  transactionInfoId: 'transactionInfoId',
+  requestQty: 'requestQty',
+  approvedQty: 'approvedQty',
+  unitPrice: 'unitPrice',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SalesOrderScalarFieldEnum = (typeof SalesOrderScalarFieldEnum)[keyof typeof SalesOrderScalarFieldEnum]
+
+
 export const JournalScalarFieldEnum = {
   id: 'id',
   transectionId: 'transectionId',
@@ -663,6 +681,13 @@ export const RequestInventoryOrderByRelevanceFieldEnum = {
 } as const
 
 export type RequestInventoryOrderByRelevanceFieldEnum = (typeof RequestInventoryOrderByRelevanceFieldEnum)[keyof typeof RequestInventoryOrderByRelevanceFieldEnum]
+
+
+export const SalesOrderOrderByRelevanceFieldEnum = {
+  orderCreatedBy: 'orderCreatedBy'
+} as const
+
+export type SalesOrderOrderByRelevanceFieldEnum = (typeof SalesOrderOrderByRelevanceFieldEnum)[keyof typeof SalesOrderOrderByRelevanceFieldEnum]
 
 
 export const JournalOrderByRelevanceFieldEnum = {

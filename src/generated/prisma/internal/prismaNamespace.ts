@@ -416,6 +416,7 @@ export const ModelName = {
   PMInventory: 'PMInventory',
   TransactionInfo: 'TransactionInfo',
   RequestInventory: 'RequestInventory',
+  SalesOrder: 'SalesOrder',
   Journal: 'Journal',
   ProductionIngradient: 'ProductionIngradient',
   IngredientRawMaterial: 'IngredientRawMaterial',
@@ -440,7 +441,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "category" | "subCategory" | "unit" | "accountHead" | "accountsItem" | "user" | "designation" | "party" | "product" | "rawMaterial" | "packingMaterial" | "purchaseOrderInfo" | "purchaseOrderInventory" | "bankAccount" | "bankTransaction" | "inventory" | "pMInventory" | "transactionInfo" | "requestInventory" | "journal" | "productionIngradient" | "ingredientRawMaterial" | "ingredientPackingMaterial" | "ingredientExpneseItems" | "productionExpensesInventory" | "productionexpenseitem" | "productioniteminfo" | "notes"
+    modelProps: "category" | "subCategory" | "unit" | "accountHead" | "accountsItem" | "user" | "designation" | "party" | "product" | "rawMaterial" | "packingMaterial" | "purchaseOrderInfo" | "purchaseOrderInventory" | "bankAccount" | "bankTransaction" | "inventory" | "pMInventory" | "transactionInfo" | "requestInventory" | "salesOrder" | "journal" | "productionIngradient" | "ingredientRawMaterial" | "ingredientPackingMaterial" | "ingredientExpneseItems" | "productionExpensesInventory" | "productionexpenseitem" | "productioniteminfo" | "notes"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1698,6 +1699,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SalesOrder: {
+      payload: Prisma.$SalesOrderPayload<ExtArgs>
+      fields: Prisma.SalesOrderFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SalesOrderFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesOrderPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SalesOrderFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesOrderPayload>
+        }
+        findFirst: {
+          args: Prisma.SalesOrderFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesOrderPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SalesOrderFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesOrderPayload>
+        }
+        findMany: {
+          args: Prisma.SalesOrderFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesOrderPayload>[]
+        }
+        create: {
+          args: Prisma.SalesOrderCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesOrderPayload>
+        }
+        createMany: {
+          args: Prisma.SalesOrderCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.SalesOrderDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesOrderPayload>
+        }
+        update: {
+          args: Prisma.SalesOrderUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesOrderPayload>
+        }
+        deleteMany: {
+          args: Prisma.SalesOrderDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SalesOrderUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.SalesOrderUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesOrderPayload>
+        }
+        aggregate: {
+          args: Prisma.SalesOrderAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSalesOrder>
+        }
+        groupBy: {
+          args: Prisma.SalesOrderGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SalesOrderGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SalesOrderCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SalesOrderCountAggregateOutputType> | number
+        }
+      }
+    }
     Journal: {
       payload: Prisma.$JournalPayload<ExtArgs>
       fields: Prisma.JournalFieldRefs
@@ -2637,6 +2704,23 @@ export const RequestInventoryScalarFieldEnum = {
 export type RequestInventoryScalarFieldEnum = (typeof RequestInventoryScalarFieldEnum)[keyof typeof RequestInventoryScalarFieldEnum]
 
 
+export const SalesOrderScalarFieldEnum = {
+  id: 'id',
+  orderDate: 'orderDate',
+  productId: 'productId',
+  orderCreatedBy: 'orderCreatedBy',
+  transactionInfoId: 'transactionInfoId',
+  requestQty: 'requestQty',
+  approvedQty: 'approvedQty',
+  unitPrice: 'unitPrice',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SalesOrderScalarFieldEnum = (typeof SalesOrderScalarFieldEnum)[keyof typeof SalesOrderScalarFieldEnum]
+
+
 export const JournalScalarFieldEnum = {
   id: 'id',
   transectionId: 'transectionId',
@@ -2897,6 +2981,13 @@ export const RequestInventoryOrderByRelevanceFieldEnum = {
 } as const
 
 export type RequestInventoryOrderByRelevanceFieldEnum = (typeof RequestInventoryOrderByRelevanceFieldEnum)[keyof typeof RequestInventoryOrderByRelevanceFieldEnum]
+
+
+export const SalesOrderOrderByRelevanceFieldEnum = {
+  orderCreatedBy: 'orderCreatedBy'
+} as const
+
+export type SalesOrderOrderByRelevanceFieldEnum = (typeof SalesOrderOrderByRelevanceFieldEnum)[keyof typeof SalesOrderOrderByRelevanceFieldEnum]
 
 
 export const JournalOrderByRelevanceFieldEnum = {
@@ -3217,6 +3308,7 @@ export type GlobalOmitConfig = {
   pMInventory?: Prisma.PMInventoryOmit
   transactionInfo?: Prisma.TransactionInfoOmit
   requestInventory?: Prisma.RequestInventoryOmit
+  salesOrder?: Prisma.SalesOrderOmit
   journal?: Prisma.JournalOmit
   productionIngradient?: Prisma.ProductionIngradientOmit
   ingredientRawMaterial?: Prisma.IngredientRawMaterialOmit

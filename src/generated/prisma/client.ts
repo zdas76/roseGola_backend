@@ -135,6 +135,11 @@ export type TransactionInfo = Prisma.TransactionInfoModel
  */
 export type RequestInventory = Prisma.RequestInventoryModel
 /**
+ * Model SalesOrder
+ * 
+ */
+export type SalesOrder = Prisma.SalesOrderModel
+/**
  * Model Journal
  * 
  */

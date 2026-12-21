@@ -282,15 +282,26 @@ const getPurchaseOrderById = async (id: number, user: TUser) => {
   if (role === UserRole.ADMIN1 || role === UserRole.ADMIN2 || role === UserRole.SUPER_ADMIN) {
     return result
   }
+  // const notes = result?.notes?.map(item => {
+  //   if (item.status === noteStatus.APPROVED && (user.role === UserRole.ADMIN1 || user.role === UserRole.ADMIN2)) {
+  //     return true
+  //   }
+  //   if (notes) {
+  //     return result
+  //   }
+  // })
 
-  const notes = result?.notes?.map(item => {
-    if (item.status === noteStatus.APPROVED && (user.role === UserRole.ADMIN1 || user.role === UserRole.ADMIN2)) {
-      return true
-    }
-    if (notes) {
-      return result
-    }
-  })
+  const isApproved =
+    [UserRole.ADMIN1, UserRole.ADMIN2].every((role) =>
+      result?.notes?.some(
+        (item) =>
+          item.status === noteStatus.APPROVED &&
+          item.user?.role === role
+      )
+    );
+  if (isApproved) {
+    return result
+  }
 };
 
 const getPurchaseOrderByOrderNo = async (orderNo: string) => {

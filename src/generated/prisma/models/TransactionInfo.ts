@@ -269,6 +269,7 @@ export type TransactionInfoWhereInput = {
   party?: Prisma.XOR<Prisma.PartyNullableScalarRelationFilter, Prisma.PartyWhereInput> | null
   requestInventories?: Prisma.RequestInventoryListRelationFilter
   notes?: Prisma.NotesListRelationFilter
+  salesOrders?: Prisma.SalesOrderListRelationFilter
 }
 
 export type TransactionInfoOrderByWithRelationInput = {
@@ -291,6 +292,7 @@ export type TransactionInfoOrderByWithRelationInput = {
   party?: Prisma.PartyOrderByWithRelationInput
   requestInventories?: Prisma.RequestInventoryOrderByRelationAggregateInput
   notes?: Prisma.NotesOrderByRelationAggregateInput
+  salesOrders?: Prisma.SalesOrderOrderByRelationAggregateInput
   _relevance?: Prisma.TransactionInfoOrderByRelevanceInput
 }
 
@@ -317,6 +319,7 @@ export type TransactionInfoWhereUniqueInput = Prisma.AtLeast<{
   party?: Prisma.XOR<Prisma.PartyNullableScalarRelationFilter, Prisma.PartyWhereInput> | null
   requestInventories?: Prisma.RequestInventoryListRelationFilter
   notes?: Prisma.NotesListRelationFilter
+  salesOrders?: Prisma.SalesOrderListRelationFilter
 }, "id" | "voucherNo">
 
 export type TransactionInfoOrderByWithAggregationInput = {
@@ -371,6 +374,7 @@ export type TransactionInfoCreateInput = {
   party?: Prisma.PartyCreateNestedOneWithoutTransactionInfosInput
   requestInventories?: Prisma.RequestInventoryCreateNestedManyWithoutTransactionInfoInput
   notes?: Prisma.NotesCreateNestedManyWithoutTransactionInfoInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutTransactionInfoInput
 }
 
 export type TransactionInfoUncheckedCreateInput = {
@@ -392,6 +396,7 @@ export type TransactionInfoUncheckedCreateInput = {
   productioniteminfo?: Prisma.ProductioniteminfoUncheckedCreateNestedOneWithoutTransaction_infoInput
   requestInventories?: Prisma.RequestInventoryUncheckedCreateNestedManyWithoutTransactionInfoInput
   notes?: Prisma.NotesUncheckedCreateNestedManyWithoutTransactionInfoInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutTransactionInfoInput
 }
 
 export type TransactionInfoUpdateInput = {
@@ -412,6 +417,7 @@ export type TransactionInfoUpdateInput = {
   party?: Prisma.PartyUpdateOneWithoutTransactionInfosNestedInput
   requestInventories?: Prisma.RequestInventoryUpdateManyWithoutTransactionInfoNestedInput
   notes?: Prisma.NotesUpdateManyWithoutTransactionInfoNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutTransactionInfoNestedInput
 }
 
 export type TransactionInfoUncheckedUpdateInput = {
@@ -433,6 +439,7 @@ export type TransactionInfoUncheckedUpdateInput = {
   productioniteminfo?: Prisma.ProductioniteminfoUncheckedUpdateOneWithoutTransaction_infoNestedInput
   requestInventories?: Prisma.RequestInventoryUncheckedUpdateManyWithoutTransactionInfoNestedInput
   notes?: Prisma.NotesUncheckedUpdateManyWithoutTransactionInfoNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutTransactionInfoNestedInput
 }
 
 export type TransactionInfoCreateManyInput = {
@@ -665,6 +672,22 @@ export type TransactionInfoUpdateOneWithoutRequestInventoriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TransactionInfoUpdateToOneWithWhereWithoutRequestInventoriesInput, Prisma.TransactionInfoUpdateWithoutRequestInventoriesInput>, Prisma.TransactionInfoUncheckedUpdateWithoutRequestInventoriesInput>
 }
 
+export type TransactionInfoCreateNestedOneWithoutSalesOrdersInput = {
+  create?: Prisma.XOR<Prisma.TransactionInfoCreateWithoutSalesOrdersInput, Prisma.TransactionInfoUncheckedCreateWithoutSalesOrdersInput>
+  connectOrCreate?: Prisma.TransactionInfoCreateOrConnectWithoutSalesOrdersInput
+  connect?: Prisma.TransactionInfoWhereUniqueInput
+}
+
+export type TransactionInfoUpdateOneWithoutSalesOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.TransactionInfoCreateWithoutSalesOrdersInput, Prisma.TransactionInfoUncheckedCreateWithoutSalesOrdersInput>
+  connectOrCreate?: Prisma.TransactionInfoCreateOrConnectWithoutSalesOrdersInput
+  upsert?: Prisma.TransactionInfoUpsertWithoutSalesOrdersInput
+  disconnect?: Prisma.TransactionInfoWhereInput | boolean
+  delete?: Prisma.TransactionInfoWhereInput | boolean
+  connect?: Prisma.TransactionInfoWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TransactionInfoUpdateToOneWithWhereWithoutSalesOrdersInput, Prisma.TransactionInfoUpdateWithoutSalesOrdersInput>, Prisma.TransactionInfoUncheckedUpdateWithoutSalesOrdersInput>
+}
+
 export type TransactionInfoCreateNestedOneWithoutJournalInput = {
   create?: Prisma.XOR<Prisma.TransactionInfoCreateWithoutJournalInput, Prisma.TransactionInfoUncheckedCreateWithoutJournalInput>
   connectOrCreate?: Prisma.TransactionInfoCreateOrConnectWithoutJournalInput
@@ -744,6 +767,7 @@ export type TransactionInfoCreateWithoutPartyInput = {
   productioniteminfo?: Prisma.ProductioniteminfoCreateNestedOneWithoutTransaction_infoInput
   requestInventories?: Prisma.RequestInventoryCreateNestedManyWithoutTransactionInfoInput
   notes?: Prisma.NotesCreateNestedManyWithoutTransactionInfoInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutTransactionInfoInput
 }
 
 export type TransactionInfoUncheckedCreateWithoutPartyInput = {
@@ -764,6 +788,7 @@ export type TransactionInfoUncheckedCreateWithoutPartyInput = {
   productioniteminfo?: Prisma.ProductioniteminfoUncheckedCreateNestedOneWithoutTransaction_infoInput
   requestInventories?: Prisma.RequestInventoryUncheckedCreateNestedManyWithoutTransactionInfoInput
   notes?: Prisma.NotesUncheckedCreateNestedManyWithoutTransactionInfoInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutTransactionInfoInput
 }
 
 export type TransactionInfoCreateOrConnectWithoutPartyInput = {
@@ -825,6 +850,7 @@ export type TransactionInfoCreateWithoutBankTransactionInput = {
   party?: Prisma.PartyCreateNestedOneWithoutTransactionInfosInput
   requestInventories?: Prisma.RequestInventoryCreateNestedManyWithoutTransactionInfoInput
   notes?: Prisma.NotesCreateNestedManyWithoutTransactionInfoInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutTransactionInfoInput
 }
 
 export type TransactionInfoUncheckedCreateWithoutBankTransactionInput = {
@@ -845,6 +871,7 @@ export type TransactionInfoUncheckedCreateWithoutBankTransactionInput = {
   productioniteminfo?: Prisma.ProductioniteminfoUncheckedCreateNestedOneWithoutTransaction_infoInput
   requestInventories?: Prisma.RequestInventoryUncheckedCreateNestedManyWithoutTransactionInfoInput
   notes?: Prisma.NotesUncheckedCreateNestedManyWithoutTransactionInfoInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutTransactionInfoInput
 }
 
 export type TransactionInfoCreateOrConnectWithoutBankTransactionInput = {
@@ -880,6 +907,7 @@ export type TransactionInfoUpdateWithoutBankTransactionInput = {
   party?: Prisma.PartyUpdateOneWithoutTransactionInfosNestedInput
   requestInventories?: Prisma.RequestInventoryUpdateManyWithoutTransactionInfoNestedInput
   notes?: Prisma.NotesUpdateManyWithoutTransactionInfoNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutTransactionInfoNestedInput
 }
 
 export type TransactionInfoUncheckedUpdateWithoutBankTransactionInput = {
@@ -900,6 +928,7 @@ export type TransactionInfoUncheckedUpdateWithoutBankTransactionInput = {
   productioniteminfo?: Prisma.ProductioniteminfoUncheckedUpdateOneWithoutTransaction_infoNestedInput
   requestInventories?: Prisma.RequestInventoryUncheckedUpdateManyWithoutTransactionInfoNestedInput
   notes?: Prisma.NotesUncheckedUpdateManyWithoutTransactionInfoNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutTransactionInfoNestedInput
 }
 
 export type TransactionInfoCreateWithoutInventoryInput = {
@@ -919,6 +948,7 @@ export type TransactionInfoCreateWithoutInventoryInput = {
   party?: Prisma.PartyCreateNestedOneWithoutTransactionInfosInput
   requestInventories?: Prisma.RequestInventoryCreateNestedManyWithoutTransactionInfoInput
   notes?: Prisma.NotesCreateNestedManyWithoutTransactionInfoInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutTransactionInfoInput
 }
 
 export type TransactionInfoUncheckedCreateWithoutInventoryInput = {
@@ -939,6 +969,7 @@ export type TransactionInfoUncheckedCreateWithoutInventoryInput = {
   productioniteminfo?: Prisma.ProductioniteminfoUncheckedCreateNestedOneWithoutTransaction_infoInput
   requestInventories?: Prisma.RequestInventoryUncheckedCreateNestedManyWithoutTransactionInfoInput
   notes?: Prisma.NotesUncheckedCreateNestedManyWithoutTransactionInfoInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutTransactionInfoInput
 }
 
 export type TransactionInfoCreateOrConnectWithoutInventoryInput = {
@@ -974,6 +1005,7 @@ export type TransactionInfoUpdateWithoutInventoryInput = {
   party?: Prisma.PartyUpdateOneWithoutTransactionInfosNestedInput
   requestInventories?: Prisma.RequestInventoryUpdateManyWithoutTransactionInfoNestedInput
   notes?: Prisma.NotesUpdateManyWithoutTransactionInfoNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutTransactionInfoNestedInput
 }
 
 export type TransactionInfoUncheckedUpdateWithoutInventoryInput = {
@@ -994,6 +1026,7 @@ export type TransactionInfoUncheckedUpdateWithoutInventoryInput = {
   productioniteminfo?: Prisma.ProductioniteminfoUncheckedUpdateOneWithoutTransaction_infoNestedInput
   requestInventories?: Prisma.RequestInventoryUncheckedUpdateManyWithoutTransactionInfoNestedInput
   notes?: Prisma.NotesUncheckedUpdateManyWithoutTransactionInfoNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutTransactionInfoNestedInput
 }
 
 export type TransactionInfoCreateWithoutPminventoriesInput = {
@@ -1013,6 +1046,7 @@ export type TransactionInfoCreateWithoutPminventoriesInput = {
   party?: Prisma.PartyCreateNestedOneWithoutTransactionInfosInput
   requestInventories?: Prisma.RequestInventoryCreateNestedManyWithoutTransactionInfoInput
   notes?: Prisma.NotesCreateNestedManyWithoutTransactionInfoInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutTransactionInfoInput
 }
 
 export type TransactionInfoUncheckedCreateWithoutPminventoriesInput = {
@@ -1033,6 +1067,7 @@ export type TransactionInfoUncheckedCreateWithoutPminventoriesInput = {
   productioniteminfo?: Prisma.ProductioniteminfoUncheckedCreateNestedOneWithoutTransaction_infoInput
   requestInventories?: Prisma.RequestInventoryUncheckedCreateNestedManyWithoutTransactionInfoInput
   notes?: Prisma.NotesUncheckedCreateNestedManyWithoutTransactionInfoInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutTransactionInfoInput
 }
 
 export type TransactionInfoCreateOrConnectWithoutPminventoriesInput = {
@@ -1068,6 +1103,7 @@ export type TransactionInfoUpdateWithoutPminventoriesInput = {
   party?: Prisma.PartyUpdateOneWithoutTransactionInfosNestedInput
   requestInventories?: Prisma.RequestInventoryUpdateManyWithoutTransactionInfoNestedInput
   notes?: Prisma.NotesUpdateManyWithoutTransactionInfoNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutTransactionInfoNestedInput
 }
 
 export type TransactionInfoUncheckedUpdateWithoutPminventoriesInput = {
@@ -1088,6 +1124,7 @@ export type TransactionInfoUncheckedUpdateWithoutPminventoriesInput = {
   productioniteminfo?: Prisma.ProductioniteminfoUncheckedUpdateOneWithoutTransaction_infoNestedInput
   requestInventories?: Prisma.RequestInventoryUncheckedUpdateManyWithoutTransactionInfoNestedInput
   notes?: Prisma.NotesUncheckedUpdateManyWithoutTransactionInfoNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutTransactionInfoNestedInput
 }
 
 export type TransactionInfoCreateWithoutRequestInventoriesInput = {
@@ -1107,6 +1144,7 @@ export type TransactionInfoCreateWithoutRequestInventoriesInput = {
   productioniteminfo?: Prisma.ProductioniteminfoCreateNestedOneWithoutTransaction_infoInput
   party?: Prisma.PartyCreateNestedOneWithoutTransactionInfosInput
   notes?: Prisma.NotesCreateNestedManyWithoutTransactionInfoInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutTransactionInfoInput
 }
 
 export type TransactionInfoUncheckedCreateWithoutRequestInventoriesInput = {
@@ -1127,6 +1165,7 @@ export type TransactionInfoUncheckedCreateWithoutRequestInventoriesInput = {
   productionExpensesInventory?: Prisma.ProductionExpensesInventoryUncheckedCreateNestedManyWithoutTransactionInfoInput
   productioniteminfo?: Prisma.ProductioniteminfoUncheckedCreateNestedOneWithoutTransaction_infoInput
   notes?: Prisma.NotesUncheckedCreateNestedManyWithoutTransactionInfoInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutTransactionInfoInput
 }
 
 export type TransactionInfoCreateOrConnectWithoutRequestInventoriesInput = {
@@ -1162,6 +1201,7 @@ export type TransactionInfoUpdateWithoutRequestInventoriesInput = {
   productioniteminfo?: Prisma.ProductioniteminfoUpdateOneWithoutTransaction_infoNestedInput
   party?: Prisma.PartyUpdateOneWithoutTransactionInfosNestedInput
   notes?: Prisma.NotesUpdateManyWithoutTransactionInfoNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutTransactionInfoNestedInput
 }
 
 export type TransactionInfoUncheckedUpdateWithoutRequestInventoriesInput = {
@@ -1182,6 +1222,105 @@ export type TransactionInfoUncheckedUpdateWithoutRequestInventoriesInput = {
   productionExpensesInventory?: Prisma.ProductionExpensesInventoryUncheckedUpdateManyWithoutTransactionInfoNestedInput
   productioniteminfo?: Prisma.ProductioniteminfoUncheckedUpdateOneWithoutTransaction_infoNestedInput
   notes?: Prisma.NotesUncheckedUpdateManyWithoutTransactionInfoNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutTransactionInfoNestedInput
+}
+
+export type TransactionInfoCreateWithoutSalesOrdersInput = {
+  voucherNo: string
+  invoiceNo?: string | null
+  status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
+  date?: Date | string
+  voucherType: $Enums.VoucherType
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bankTransaction?: Prisma.BankTransactionCreateNestedManyWithoutTransactionInfoInput
+  inventory?: Prisma.InventoryCreateNestedManyWithoutTransactionInfoInput
+  journal?: Prisma.JournalCreateNestedManyWithoutTransactionInfoInput
+  pminventories?: Prisma.PMInventoryCreateNestedManyWithoutTransactionInfoInput
+  productionExpensesInventory?: Prisma.ProductionExpensesInventoryCreateNestedManyWithoutTransactionInfoInput
+  productioniteminfo?: Prisma.ProductioniteminfoCreateNestedOneWithoutTransaction_infoInput
+  party?: Prisma.PartyCreateNestedOneWithoutTransactionInfosInput
+  requestInventories?: Prisma.RequestInventoryCreateNestedManyWithoutTransactionInfoInput
+  notes?: Prisma.NotesCreateNestedManyWithoutTransactionInfoInput
+}
+
+export type TransactionInfoUncheckedCreateWithoutSalesOrdersInput = {
+  id?: number
+  voucherNo: string
+  invoiceNo?: string | null
+  status?: $Enums.TxStatus
+  paymentStatus?: $Enums.PaymentStatus
+  date?: Date | string
+  partyId?: number | null
+  voucherType: $Enums.VoucherType
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bankTransaction?: Prisma.BankTransactionUncheckedCreateNestedManyWithoutTransactionInfoInput
+  inventory?: Prisma.InventoryUncheckedCreateNestedManyWithoutTransactionInfoInput
+  journal?: Prisma.JournalUncheckedCreateNestedManyWithoutTransactionInfoInput
+  pminventories?: Prisma.PMInventoryUncheckedCreateNestedManyWithoutTransactionInfoInput
+  productionExpensesInventory?: Prisma.ProductionExpensesInventoryUncheckedCreateNestedManyWithoutTransactionInfoInput
+  productioniteminfo?: Prisma.ProductioniteminfoUncheckedCreateNestedOneWithoutTransaction_infoInput
+  requestInventories?: Prisma.RequestInventoryUncheckedCreateNestedManyWithoutTransactionInfoInput
+  notes?: Prisma.NotesUncheckedCreateNestedManyWithoutTransactionInfoInput
+}
+
+export type TransactionInfoCreateOrConnectWithoutSalesOrdersInput = {
+  where: Prisma.TransactionInfoWhereUniqueInput
+  create: Prisma.XOR<Prisma.TransactionInfoCreateWithoutSalesOrdersInput, Prisma.TransactionInfoUncheckedCreateWithoutSalesOrdersInput>
+}
+
+export type TransactionInfoUpsertWithoutSalesOrdersInput = {
+  update: Prisma.XOR<Prisma.TransactionInfoUpdateWithoutSalesOrdersInput, Prisma.TransactionInfoUncheckedUpdateWithoutSalesOrdersInput>
+  create: Prisma.XOR<Prisma.TransactionInfoCreateWithoutSalesOrdersInput, Prisma.TransactionInfoUncheckedCreateWithoutSalesOrdersInput>
+  where?: Prisma.TransactionInfoWhereInput
+}
+
+export type TransactionInfoUpdateToOneWithWhereWithoutSalesOrdersInput = {
+  where?: Prisma.TransactionInfoWhereInput
+  data: Prisma.XOR<Prisma.TransactionInfoUpdateWithoutSalesOrdersInput, Prisma.TransactionInfoUncheckedUpdateWithoutSalesOrdersInput>
+}
+
+export type TransactionInfoUpdateWithoutSalesOrdersInput = {
+  voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bankTransaction?: Prisma.BankTransactionUpdateManyWithoutTransactionInfoNestedInput
+  inventory?: Prisma.InventoryUpdateManyWithoutTransactionInfoNestedInput
+  journal?: Prisma.JournalUpdateManyWithoutTransactionInfoNestedInput
+  pminventories?: Prisma.PMInventoryUpdateManyWithoutTransactionInfoNestedInput
+  productionExpensesInventory?: Prisma.ProductionExpensesInventoryUpdateManyWithoutTransactionInfoNestedInput
+  productioniteminfo?: Prisma.ProductioniteminfoUpdateOneWithoutTransaction_infoNestedInput
+  party?: Prisma.PartyUpdateOneWithoutTransactionInfosNestedInput
+  requestInventories?: Prisma.RequestInventoryUpdateManyWithoutTransactionInfoNestedInput
+  notes?: Prisma.NotesUpdateManyWithoutTransactionInfoNestedInput
+}
+
+export type TransactionInfoUncheckedUpdateWithoutSalesOrdersInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  voucherNo?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumTxStatusFieldUpdateOperationsInput | $Enums.TxStatus
+  paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  partyId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  voucherType?: Prisma.EnumVoucherTypeFieldUpdateOperationsInput | $Enums.VoucherType
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bankTransaction?: Prisma.BankTransactionUncheckedUpdateManyWithoutTransactionInfoNestedInput
+  inventory?: Prisma.InventoryUncheckedUpdateManyWithoutTransactionInfoNestedInput
+  journal?: Prisma.JournalUncheckedUpdateManyWithoutTransactionInfoNestedInput
+  pminventories?: Prisma.PMInventoryUncheckedUpdateManyWithoutTransactionInfoNestedInput
+  productionExpensesInventory?: Prisma.ProductionExpensesInventoryUncheckedUpdateManyWithoutTransactionInfoNestedInput
+  productioniteminfo?: Prisma.ProductioniteminfoUncheckedUpdateOneWithoutTransaction_infoNestedInput
+  requestInventories?: Prisma.RequestInventoryUncheckedUpdateManyWithoutTransactionInfoNestedInput
+  notes?: Prisma.NotesUncheckedUpdateManyWithoutTransactionInfoNestedInput
 }
 
 export type TransactionInfoCreateWithoutJournalInput = {
@@ -1201,6 +1340,7 @@ export type TransactionInfoCreateWithoutJournalInput = {
   party?: Prisma.PartyCreateNestedOneWithoutTransactionInfosInput
   requestInventories?: Prisma.RequestInventoryCreateNestedManyWithoutTransactionInfoInput
   notes?: Prisma.NotesCreateNestedManyWithoutTransactionInfoInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutTransactionInfoInput
 }
 
 export type TransactionInfoUncheckedCreateWithoutJournalInput = {
@@ -1221,6 +1361,7 @@ export type TransactionInfoUncheckedCreateWithoutJournalInput = {
   productioniteminfo?: Prisma.ProductioniteminfoUncheckedCreateNestedOneWithoutTransaction_infoInput
   requestInventories?: Prisma.RequestInventoryUncheckedCreateNestedManyWithoutTransactionInfoInput
   notes?: Prisma.NotesUncheckedCreateNestedManyWithoutTransactionInfoInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutTransactionInfoInput
 }
 
 export type TransactionInfoCreateOrConnectWithoutJournalInput = {
@@ -1256,6 +1397,7 @@ export type TransactionInfoUpdateWithoutJournalInput = {
   party?: Prisma.PartyUpdateOneWithoutTransactionInfosNestedInput
   requestInventories?: Prisma.RequestInventoryUpdateManyWithoutTransactionInfoNestedInput
   notes?: Prisma.NotesUpdateManyWithoutTransactionInfoNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutTransactionInfoNestedInput
 }
 
 export type TransactionInfoUncheckedUpdateWithoutJournalInput = {
@@ -1276,6 +1418,7 @@ export type TransactionInfoUncheckedUpdateWithoutJournalInput = {
   productioniteminfo?: Prisma.ProductioniteminfoUncheckedUpdateOneWithoutTransaction_infoNestedInput
   requestInventories?: Prisma.RequestInventoryUncheckedUpdateManyWithoutTransactionInfoNestedInput
   notes?: Prisma.NotesUncheckedUpdateManyWithoutTransactionInfoNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutTransactionInfoNestedInput
 }
 
 export type TransactionInfoCreateWithoutProductionExpensesInventoryInput = {
@@ -1295,6 +1438,7 @@ export type TransactionInfoCreateWithoutProductionExpensesInventoryInput = {
   party?: Prisma.PartyCreateNestedOneWithoutTransactionInfosInput
   requestInventories?: Prisma.RequestInventoryCreateNestedManyWithoutTransactionInfoInput
   notes?: Prisma.NotesCreateNestedManyWithoutTransactionInfoInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutTransactionInfoInput
 }
 
 export type TransactionInfoUncheckedCreateWithoutProductionExpensesInventoryInput = {
@@ -1315,6 +1459,7 @@ export type TransactionInfoUncheckedCreateWithoutProductionExpensesInventoryInpu
   productioniteminfo?: Prisma.ProductioniteminfoUncheckedCreateNestedOneWithoutTransaction_infoInput
   requestInventories?: Prisma.RequestInventoryUncheckedCreateNestedManyWithoutTransactionInfoInput
   notes?: Prisma.NotesUncheckedCreateNestedManyWithoutTransactionInfoInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutTransactionInfoInput
 }
 
 export type TransactionInfoCreateOrConnectWithoutProductionExpensesInventoryInput = {
@@ -1350,6 +1495,7 @@ export type TransactionInfoUpdateWithoutProductionExpensesInventoryInput = {
   party?: Prisma.PartyUpdateOneWithoutTransactionInfosNestedInput
   requestInventories?: Prisma.RequestInventoryUpdateManyWithoutTransactionInfoNestedInput
   notes?: Prisma.NotesUpdateManyWithoutTransactionInfoNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutTransactionInfoNestedInput
 }
 
 export type TransactionInfoUncheckedUpdateWithoutProductionExpensesInventoryInput = {
@@ -1370,6 +1516,7 @@ export type TransactionInfoUncheckedUpdateWithoutProductionExpensesInventoryInpu
   productioniteminfo?: Prisma.ProductioniteminfoUncheckedUpdateOneWithoutTransaction_infoNestedInput
   requestInventories?: Prisma.RequestInventoryUncheckedUpdateManyWithoutTransactionInfoNestedInput
   notes?: Prisma.NotesUncheckedUpdateManyWithoutTransactionInfoNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutTransactionInfoNestedInput
 }
 
 export type TransactionInfoCreateWithoutProductioniteminfoInput = {
@@ -1389,6 +1536,7 @@ export type TransactionInfoCreateWithoutProductioniteminfoInput = {
   party?: Prisma.PartyCreateNestedOneWithoutTransactionInfosInput
   requestInventories?: Prisma.RequestInventoryCreateNestedManyWithoutTransactionInfoInput
   notes?: Prisma.NotesCreateNestedManyWithoutTransactionInfoInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutTransactionInfoInput
 }
 
 export type TransactionInfoUncheckedCreateWithoutProductioniteminfoInput = {
@@ -1409,6 +1557,7 @@ export type TransactionInfoUncheckedCreateWithoutProductioniteminfoInput = {
   productionExpensesInventory?: Prisma.ProductionExpensesInventoryUncheckedCreateNestedManyWithoutTransactionInfoInput
   requestInventories?: Prisma.RequestInventoryUncheckedCreateNestedManyWithoutTransactionInfoInput
   notes?: Prisma.NotesUncheckedCreateNestedManyWithoutTransactionInfoInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutTransactionInfoInput
 }
 
 export type TransactionInfoCreateOrConnectWithoutProductioniteminfoInput = {
@@ -1444,6 +1593,7 @@ export type TransactionInfoUpdateWithoutProductioniteminfoInput = {
   party?: Prisma.PartyUpdateOneWithoutTransactionInfosNestedInput
   requestInventories?: Prisma.RequestInventoryUpdateManyWithoutTransactionInfoNestedInput
   notes?: Prisma.NotesUpdateManyWithoutTransactionInfoNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutTransactionInfoNestedInput
 }
 
 export type TransactionInfoUncheckedUpdateWithoutProductioniteminfoInput = {
@@ -1464,6 +1614,7 @@ export type TransactionInfoUncheckedUpdateWithoutProductioniteminfoInput = {
   productionExpensesInventory?: Prisma.ProductionExpensesInventoryUncheckedUpdateManyWithoutTransactionInfoNestedInput
   requestInventories?: Prisma.RequestInventoryUncheckedUpdateManyWithoutTransactionInfoNestedInput
   notes?: Prisma.NotesUncheckedUpdateManyWithoutTransactionInfoNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutTransactionInfoNestedInput
 }
 
 export type TransactionInfoCreateWithoutNotesInput = {
@@ -1483,6 +1634,7 @@ export type TransactionInfoCreateWithoutNotesInput = {
   productioniteminfo?: Prisma.ProductioniteminfoCreateNestedOneWithoutTransaction_infoInput
   party?: Prisma.PartyCreateNestedOneWithoutTransactionInfosInput
   requestInventories?: Prisma.RequestInventoryCreateNestedManyWithoutTransactionInfoInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutTransactionInfoInput
 }
 
 export type TransactionInfoUncheckedCreateWithoutNotesInput = {
@@ -1503,6 +1655,7 @@ export type TransactionInfoUncheckedCreateWithoutNotesInput = {
   productionExpensesInventory?: Prisma.ProductionExpensesInventoryUncheckedCreateNestedManyWithoutTransactionInfoInput
   productioniteminfo?: Prisma.ProductioniteminfoUncheckedCreateNestedOneWithoutTransaction_infoInput
   requestInventories?: Prisma.RequestInventoryUncheckedCreateNestedManyWithoutTransactionInfoInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutTransactionInfoInput
 }
 
 export type TransactionInfoCreateOrConnectWithoutNotesInput = {
@@ -1538,6 +1691,7 @@ export type TransactionInfoUpdateWithoutNotesInput = {
   productioniteminfo?: Prisma.ProductioniteminfoUpdateOneWithoutTransaction_infoNestedInput
   party?: Prisma.PartyUpdateOneWithoutTransactionInfosNestedInput
   requestInventories?: Prisma.RequestInventoryUpdateManyWithoutTransactionInfoNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutTransactionInfoNestedInput
 }
 
 export type TransactionInfoUncheckedUpdateWithoutNotesInput = {
@@ -1558,6 +1712,7 @@ export type TransactionInfoUncheckedUpdateWithoutNotesInput = {
   productionExpensesInventory?: Prisma.ProductionExpensesInventoryUncheckedUpdateManyWithoutTransactionInfoNestedInput
   productioniteminfo?: Prisma.ProductioniteminfoUncheckedUpdateOneWithoutTransaction_infoNestedInput
   requestInventories?: Prisma.RequestInventoryUncheckedUpdateManyWithoutTransactionInfoNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutTransactionInfoNestedInput
 }
 
 export type TransactionInfoCreateManyPartyInput = {
@@ -1589,6 +1744,7 @@ export type TransactionInfoUpdateWithoutPartyInput = {
   productioniteminfo?: Prisma.ProductioniteminfoUpdateOneWithoutTransaction_infoNestedInput
   requestInventories?: Prisma.RequestInventoryUpdateManyWithoutTransactionInfoNestedInput
   notes?: Prisma.NotesUpdateManyWithoutTransactionInfoNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutTransactionInfoNestedInput
 }
 
 export type TransactionInfoUncheckedUpdateWithoutPartyInput = {
@@ -1609,6 +1765,7 @@ export type TransactionInfoUncheckedUpdateWithoutPartyInput = {
   productioniteminfo?: Prisma.ProductioniteminfoUncheckedUpdateOneWithoutTransaction_infoNestedInput
   requestInventories?: Prisma.RequestInventoryUncheckedUpdateManyWithoutTransactionInfoNestedInput
   notes?: Prisma.NotesUncheckedUpdateManyWithoutTransactionInfoNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutTransactionInfoNestedInput
 }
 
 export type TransactionInfoUncheckedUpdateManyWithoutPartyInput = {
@@ -1636,6 +1793,7 @@ export type TransactionInfoCountOutputType = {
   productionExpensesInventory: number
   requestInventories: number
   notes: number
+  salesOrders: number
 }
 
 export type TransactionInfoCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1646,6 +1804,7 @@ export type TransactionInfoCountOutputTypeSelect<ExtArgs extends runtime.Types.E
   productionExpensesInventory?: boolean | TransactionInfoCountOutputTypeCountProductionExpensesInventoryArgs
   requestInventories?: boolean | TransactionInfoCountOutputTypeCountRequestInventoriesArgs
   notes?: boolean | TransactionInfoCountOutputTypeCountNotesArgs
+  salesOrders?: boolean | TransactionInfoCountOutputTypeCountSalesOrdersArgs
 }
 
 /**
@@ -1707,6 +1866,13 @@ export type TransactionInfoCountOutputTypeCountNotesArgs<ExtArgs extends runtime
   where?: Prisma.NotesWhereInput
 }
 
+/**
+ * TransactionInfoCountOutputType without action
+ */
+export type TransactionInfoCountOutputTypeCountSalesOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SalesOrderWhereInput
+}
+
 
 export type TransactionInfoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1728,6 +1894,7 @@ export type TransactionInfoSelect<ExtArgs extends runtime.Types.Extensions.Inter
   party?: boolean | Prisma.TransactionInfo$partyArgs<ExtArgs>
   requestInventories?: boolean | Prisma.TransactionInfo$requestInventoriesArgs<ExtArgs>
   notes?: boolean | Prisma.TransactionInfo$notesArgs<ExtArgs>
+  salesOrders?: boolean | Prisma.TransactionInfo$salesOrdersArgs<ExtArgs>
   _count?: boolean | Prisma.TransactionInfoCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["transactionInfo"]>
 
@@ -1757,6 +1924,7 @@ export type TransactionInfoInclude<ExtArgs extends runtime.Types.Extensions.Inte
   party?: boolean | Prisma.TransactionInfo$partyArgs<ExtArgs>
   requestInventories?: boolean | Prisma.TransactionInfo$requestInventoriesArgs<ExtArgs>
   notes?: boolean | Prisma.TransactionInfo$notesArgs<ExtArgs>
+  salesOrders?: boolean | Prisma.TransactionInfo$salesOrdersArgs<ExtArgs>
   _count?: boolean | Prisma.TransactionInfoCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1772,6 +1940,7 @@ export type $TransactionInfoPayload<ExtArgs extends runtime.Types.Extensions.Int
     party: Prisma.$PartyPayload<ExtArgs> | null
     requestInventories: Prisma.$RequestInventoryPayload<ExtArgs>[]
     notes: Prisma.$NotesPayload<ExtArgs>[]
+    salesOrders: Prisma.$SalesOrderPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -2133,6 +2302,7 @@ export interface Prisma__TransactionInfoClient<T, Null = never, ExtArgs extends 
   party<T extends Prisma.TransactionInfo$partyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TransactionInfo$partyArgs<ExtArgs>>): Prisma.Prisma__PartyClient<runtime.Types.Result.GetResult<Prisma.$PartyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   requestInventories<T extends Prisma.TransactionInfo$requestInventoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TransactionInfo$requestInventoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequestInventoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notes<T extends Prisma.TransactionInfo$notesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TransactionInfo$notesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  salesOrders<T extends Prisma.TransactionInfo$salesOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TransactionInfo$salesOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2723,6 +2893,30 @@ export type TransactionInfo$notesArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.NotesScalarFieldEnum | Prisma.NotesScalarFieldEnum[]
+}
+
+/**
+ * TransactionInfo.salesOrders
+ */
+export type TransactionInfo$salesOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SalesOrder
+   */
+  select?: Prisma.SalesOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SalesOrder
+   */
+  omit?: Prisma.SalesOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SalesOrderInclude<ExtArgs> | null
+  where?: Prisma.SalesOrderWhereInput
+  orderBy?: Prisma.SalesOrderOrderByWithRelationInput | Prisma.SalesOrderOrderByWithRelationInput[]
+  cursor?: Prisma.SalesOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SalesOrderScalarFieldEnum | Prisma.SalesOrderScalarFieldEnum[]
 }
 
 /**

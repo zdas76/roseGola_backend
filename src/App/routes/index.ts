@@ -24,6 +24,7 @@ import { ProductionExpItemRoute } from "../modules/ProductionExpItem/ProductionE
 import { InternalTransaction } from "../modules/InternalTransaction/InternalTransaction.route";
 import { NotesRoute } from "../modules/notes/notes.route";
 import { DesignationRoute } from "../modules/designation/designation.route";
+import { SalesOrderRoute } from "../modules/SalesOrder/salesOrder.route";
 
 const router = express.Router();
 
@@ -135,6 +136,10 @@ const moduleRoutes = [
   {
     path: "/designation",
     route: DesignationRoute,
+  },
+  {
+    path: "/sales-order",
+    route: SalesOrderRoute,
   },
 ];
 

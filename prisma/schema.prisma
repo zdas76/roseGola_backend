@@ -68,19 +68,20 @@ model AccountsItem {
 }
 
 model User {
-  id            String      @id @default(uuid())
+  id            String       @id @default(uuid())
   // userId (recommanded)
   designationId Int
-  email         String      @unique @db.VarChar(50)
+  email         String       @unique @db.VarChar(50)
   password      String
-  name          String      @db.VarChar(50)
-  phone         String      @db.VarChar(14)
+  name          String       @db.VarChar(50)
+  phone         String       @db.VarChar(14)
   role          UserRole
-  status        Status      @default(ACTIVE)
-  designation   Designation @relation(fields: [designationId], references: [id])
-  createdAt     DateTime    @default(now())
-  updatedAt     DateTime    @updatedAt
+  status        Status       @default(ACTIVE)
+  designation   Designation  @relation(fields: [designationId], references: [id])
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
   notes         Notes[]
+  salesOrders   SalesOrder[]
 
   @@index([email])
   @@map("user")
@@ -137,6 +138,7 @@ model Product {
   unit                     Unit                     @relation(fields: [unitId], references: [id])
   purchaseOrderInventories PurchaseOrderInventory[]
   requestInventories       RequestInventory[]
+  salesOrders              SalesOrder[]
 
   @@index([subCategoryId, name])
   @@index([unitId], map: "products_unitId_fkey")
@@ -352,6 +354,7 @@ model TransactionInfo {
   party                       Party?                        @relation(fields: [partyId], references: [id])
   requestInventories          RequestInventory[]
   notes                       Notes[]
+  salesOrders                 SalesOrder[]
 
   @@index([voucherNo, voucherType, partyId])
   @@index([partyId], map: "transaction_info_partyId_fkey")
@@ -370,6 +373,7 @@ enum PaymentStatus {
 }
 
 enum VoucherType {
+  SALES_ORDER
   SALES
   PURCHASE
   RECEIVED
@@ -403,6 +407,25 @@ model RequestInventory {
   transactionInfo   TransactionInfo? @relation(fields: [transactionInfoId], references: [id])
 
   @@map("request_inventory")
+}
+
+model SalesOrder {
+  id                Int              @id @default(autoincrement())
+  orderDate         DateTime
+  productId         Int
+  orderCreatedBy    String
+  transactionInfoId Int
+  requestQty        Int
+  approvedQty       Int
+  unitPrice         Decimal          @db.Decimal(18, 2)
+  status            Status           @default(PENDING)
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+  product           Product?         @relation(fields: [productId], references: [id])
+  transactionInfo   TransactionInfo? @relation(fields: [transactionInfoId], references: [id])
+  user              User             @relation(fields: [orderCreatedBy], references: [id])
+
+  @@map("sales_order")
 }
 
 model Journal {
@@ -565,8 +588,10 @@ enum UserRole {
 }
 
 enum Status {
+  CONFIRMED
+  CANCEL
+  APPROVED
   ACTIVE
-  PUSH
   BLOCK
   PENDING
   DELETED

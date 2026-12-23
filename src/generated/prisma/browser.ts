@@ -53,11 +53,6 @@ export type User = Prisma.UserModel
  */
 export type Designation = Prisma.DesignationModel
 /**
- * Model Employee
- * 
- */
-export type Employee = Prisma.EmployeeModel
-/**
  * Model Party
  * 
  */
@@ -117,6 +112,11 @@ export type TransactionInfo = Prisma.TransactionInfoModel
  * 
  */
 export type RequestInventory = Prisma.RequestInventoryModel
+/**
+ * Model SalesOrder
+ * 
+ */
+export type SalesOrder = Prisma.SalesOrderModel
 /**
  * Model Journal
  * 

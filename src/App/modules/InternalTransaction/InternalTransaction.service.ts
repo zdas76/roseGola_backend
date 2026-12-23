@@ -50,7 +50,7 @@ const createRawRequest = async (payload: TMaterialRequest) => {
           }
           await tx.requestInventory.create({
             data: {
-              transactionId: transaction.id,
+              transactionInfoId: transaction.id,
               date: new Date(payload.date),
               rawId: item.rawMaterialId,
               fromDepartment: Department.RMPM_STORE,
@@ -81,7 +81,7 @@ const createRawRequest = async (payload: TMaterialRequest) => {
           }
           await tx.requestInventory.create({
             data: {
-              transactionId: transaction.id,
+              transactionInfoId: transaction.id,
               date: new Date(payload.date),
               packingMaterialId: item.packingMaterialId,
               fromDepartment: Department.RMPM_STORE,
@@ -411,7 +411,7 @@ const createRequestProduct = async (payload: any) => {
 
           await tx.requestInventory.create({
             data: {
-              transactionId: transaction.id,
+              transactionInfoId: transaction.id,
               date: new Date(payload.date),
               productId: item.productId,
               fromDepartment: payload.fromDepartment,

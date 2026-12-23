@@ -2,7 +2,6 @@ import express from "express";
 import { AuthRoutes } from "../modules/Auth/auth.router";
 import { CategoryRouter } from "../modules/Category/category.route";
 import { SubCategoryRouter } from "../modules/SubCategory/subCategory.route";
-import { EmployeeRoute } from "../modules/Employee/employee.route";
 import { PartyRoute } from "../modules/Party/party.route";
 import { AccountItemRoute } from "../modules/AccountsItem/AccountsItem.route";
 import { AccountsHeadRoute } from "../modules/Pilliers/piller.route";
@@ -24,6 +23,7 @@ import { ProductionExpItemRoute } from "../modules/ProductionExpItem/ProductionE
 import { InternalTransaction } from "../modules/InternalTransaction/InternalTransaction.route";
 import { NotesRoute } from "../modules/notes/notes.route";
 import { DesignationRoute } from "../modules/designation/designation.route";
+import { SalesOrderRoute } from "../modules/SalesOrder/salesOrder.route";
 
 const router = express.Router();
 
@@ -43,10 +43,6 @@ const moduleRoutes = [
   {
     path: "/accounts_head",
     route: AccountsHeadRoute,
-  },
-  {
-    path: "/employee",
-    route: EmployeeRoute,
   },
   {
     path: "/user",
@@ -135,6 +131,10 @@ const moduleRoutes = [
   {
     path: "/designation",
     route: DesignationRoute,
+  },
+  {
+    path: "/sales-order",
+    route: SalesOrderRoute,
   },
 ];
 

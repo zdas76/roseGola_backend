@@ -79,6 +79,17 @@ export const GenerateVoucherNumber = async (type: string): Promise<string> => {
     });
     voucherNo = lastVoucher?.voucherNo;
   }
+  if (type === "SO") {
+    const lastVoucher = await prisma.transactionInfo.findFirst({
+      where: {
+        voucherType: VoucherType.SALES_ORDER,
+      },
+      orderBy: { id: "desc" },
+      select: { voucherNo: true },
+    });
+    voucherNo = lastVoucher?.voucherNo;
+  }
+
   if (type === "RV") {
     const lastVoucher = await prisma.transactionInfo.findFirst({
       where: {

@@ -58,7 +58,6 @@ export const ModelName = {
   AccountsItem: 'AccountsItem',
   User: 'User',
   Designation: 'Designation',
-  Employee: 'Employee',
   Party: 'Party',
   Product: 'Product',
   RawMaterial: 'RawMaterial',
@@ -71,6 +70,7 @@ export const ModelName = {
   PMInventory: 'PMInventory',
   TransactionInfo: 'TransactionInfo',
   RequestInventory: 'RequestInventory',
+  SalesOrder: 'SalesOrder',
   Journal: 'Journal',
   ProductionIngradient: 'ProductionIngradient',
   IngredientRawMaterial: 'IngredientRawMaterial',
@@ -178,24 +178,6 @@ export const DesignationScalarFieldEnum = {
 } as const
 
 export type DesignationScalarFieldEnum = (typeof DesignationScalarFieldEnum)[keyof typeof DesignationScalarFieldEnum]
-
-
-export const EmployeeScalarFieldEnum = {
-  id: 'id',
-  email: 'email',
-  name: 'name',
-  nid: 'nid',
-  dob: 'dob',
-  workingPlase: 'workingPlase',
-  photo: 'photo',
-  address: 'address',
-  mobile: 'mobile',
-  status: 'status',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type EmployeeScalarFieldEnum = (typeof EmployeeScalarFieldEnum)[keyof typeof EmployeeScalarFieldEnum]
 
 
 export const PartyScalarFieldEnum = {
@@ -422,6 +404,23 @@ export const RequestInventoryScalarFieldEnum = {
 export type RequestInventoryScalarFieldEnum = (typeof RequestInventoryScalarFieldEnum)[keyof typeof RequestInventoryScalarFieldEnum]
 
 
+export const SalesOrderScalarFieldEnum = {
+  id: 'id',
+  orderDate: 'orderDate',
+  productId: 'productId',
+  orderCreatedBy: 'orderCreatedBy',
+  transactionInfoId: 'transactionInfoId',
+  requestQty: 'requestQty',
+  approvedQty: 'approvedQty',
+  unitPrice: 'unitPrice',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SalesOrderScalarFieldEnum = (typeof SalesOrderScalarFieldEnum)[keyof typeof SalesOrderScalarFieldEnum]
+
+
 export const JournalScalarFieldEnum = {
   id: 'id',
   transectionId: 'transectionId',
@@ -613,19 +612,6 @@ export const DesignationOrderByRelevanceFieldEnum = {
 export type DesignationOrderByRelevanceFieldEnum = (typeof DesignationOrderByRelevanceFieldEnum)[keyof typeof DesignationOrderByRelevanceFieldEnum]
 
 
-export const EmployeeOrderByRelevanceFieldEnum = {
-  email: 'email',
-  name: 'name',
-  nid: 'nid',
-  workingPlase: 'workingPlase',
-  photo: 'photo',
-  address: 'address',
-  mobile: 'mobile'
-} as const
-
-export type EmployeeOrderByRelevanceFieldEnum = (typeof EmployeeOrderByRelevanceFieldEnum)[keyof typeof EmployeeOrderByRelevanceFieldEnum]
-
-
 export const PartyOrderByRelevanceFieldEnum = {
   name: 'name',
   contactNo: 'contactNo',
@@ -695,6 +681,13 @@ export const RequestInventoryOrderByRelevanceFieldEnum = {
 } as const
 
 export type RequestInventoryOrderByRelevanceFieldEnum = (typeof RequestInventoryOrderByRelevanceFieldEnum)[keyof typeof RequestInventoryOrderByRelevanceFieldEnum]
+
+
+export const SalesOrderOrderByRelevanceFieldEnum = {
+  orderCreatedBy: 'orderCreatedBy'
+} as const
+
+export type SalesOrderOrderByRelevanceFieldEnum = (typeof SalesOrderOrderByRelevanceFieldEnum)[keyof typeof SalesOrderOrderByRelevanceFieldEnum]
 
 
 export const JournalOrderByRelevanceFieldEnum = {

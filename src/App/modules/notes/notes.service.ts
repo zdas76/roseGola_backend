@@ -5,6 +5,7 @@ import { IPaginationOptions } from "../../interfaces/pagination";
 import AppError from "../../errors/AppError";
 import { CreateNotePayload, UpdateNotePayload } from "./notes.interface";
 import { noteStatus, notesInclude } from "./notes.const";
+import { NoteStatus, Status, UserRole } from "../../../generated/prisma/enums";
 
 const parsePositiveId = (value: number | string, fieldName: string) => {
   const id = Number(value);
@@ -35,43 +36,103 @@ const validateRelations = async (
   }
 };
 
+
 const createNote = async (payload: CreateNotePayload) => {
   const purchaseOrderInfoId = parsePositiveId(
     payload.purchaseOrderInfoId,
     "purchaseOrderInfoId",
   );
+
   if (!payload.referenceNo?.trim()) {
-    throw new AppError(StatusCodes.BAD_REQUEST, "referenceNo is required");
+    throw new AppError(
+      StatusCodes.BAD_REQUEST,
+      "referenceNo is required",
+    );
   }
+
   if (!payload.userId?.trim()) {
-    throw new AppError(StatusCodes.BAD_REQUEST, "userId is required");
+    throw new AppError(
+      StatusCodes.BAD_REQUEST,
+      "userId is required",
+    );
   }
+
   if (!payload.note?.trim()) {
-    throw new AppError(StatusCodes.BAD_REQUEST, "note is required");
+    throw new AppError(
+      StatusCodes.BAD_REQUEST,
+      "note is required",
+    );
   }
 
   await validateRelations(purchaseOrderInfoId, payload.userId);
 
   const now = new Date();
-  const noteTime = payload.noteTime ? new Date(payload.noteTime) : now;
+
+  const noteTime = payload.noteTime
+    ? new Date(payload.noteTime)
+    : now;
+
   if (Number.isNaN(noteTime.getTime())) {
-    throw new AppError(StatusCodes.BAD_REQUEST, "Invalid noteTime");
+    throw new AppError(
+      StatusCodes.BAD_REQUEST,
+      "Invalid noteTime",
+    );
   }
 
-  return prisma.notes.create({
-    data: {
-      purchaseOrderInfoId,
-      referenceNo: payload.referenceNo.trim(),
-      userId: payload.userId,
-      note: payload.note.trim(),
-      noteTime,
-      status: payload.status ?? noteStatus.PENDING,
-      createdAt: now,
-      updatedAt: now,
-    },
-    include: notesInclude,
+  return await prisma.$transaction(async (tx) => {
+    const createdNote = await tx.notes.create({
+      data: {
+        purchaseOrderInfoId,
+        referenceNo: payload.referenceNo.trim(),
+        userId: payload.userId,
+        note: payload.note.trim(),
+        noteTime,
+        status: payload.status ?? noteStatus.PENDING,
+        createdAt: now,
+        updatedAt: now,
+      },
+      include: notesInclude,
+    });
+    const notes = await tx.notes.findMany({
+      where: {
+        referenceNo: payload.referenceNo.trim(),
+      },
+      include: {
+        user: {
+          select: {
+            role: true,
+            id: true,
+          },
+        },
+      },
+    });
+
+    const admin1Approved = notes.some(
+      (item) =>
+        item.user.role === UserRole.ADMIN1 &&
+        item.status === NoteStatus.APPROVED,
+    );
+
+    const admin2Approved = notes.some(
+      (item) =>
+        item.user.role === UserRole.ADMIN2 &&
+        item.status === NoteStatus.APPROVED,
+    );
+
+    if (admin1Approved && admin2Approved) {
+      await tx.purchaseOrderInfo.update({
+        where: {
+          id: purchaseOrderInfoId,
+        },
+        data: {
+          status: Status.ACTIVE,
+        },
+      });
+    }
+    return createdNote;
   });
 };
+
 
 const getAllNotes = async (
   filters: Record<string, unknown>,
@@ -156,7 +217,7 @@ const updateNoteById = async (id: number, payload: UpdateNotePayload) => {
       select: { purchaseOrderInfoId: true, userId: true },
     });
     await validateRelations(
-      payload.purchaseOrderInfoId ?? existing!.purchaseOrderInfoId,
+      payload.purchaseOrderInfoId! ?? existing!.purchaseOrderInfoId,
       payload.userId ?? existing!.userId,
     );
   }

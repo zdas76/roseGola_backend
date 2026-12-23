@@ -23,7 +23,6 @@ const getInventoryById = async (id: number) => {
 };
 
 const getInventoryAggValueById = async (query: { department: Department; itemType: string, productId?: number | undefined, rawId?: number | undefined; packingMaterialId?: number | undefined }) => {
-
   if (query.itemType === "product") {
     let startDate: Date | undefined;
     const getDate = await prisma.inventory.findFirst({
@@ -128,7 +127,6 @@ const getInventoryAggValueById = async (query: { department: Department; itemTyp
     const netAmount = Number(result._sum.debitAmount!) - Number(result._sum.creditAmount!);
 
     const netIntegratedAmount = Number((Number(result._sum.integratedDebitAmount!) - Number(result._sum.integratedCreditAmount!)).toFixed(2));
-
 
     return { netQuantity, netAmount, netIntegratedAmount };
   }

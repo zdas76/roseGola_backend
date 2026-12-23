@@ -2,7 +2,6 @@ import express from "express";
 import { AuthRoutes } from "../modules/Auth/auth.router";
 import { CategoryRouter } from "../modules/Category/category.route";
 import { SubCategoryRouter } from "../modules/SubCategory/subCategory.route";
-import { EmployeeRoute } from "../modules/Employee/employee.route";
 import { PartyRoute } from "../modules/Party/party.route";
 import { AccountItemRoute } from "../modules/AccountsItem/AccountsItem.route";
 import { AccountsHeadRoute } from "../modules/Pilliers/piller.route";
@@ -44,10 +43,6 @@ const moduleRoutes = [
   {
     path: "/accounts_head",
     route: AccountsHeadRoute,
-  },
-  {
-    path: "/employee",
-    route: EmployeeRoute,
   },
   {
     path: "/user",

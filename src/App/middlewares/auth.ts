@@ -17,17 +17,13 @@ const auth = (...roles: string[]) => {
       if (!token) {
         throw new AppError(StatusCodes.UNAUTHORIZED, "You are not authorize");
       }
-      console.log(token)
 
       const verifiedUser = jwtHelpers.verifyToken(
         token as string,
         config.jwt.jwt_secret as Secret
       );
       
-
       req.user = verifiedUser;
-
-      console.log(verifiedUser, "verifiedUser")
 
       if (roles.length && !roles.includes(verifiedUser.role)) {
         throw Error("Forbidden!");

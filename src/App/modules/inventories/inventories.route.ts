@@ -10,7 +10,7 @@ route.get("/", auth(), InventoryControllers.getnventory);
 
 route.get(
   "/inventorytotal",
-  auth(),
+  // auth(),
   InventoryControllers.getInventoryAggigetValue,
 );
 

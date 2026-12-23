@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const salesOrderItemSchema = z.object({
+export const salesOrderProductSchema = z.object({
   productId: z.number().int().positive(),
   requestQty: z.number().int().nonnegative(),
   approvedQty: z.number().int().nonnegative().default(0).optional(),
@@ -9,27 +9,20 @@ export const salesOrderItemSchema = z.object({
 });
 
 const createSalesOrderBodySchema = z.object({
-  orderDate: z.string().or(z.date()).optional(),
+  orderDate: z.string().or(z.date()),
   partyId: z.number().int().positive().optional(),
-  invoiceNo: z.string().optional(),
-  orderCreatedBy: z.string().optional(),
-  productId: z.number().int().positive().optional(),
-  requestQty: z.number().int().nonnegative().optional(),
-  approvedQty: z.number().int().nonnegative().default(0).optional(),
-  unitPrice: z.number().nonnegative().optional(),
-  status: z.enum(["CONFIRMED", "CANCEL", "APPROVED", "ACTIVE", "BLOCK", "PENDING", "DELETED"]).optional(),
-  items: z.array(salesOrderItemSchema).optional(),
+  orderCreatedBy: z.string(),
+  products: z.array(salesOrderProductSchema).min(1),
 });
 
 const updateSalesOrderBodySchema = z.object({
   orderDate: z.string().or(z.date()).optional(),
   partyId: z.number().int().positive().nullable().optional(),
-  invoiceNo: z.string().nullable().optional(),
-  productId: z.number().int().positive().optional(),
-  requestQty: z.number().int().nonnegative().optional(),
-  approvedQty: z.number().int().nonnegative().optional(),
-  unitPrice: z.number().nonnegative().optional(),
   status: z.enum(["CONFIRMED", "CANCEL", "APPROVED", "ACTIVE", "BLOCK", "PENDING", "DELETED"]).optional(),
+  orderCreatedBy: z.string().optional(),
+  products: z.array(salesOrderProductSchema).min(1).optional(),
+}).refine((body) => Object.keys(body).length > 0, {
+  message: "At least one field is required to update a sales order",
 });
 
 const createSalesOrderSchema = z.object({

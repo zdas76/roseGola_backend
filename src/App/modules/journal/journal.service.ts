@@ -718,7 +718,7 @@ const createPaymentVoucher = async (payload: any) => {
         );
       }
     }
-
+    
     const voucherNo = await GenerateVoucherNumber("PV")
     // Create Transaction Voucher
     const createTransactionInfo: TransactionInfo =

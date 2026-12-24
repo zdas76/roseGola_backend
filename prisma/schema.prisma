@@ -338,7 +338,7 @@ model TransactionInfo {
   id                          Int                           @id @default(autoincrement())
   voucherNo                   String                        @unique
   invoiceNo                   String?
-  status                      TxStatus                      @default(CONFIRMED)
+  status                      TxStatus                      @default(PENDING)
   paymentStatus               PaymentStatus                 @default(DUE)
   date                        DateTime                      @default(now())
   partyId                     Int?
@@ -364,6 +364,10 @@ model TransactionInfo {
 enum TxStatus {
   PENDING
   CONFIRMED
+  CANCEL
+  REJECTED
+  APPROVED
+  COMPLETE
 }
 
 enum PaymentStatus {

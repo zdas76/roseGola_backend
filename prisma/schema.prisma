@@ -366,8 +366,8 @@ enum TxStatus {
   CONFIRMED
   CANCEL
   REJECTED
-  APPROVED
   COMPLETE
+  APPROVED
 }
 
 enum PaymentStatus {

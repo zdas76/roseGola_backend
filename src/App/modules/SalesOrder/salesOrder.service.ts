@@ -140,7 +140,7 @@ const getSalesOrderById = async (id: number) => {
 };
 
 const updateSalesOrderById = async (id: number, payload: UpdateSalesOrder) => {
-  console.log(id, payload)
+
   const existing = await prisma.salesOrder.findFirst({
     where: { id, status: { not: Status.DELETED } },
   });

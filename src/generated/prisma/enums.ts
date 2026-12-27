@@ -23,8 +23,8 @@ export const TxStatus = {
   CONFIRMED: 'CONFIRMED',
   CANCEL: 'CANCEL',
   REJECTED: 'REJECTED',
-  APPROVED: 'APPROVED',
-  COMPLETE: 'COMPLETE'
+  COMPLETE: 'COMPLETE',
+  APPROVED: 'APPROVED'
 } as const
 
 export type TxStatus = (typeof TxStatus)[keyof typeof TxStatus]

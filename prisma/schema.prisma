@@ -68,20 +68,20 @@ model AccountsItem {
 }
 
 model User {
-  id            String       @id @default(uuid())
+  id               String            @id @default(uuid())
   // userId (recommanded)
-  designationId Int
-  email         String       @unique @db.VarChar(50)
-  password      String
-  name          String       @db.VarChar(50)
-  phone         String       @db.VarChar(14)
-  role          UserRole
-  status        Status       @default(ACTIVE)
-  designation   Designation  @relation(fields: [designationId], references: [id])
-  createdAt     DateTime     @default(now())
-  updatedAt     DateTime     @updatedAt
-  notes         Notes[]
-  salesOrders   SalesOrder[]
+  designationId    Int
+  email            String            @unique @db.VarChar(50)
+  password         String
+  name             String            @db.VarChar(50)
+  phone            String            @db.VarChar(14)
+  role             UserRole
+  status           Status            @default(ACTIVE)
+  designation      Designation       @relation(fields: [designationId], references: [id])
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  notes            Notes[]
+  transactionInfos TransactionInfo[]
 
   @@index([email])
   @@map("user")
@@ -343,6 +343,7 @@ model TransactionInfo {
   date                        DateTime                      @default(now())
   partyId                     Int?
   voucherType                 VoucherType
+  generatedBy                 String
   createdAt                   DateTime                      @default(now())
   updatedAt                   DateTime                      @updatedAt
   bankTransaction             BankTransaction[]
@@ -352,6 +353,7 @@ model TransactionInfo {
   productionExpensesInventory ProductionExpensesInventory[]
   productioniteminfo          Productioniteminfo?
   party                       Party?                        @relation(fields: [partyId], references: [id])
+  user                        User                          @relation(fields: [generatedBy], references: [id])
   requestInventories          RequestInventory[]
   notes                       Notes[]
   salesOrders                 SalesOrder[]
@@ -417,7 +419,6 @@ model SalesOrder {
   id                Int              @id @default(autoincrement())
   orderDate         DateTime
   productId         Int
-  orderCreatedBy    String
   transactionInfoId Int
   requestQty        Int
   approvedQty       Int
@@ -427,7 +428,6 @@ model SalesOrder {
   updatedAt         DateTime         @updatedAt
   product           Product?         @relation(fields: [productId], references: [id])
   transactionInfo   TransactionInfo? @relation(fields: [transactionInfoId], references: [id])
-  user              User             @relation(fields: [orderCreatedBy], references: [id])
 
   @@map("sales_order")
 }

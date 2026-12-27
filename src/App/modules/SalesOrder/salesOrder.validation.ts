@@ -5,7 +5,17 @@ export const salesOrderProductSchema = z.object({
   requestQty: z.number().int().nonnegative(),
   approvedQty: z.number().int().nonnegative().default(0).optional(),
   unitPrice: z.number().nonnegative(),
-  status: z.enum(["CONFIRMED", "CANCEL", "APPROVED", "ACTIVE", "BLOCK", "PENDING", "DELETED"]).optional(),
+  status: z
+    .enum([
+      "CONFIRMED",
+      "CANCEL",
+      "APPROVED",
+      "ACTIVE",
+      "BLOCK",
+      "PENDING",
+      "DELETED",
+    ])
+    .optional(),
 });
 
 const createSalesOrderBodySchema = z.object({
@@ -15,15 +25,27 @@ const createSalesOrderBodySchema = z.object({
   products: z.array(salesOrderProductSchema).min(1),
 });
 
-const updateSalesOrderBodySchema = z.object({
-  orderDate: z.string().or(z.date()).optional(),
-  partyId: z.number().int().positive().nullable().optional(),
-  status: z.enum(["CONFIRMED", "CANCEL", "APPROVED", "ACTIVE", "BLOCK", "PENDING", "DELETED"]).optional(),
-  orderCreatedBy: z.string().optional(),
-  products: z.array(salesOrderProductSchema).min(1).optional(),
-}).refine((body) => Object.keys(body).length > 0, {
-  message: "At least one field is required to update a sales order",
-});
+const updateSalesOrderBodySchema = z
+  .object({
+    orderDate: z.string().or(z.date()),
+    partyId: z.number().int().positive().nullable().optional(),
+    status: z
+      .enum([
+        "CONFIRMED",
+        "CANCEL",
+        "APPROVED",
+        "ACTIVE",
+        "BLOCK",
+        "PENDING",
+        "DELETED",
+      ])
+      .optional(),
+    orderCreatedBy: z.string().optional(),
+    products: z.array(salesOrderProductSchema).min(1).optional(),
+  })
+  .refine((body) => Object.keys(body).length > 0, {
+    message: "At least one field is required to update a sales order",
+  });
 
 const createSalesOrderSchema = z.object({
   body: createSalesOrderBodySchema,

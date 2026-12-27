@@ -377,6 +377,7 @@ export const TransactionInfoScalarFieldEnum = {
   date: 'date',
   partyId: 'partyId',
   voucherType: 'voucherType',
+  generatedBy: 'generatedBy',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -408,7 +409,6 @@ export const SalesOrderScalarFieldEnum = {
   id: 'id',
   orderDate: 'orderDate',
   productId: 'productId',
-  orderCreatedBy: 'orderCreatedBy',
   transactionInfoId: 'transactionInfoId',
   requestQty: 'requestQty',
   approvedQty: 'approvedQty',
@@ -670,7 +670,8 @@ export type BankAccountOrderByRelevanceFieldEnum = (typeof BankAccountOrderByRel
 
 export const TransactionInfoOrderByRelevanceFieldEnum = {
   voucherNo: 'voucherNo',
-  invoiceNo: 'invoiceNo'
+  invoiceNo: 'invoiceNo',
+  generatedBy: 'generatedBy'
 } as const
 
 export type TransactionInfoOrderByRelevanceFieldEnum = (typeof TransactionInfoOrderByRelevanceFieldEnum)[keyof typeof TransactionInfoOrderByRelevanceFieldEnum]
@@ -681,13 +682,6 @@ export const RequestInventoryOrderByRelevanceFieldEnum = {
 } as const
 
 export type RequestInventoryOrderByRelevanceFieldEnum = (typeof RequestInventoryOrderByRelevanceFieldEnum)[keyof typeof RequestInventoryOrderByRelevanceFieldEnum]
-
-
-export const SalesOrderOrderByRelevanceFieldEnum = {
-  orderCreatedBy: 'orderCreatedBy'
-} as const
-
-export type SalesOrderOrderByRelevanceFieldEnum = (typeof SalesOrderOrderByRelevanceFieldEnum)[keyof typeof SalesOrderOrderByRelevanceFieldEnum]
 
 
 export const JournalOrderByRelevanceFieldEnum = {

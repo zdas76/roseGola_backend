@@ -44,6 +44,7 @@ const createSalesOrder = async (payload: CreateSalesOrder) => {
 
 const getAllSalesOrders = async (params: any, pagination: IPaginationOptions) => {
   const { page, limit, skip } = paginationHelper.Pagination(pagination);
+
   const andConditions: Prisma.SalesOrderWhereInput[] = [
     { status: { not: Status.DELETED } },
   ];
@@ -62,38 +63,6 @@ const getAllSalesOrders = async (params: any, pagination: IPaginationOptions) =>
   if (params.orderCreatedBy) andConditions.push({ orderCreatedBy: params.orderCreatedBy });
   if (params.transactionInfoId) andConditions.push({ transactionInfoId: Number(params.transactionInfoId) });
 
-  // const where: Prisma.SalesOrderWhereInput = { AND: andConditions };
-  // const [data, total] = await prisma.$transaction([
-  //   prisma.salesOrder.findMany({
-  //     where,
-  //     skip,
-  //     take: limit,
-  //     orderBy: pagination.sortBy && pagination.sortOrder
-  //       ? { [pagination.sortBy]: pagination.sortOrder }
-  //       : { createdAt: "desc" },
-  //     include: {
-  //       product: {
-  //         select: {
-  //           id: true,
-  //           name: true,
-  //           minimumSalePrice: true,
-  //         }
-  //       },
-  //       user: { select: { id: true, name: true, designation: { select: { name: true } }, role: true } },
-  //       transactionInfo: {
-  //         include: {
-  //           party: {
-  //             select: {
-  //               name: true,
-  //               id: true,
-  //             }
-  //           }
-  //         }
-  //       },
-  //     },
-  //   }),
-  //   prisma.salesOrder.count({ where }),
-  // ]);
 
   const result = await prisma.transactionInfo.findMany({
     where: {
@@ -102,7 +71,6 @@ const getAllSalesOrders = async (params: any, pagination: IPaginationOptions) =>
     include: {
       party: {
         select: {
-          id: true,
           name: true
         }
       },
@@ -130,25 +98,49 @@ const getAllSalesOrders = async (params: any, pagination: IPaginationOptions) =>
 };
 
 const getSalesOrderById = async (id: number) => {
-  const existing = await prisma.salesOrder.findFirst({
-    where: { id, status: { not: Status.DELETED } },
-  });
-  if (!existing) throw new AppError(StatusCodes.NOT_FOUND, "Sales order not found");
+  // const existing = await prisma.salesOrder.findFirst({
+  //   where: { id, status: { not: Status.DELETED } },
+  // });
+  // if (!existing) throw new AppError(StatusCodes.NOT_FOUND, "Sales order not found");
 
-  return prisma.salesOrder.findMany({
+  const result = await prisma.transactionInfo.findMany({
     where: {
-      transactionInfoId: existing.transactionInfoId,
-      status: { not: Status.DELETED },
+      id: id,
+      voucherType: VoucherType.SALES_ORDER,
     },
     include: {
-      product: true,
-      user: { select: { id: true, name: true, email: true, role: true } },
-      transactionInfo: { include: { party: true } },
-    },
+      party: {
+        select: {
+          id: true,
+          name: true
+        }
+      },
+      salesOrders: {
+        select: {
+          id: true,
+          orderDate: true,
+          transactionInfoId: true,
+          requestQty: true,
+          unitPrice: true,
+          productId: true,
+          product: {
+            select: {
+              id: true,
+              name: true
+            }
+          }
+        }
+      },
+    }
   });
+  if (!result) {
+    throw new Error("Sales order not found")
+  }
+  return result
 };
 
 const updateSalesOrderById = async (id: number, payload: UpdateSalesOrder) => {
+  console.log(id, payload)
   const existing = await prisma.salesOrder.findFirst({
     where: { id, status: { not: Status.DELETED } },
   });

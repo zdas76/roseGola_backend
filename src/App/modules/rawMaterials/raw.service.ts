@@ -125,6 +125,7 @@ const createRawMaterialsMany = async (payloads: TrawMaterial[]) => {
           quantity: payload.quantity ?? 0,
           openingDate,
           openingAmount: payload.amount ?? 0,
+          alertQuantity: payload.alertQuantity ?? 0,
           inventory: {
             create: {
               date: openingDate,

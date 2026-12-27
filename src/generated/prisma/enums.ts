@@ -20,7 +20,11 @@ export type requisitionType = (typeof requisitionType)[keyof typeof requisitionT
 
 export const TxStatus = {
   PENDING: 'PENDING',
-  CONFIRMED: 'CONFIRMED'
+  CONFIRMED: 'CONFIRMED',
+  CANCEL: 'CANCEL',
+  REJECTED: 'REJECTED',
+  APPROVED: 'APPROVED',
+  COMPLETE: 'COMPLETE'
 } as const
 
 export type TxStatus = (typeof TxStatus)[keyof typeof TxStatus]

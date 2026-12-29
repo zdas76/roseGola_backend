@@ -162,7 +162,7 @@ const updateSalesOrderById = async (id: number, payload: UpdateSalesOrder) => {
         id: existing.id,
       },
       data: {
-        date: payload.orderDate,
+        date: new Date(payload.orderDate),
       },
     });
 

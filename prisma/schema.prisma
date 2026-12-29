@@ -292,7 +292,7 @@ model Inventory {
   integratedDebitAmount  Decimal?         @default(0) @db.Decimal(18, 2)
   integratedCreditAmount Decimal?         @default(0) @db.Decimal(18, 2)
   isOpening              Boolean          @default(false)
-  status                 Status           @default(ACTIVE)
+  // status                 Status           @default(ACTIVE)
   createdAt              DateTime         @default(now())
   updatedAt              DateTime         @updatedAt
   product                Product?         @relation(fields: [productId], references: [id])
@@ -323,7 +323,7 @@ model PMInventory {
   integratedDebitAmount  Decimal?         @default(0) @db.Decimal(18, 2)
   integratedCreditAmount Decimal?         @default(0) @db.Decimal(18, 2)
   isOpening              Boolean          @default(false)
-  status                 Status           @default(ACTIVE)
+  // status                 Status           @default(ACTIVE)
   createdAt              DateTime         @default(now())
   updatedAt              DateTime         @updatedAt
   packingMaterial        PackingMaterial  @relation(fields: [packingMaterialId], references: [id])
@@ -404,7 +404,7 @@ model RequestInventory {
   toDepartment      Department
   requestQty        Int?
   approvalQty       Int?
-  status            Status           @default(ACTIVE)
+  // status            Status           @default(ACTIVE)
   createdAt         DateTime         @default(now())
   updatedAt         DateTime         @updatedAt
   packingMaterial   PackingMaterial? @relation(fields: [packingMaterialId], references: [id])

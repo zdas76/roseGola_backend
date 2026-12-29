@@ -58,7 +58,6 @@ export type RequestInventoryMinAggregateOutputType = {
   toDepartment: $Enums.Department | null
   requestQty: number | null
   approvalQty: number | null
-  status: $Enums.Status | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -75,7 +74,6 @@ export type RequestInventoryMaxAggregateOutputType = {
   toDepartment: $Enums.Department | null
   requestQty: number | null
   approvalQty: number | null
-  status: $Enums.Status | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -92,7 +90,6 @@ export type RequestInventoryCountAggregateOutputType = {
   toDepartment: number
   requestQty: number
   approvalQty: number
-  status: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -131,7 +128,6 @@ export type RequestInventoryMinAggregateInputType = {
   toDepartment?: true
   requestQty?: true
   approvalQty?: true
-  status?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -148,7 +144,6 @@ export type RequestInventoryMaxAggregateInputType = {
   toDepartment?: true
   requestQty?: true
   approvalQty?: true
-  status?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -165,7 +160,6 @@ export type RequestInventoryCountAggregateInputType = {
   toDepartment?: true
   requestQty?: true
   approvalQty?: true
-  status?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -269,7 +263,6 @@ export type RequestInventoryGroupByOutputType = {
   toDepartment: $Enums.Department
   requestQty: number | null
   approvalQty: number | null
-  status: $Enums.Status
   createdAt: Date
   updatedAt: Date
   _count: RequestInventoryCountAggregateOutputType | null
@@ -309,7 +302,6 @@ export type RequestInventoryWhereInput = {
   toDepartment?: Prisma.EnumDepartmentFilter<"RequestInventory"> | $Enums.Department
   requestQty?: Prisma.IntNullableFilter<"RequestInventory"> | number | null
   approvalQty?: Prisma.IntNullableFilter<"RequestInventory"> | number | null
-  status?: Prisma.EnumStatusFilter<"RequestInventory"> | $Enums.Status
   createdAt?: Prisma.DateTimeFilter<"RequestInventory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RequestInventory"> | Date | string
   packingMaterial?: Prisma.XOR<Prisma.PackingMaterialNullableScalarRelationFilter, Prisma.PackingMaterialWhereInput> | null
@@ -330,7 +322,6 @@ export type RequestInventoryOrderByWithRelationInput = {
   toDepartment?: Prisma.SortOrder
   requestQty?: Prisma.SortOrderInput | Prisma.SortOrder
   approvalQty?: Prisma.SortOrderInput | Prisma.SortOrder
-  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   packingMaterial?: Prisma.PackingMaterialOrderByWithRelationInput
@@ -355,7 +346,6 @@ export type RequestInventoryWhereUniqueInput = Prisma.AtLeast<{
   toDepartment?: Prisma.EnumDepartmentFilter<"RequestInventory"> | $Enums.Department
   requestQty?: Prisma.IntNullableFilter<"RequestInventory"> | number | null
   approvalQty?: Prisma.IntNullableFilter<"RequestInventory"> | number | null
-  status?: Prisma.EnumStatusFilter<"RequestInventory"> | $Enums.Status
   createdAt?: Prisma.DateTimeFilter<"RequestInventory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RequestInventory"> | Date | string
   packingMaterial?: Prisma.XOR<Prisma.PackingMaterialNullableScalarRelationFilter, Prisma.PackingMaterialWhereInput> | null
@@ -376,7 +366,6 @@ export type RequestInventoryOrderByWithAggregationInput = {
   toDepartment?: Prisma.SortOrder
   requestQty?: Prisma.SortOrderInput | Prisma.SortOrder
   approvalQty?: Prisma.SortOrderInput | Prisma.SortOrder
-  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.RequestInventoryCountOrderByAggregateInput
@@ -401,7 +390,6 @@ export type RequestInventoryScalarWhereWithAggregatesInput = {
   toDepartment?: Prisma.EnumDepartmentWithAggregatesFilter<"RequestInventory"> | $Enums.Department
   requestQty?: Prisma.IntNullableWithAggregatesFilter<"RequestInventory"> | number | null
   approvalQty?: Prisma.IntNullableWithAggregatesFilter<"RequestInventory"> | number | null
-  status?: Prisma.EnumStatusWithAggregatesFilter<"RequestInventory"> | $Enums.Status
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"RequestInventory"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"RequestInventory"> | Date | string
 }
@@ -413,7 +401,6 @@ export type RequestInventoryCreateInput = {
   toDepartment: $Enums.Department
   requestQty?: number | null
   approvalQty?: number | null
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
   packingMaterial?: Prisma.PackingMaterialCreateNestedOneWithoutRequestInventoriesInput
@@ -434,7 +421,6 @@ export type RequestInventoryUncheckedCreateInput = {
   toDepartment: $Enums.Department
   requestQty?: number | null
   approvalQty?: number | null
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -446,7 +432,6 @@ export type RequestInventoryUpdateInput = {
   toDepartment?: Prisma.EnumDepartmentFieldUpdateOperationsInput | $Enums.Department
   requestQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   approvalQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   packingMaterial?: Prisma.PackingMaterialUpdateOneWithoutRequestInventoriesNestedInput
@@ -467,7 +452,6 @@ export type RequestInventoryUncheckedUpdateInput = {
   toDepartment?: Prisma.EnumDepartmentFieldUpdateOperationsInput | $Enums.Department
   requestQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   approvalQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -484,7 +468,6 @@ export type RequestInventoryCreateManyInput = {
   toDepartment: $Enums.Department
   requestQty?: number | null
   approvalQty?: number | null
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -496,7 +479,6 @@ export type RequestInventoryUpdateManyMutationInput = {
   toDepartment?: Prisma.EnumDepartmentFieldUpdateOperationsInput | $Enums.Department
   requestQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   approvalQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -513,7 +495,6 @@ export type RequestInventoryUncheckedUpdateManyInput = {
   toDepartment?: Prisma.EnumDepartmentFieldUpdateOperationsInput | $Enums.Department
   requestQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   approvalQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -546,7 +527,6 @@ export type RequestInventoryCountOrderByAggregateInput = {
   toDepartment?: Prisma.SortOrder
   requestQty?: Prisma.SortOrder
   approvalQty?: Prisma.SortOrder
-  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -573,7 +553,6 @@ export type RequestInventoryMaxOrderByAggregateInput = {
   toDepartment?: Prisma.SortOrder
   requestQty?: Prisma.SortOrder
   approvalQty?: Prisma.SortOrder
-  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -590,7 +569,6 @@ export type RequestInventoryMinOrderByAggregateInput = {
   toDepartment?: Prisma.SortOrder
   requestQty?: Prisma.SortOrder
   approvalQty?: Prisma.SortOrder
-  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -780,7 +758,6 @@ export type RequestInventoryCreateWithoutProductInput = {
   toDepartment: $Enums.Department
   requestQty?: number | null
   approvalQty?: number | null
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
   packingMaterial?: Prisma.PackingMaterialCreateNestedOneWithoutRequestInventoriesInput
@@ -799,7 +776,6 @@ export type RequestInventoryUncheckedCreateWithoutProductInput = {
   toDepartment: $Enums.Department
   requestQty?: number | null
   approvalQty?: number | null
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -845,7 +821,6 @@ export type RequestInventoryScalarWhereInput = {
   toDepartment?: Prisma.EnumDepartmentFilter<"RequestInventory"> | $Enums.Department
   requestQty?: Prisma.IntNullableFilter<"RequestInventory"> | number | null
   approvalQty?: Prisma.IntNullableFilter<"RequestInventory"> | number | null
-  status?: Prisma.EnumStatusFilter<"RequestInventory"> | $Enums.Status
   createdAt?: Prisma.DateTimeFilter<"RequestInventory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RequestInventory"> | Date | string
 }
@@ -857,7 +832,6 @@ export type RequestInventoryCreateWithoutRaWMaterialInput = {
   toDepartment: $Enums.Department
   requestQty?: number | null
   approvalQty?: number | null
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
   packingMaterial?: Prisma.PackingMaterialCreateNestedOneWithoutRequestInventoriesInput
@@ -876,7 +850,6 @@ export type RequestInventoryUncheckedCreateWithoutRaWMaterialInput = {
   toDepartment: $Enums.Department
   requestQty?: number | null
   approvalQty?: number | null
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -914,7 +887,6 @@ export type RequestInventoryCreateWithoutPackingMaterialInput = {
   toDepartment: $Enums.Department
   requestQty?: number | null
   approvalQty?: number | null
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
   product?: Prisma.ProductCreateNestedOneWithoutRequestInventoriesInput
@@ -933,7 +905,6 @@ export type RequestInventoryUncheckedCreateWithoutPackingMaterialInput = {
   toDepartment: $Enums.Department
   requestQty?: number | null
   approvalQty?: number | null
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -971,7 +942,6 @@ export type RequestInventoryCreateWithoutTransactionInfoInput = {
   toDepartment: $Enums.Department
   requestQty?: number | null
   approvalQty?: number | null
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
   packingMaterial?: Prisma.PackingMaterialCreateNestedOneWithoutRequestInventoriesInput
@@ -990,7 +960,6 @@ export type RequestInventoryUncheckedCreateWithoutTransactionInfoInput = {
   toDepartment: $Enums.Department
   requestQty?: number | null
   approvalQty?: number | null
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1032,7 +1001,6 @@ export type RequestInventoryCreateManyProductInput = {
   toDepartment: $Enums.Department
   requestQty?: number | null
   approvalQty?: number | null
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1044,7 +1012,6 @@ export type RequestInventoryUpdateWithoutProductInput = {
   toDepartment?: Prisma.EnumDepartmentFieldUpdateOperationsInput | $Enums.Department
   requestQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   approvalQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   packingMaterial?: Prisma.PackingMaterialUpdateOneWithoutRequestInventoriesNestedInput
@@ -1063,7 +1030,6 @@ export type RequestInventoryUncheckedUpdateWithoutProductInput = {
   toDepartment?: Prisma.EnumDepartmentFieldUpdateOperationsInput | $Enums.Department
   requestQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   approvalQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1079,7 +1045,6 @@ export type RequestInventoryUncheckedUpdateManyWithoutProductInput = {
   toDepartment?: Prisma.EnumDepartmentFieldUpdateOperationsInput | $Enums.Department
   requestQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   approvalQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1095,7 +1060,6 @@ export type RequestInventoryCreateManyRaWMaterialInput = {
   toDepartment: $Enums.Department
   requestQty?: number | null
   approvalQty?: number | null
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1107,7 +1071,6 @@ export type RequestInventoryUpdateWithoutRaWMaterialInput = {
   toDepartment?: Prisma.EnumDepartmentFieldUpdateOperationsInput | $Enums.Department
   requestQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   approvalQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   packingMaterial?: Prisma.PackingMaterialUpdateOneWithoutRequestInventoriesNestedInput
@@ -1126,7 +1089,6 @@ export type RequestInventoryUncheckedUpdateWithoutRaWMaterialInput = {
   toDepartment?: Prisma.EnumDepartmentFieldUpdateOperationsInput | $Enums.Department
   requestQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   approvalQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1142,7 +1104,6 @@ export type RequestInventoryUncheckedUpdateManyWithoutRaWMaterialInput = {
   toDepartment?: Prisma.EnumDepartmentFieldUpdateOperationsInput | $Enums.Department
   requestQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   approvalQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1158,7 +1119,6 @@ export type RequestInventoryCreateManyPackingMaterialInput = {
   toDepartment: $Enums.Department
   requestQty?: number | null
   approvalQty?: number | null
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1170,7 +1130,6 @@ export type RequestInventoryUpdateWithoutPackingMaterialInput = {
   toDepartment?: Prisma.EnumDepartmentFieldUpdateOperationsInput | $Enums.Department
   requestQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   approvalQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.ProductUpdateOneWithoutRequestInventoriesNestedInput
@@ -1189,7 +1148,6 @@ export type RequestInventoryUncheckedUpdateWithoutPackingMaterialInput = {
   toDepartment?: Prisma.EnumDepartmentFieldUpdateOperationsInput | $Enums.Department
   requestQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   approvalQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1205,7 +1163,6 @@ export type RequestInventoryUncheckedUpdateManyWithoutPackingMaterialInput = {
   toDepartment?: Prisma.EnumDepartmentFieldUpdateOperationsInput | $Enums.Department
   requestQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   approvalQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1221,7 +1178,6 @@ export type RequestInventoryCreateManyTransactionInfoInput = {
   toDepartment: $Enums.Department
   requestQty?: number | null
   approvalQty?: number | null
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1233,7 +1189,6 @@ export type RequestInventoryUpdateWithoutTransactionInfoInput = {
   toDepartment?: Prisma.EnumDepartmentFieldUpdateOperationsInput | $Enums.Department
   requestQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   approvalQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   packingMaterial?: Prisma.PackingMaterialUpdateOneWithoutRequestInventoriesNestedInput
@@ -1252,7 +1207,6 @@ export type RequestInventoryUncheckedUpdateWithoutTransactionInfoInput = {
   toDepartment?: Prisma.EnumDepartmentFieldUpdateOperationsInput | $Enums.Department
   requestQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   approvalQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1268,7 +1222,6 @@ export type RequestInventoryUncheckedUpdateManyWithoutTransactionInfoInput = {
   toDepartment?: Prisma.EnumDepartmentFieldUpdateOperationsInput | $Enums.Department
   requestQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   approvalQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1287,7 +1240,6 @@ export type RequestInventorySelect<ExtArgs extends runtime.Types.Extensions.Inte
   toDepartment?: boolean
   requestQty?: boolean
   approvalQty?: boolean
-  status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   packingMaterial?: boolean | Prisma.RequestInventory$packingMaterialArgs<ExtArgs>
@@ -1310,12 +1262,11 @@ export type RequestInventorySelectScalar = {
   toDepartment?: boolean
   requestQty?: boolean
   approvalQty?: boolean
-  status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type RequestInventoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "date" | "productId" | "rawId" | "packingMaterialId" | "transactionInfoId" | "remarks" | "fromDepartment" | "toDepartment" | "requestQty" | "approvalQty" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["requestInventory"]>
+export type RequestInventoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "date" | "productId" | "rawId" | "packingMaterialId" | "transactionInfoId" | "remarks" | "fromDepartment" | "toDepartment" | "requestQty" | "approvalQty" | "createdAt" | "updatedAt", ExtArgs["result"]["requestInventory"]>
 export type RequestInventoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   packingMaterial?: boolean | Prisma.RequestInventory$packingMaterialArgs<ExtArgs>
   product?: boolean | Prisma.RequestInventory$productArgs<ExtArgs>
@@ -1343,7 +1294,6 @@ export type $RequestInventoryPayload<ExtArgs extends runtime.Types.Extensions.In
     toDepartment: $Enums.Department
     requestQty: number | null
     approvalQty: number | null
-    status: $Enums.Status
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["requestInventory"]>
@@ -1730,7 +1680,6 @@ export interface RequestInventoryFieldRefs {
   readonly toDepartment: Prisma.FieldRef<"RequestInventory", 'Department'>
   readonly requestQty: Prisma.FieldRef<"RequestInventory", 'Int'>
   readonly approvalQty: Prisma.FieldRef<"RequestInventory", 'Int'>
-  readonly status: Prisma.FieldRef<"RequestInventory", 'Status'>
   readonly createdAt: Prisma.FieldRef<"RequestInventory", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"RequestInventory", 'DateTime'>
 }

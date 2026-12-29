@@ -8,8 +8,17 @@ const purchaseOrderInventoryItemSchema = z.object({
   quantity: z.number().default(0),
   amount: z.number().optional(),
   remarks: z.string().optional()
-
 });
+
+export const statusSchema = z.enum([
+  "CONFIRMED",
+  "CANCEL",
+  "APPROVED",
+  "ACTIVE",
+  "BLOCK",
+  "PENDING",
+  "DELETED",
+]);
 
 const createPurchaseOrderSchema = z.object({
   note: z.string().optional(),
@@ -26,21 +35,15 @@ export type PurchaseOrderInventoryItem = z.infer<
 export type CreatePurchaseOrder = z.infer<typeof createPurchaseOrderSchema>;
 
 const updatePurchaseOrderSchema = z.object({
+  note: z.object({
+    note: z.string().optional(),
+    noteId: z.number().optional()
+  }).optional(),
+  userId: z.string().optional(),
   date: z.string().datetime().or(z.date()).optional(),
   partyId: z.number().optional(),
-  status: z
-    .enum([
-      "ACTIVE",
-      "DELETED",
-      "PUSH",
-      "BLOCK",
-      "PENDING",
-      "CHECKED",
-      "CLOSED",
-      "CONVERTED",
-    ])
-    .optional(),
-  purchaseOrder: z.array(purchaseOrderInventoryItemSchema).optional(),
+  status: statusSchema.optional(),
+  requisitionInventoryItems: z.array(purchaseOrderInventoryItemSchema).optional(),
 });
 
 export type UpdatePurchaseOrder = z.infer<typeof updatePurchaseOrderSchema>;

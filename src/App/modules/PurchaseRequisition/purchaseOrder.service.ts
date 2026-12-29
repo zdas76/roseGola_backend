@@ -225,7 +225,6 @@ const getAllPurchaseOrders = async (
 
 const getPurchaseOrderById = async (id: number, user: TUser) => {
   const role = user.role;
-
   const result = await prisma.purchaseOrderInfo.findFirst({
     where: {
       id,
@@ -279,7 +278,7 @@ const getPurchaseOrderById = async (id: number, user: TUser) => {
       }
     },
   });
-  if (role === UserRole.ADMIN1 || role === UserRole.ADMIN2 || role === UserRole.SUPER_ADMIN) {
+  if (role === UserRole.PURCHASE || role === UserRole.ADMIN1 || role === UserRole.ADMIN2 || role === UserRole.SUPER_ADMIN) {
     return result
   }
   // const notes = result?.notes?.map(item => {
@@ -351,21 +350,24 @@ const updatePurchaseOrderById = async (
     throw new AppError(StatusCodes.BAD_REQUEST, "No Purchase Order Found");
   }
 
-  const { purchaseOrder, ...orderData } = payload as any;
+  const { requisitionInventoryItems, userId, note, date, ...orderData } = payload as any;
 
   const result = await prisma.$transaction(async (tx) => {
     const updatedOrder = await tx.purchaseOrderInfo.update({
       where: { id },
-      data: orderData,
+      data: {
+        ...orderData,
+        date: new Date(date)
+      },
     });
 
-    if (purchaseOrder) {
+    if (requisitionInventoryItems) {
       await tx.purchaseOrderInventory.deleteMany({
         where: { purchaseOrderId: id },
       });
 
       await tx.purchaseOrderInventory.createMany({
-        data: purchaseOrder.map((item: any) => ({
+        data: requisitionInventoryItems.map((item: any) => ({
           purchaseOrderId: id,
           productId: item.productId,
           rawId: item.rawId,
@@ -377,8 +379,16 @@ const updatePurchaseOrderById = async (
       });
     }
 
+    // update the note also
+    if (note.note) {
+      await tx.notes.update({
+        where: { id: note.noteId },
+        data: { note: note.note, userId: userId },
+      });
+    }
     return updatedOrder;
   });
+
 
   return prisma.purchaseOrderInfo.findFirst({
     where: { id },

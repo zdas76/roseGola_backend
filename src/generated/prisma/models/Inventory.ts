@@ -75,7 +75,6 @@ export type InventoryMinAggregateOutputType = {
   integratedDebitAmount: runtime.Decimal | null
   integratedCreditAmount: runtime.Decimal | null
   isOpening: boolean | null
-  status: $Enums.Status | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -97,7 +96,6 @@ export type InventoryMaxAggregateOutputType = {
   integratedDebitAmount: runtime.Decimal | null
   integratedCreditAmount: runtime.Decimal | null
   isOpening: boolean | null
-  status: $Enums.Status | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -119,7 +117,6 @@ export type InventoryCountAggregateOutputType = {
   integratedDebitAmount: number
   integratedCreditAmount: number
   isOpening: number
-  status: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -175,7 +172,6 @@ export type InventoryMinAggregateInputType = {
   integratedDebitAmount?: true
   integratedCreditAmount?: true
   isOpening?: true
-  status?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -197,7 +193,6 @@ export type InventoryMaxAggregateInputType = {
   integratedDebitAmount?: true
   integratedCreditAmount?: true
   isOpening?: true
-  status?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -219,7 +214,6 @@ export type InventoryCountAggregateInputType = {
   integratedDebitAmount?: true
   integratedCreditAmount?: true
   isOpening?: true
-  status?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -328,7 +322,6 @@ export type InventoryGroupByOutputType = {
   integratedDebitAmount: runtime.Decimal | null
   integratedCreditAmount: runtime.Decimal | null
   isOpening: boolean
-  status: $Enums.Status
   createdAt: Date
   updatedAt: Date
   _count: InventoryCountAggregateOutputType | null
@@ -373,7 +366,6 @@ export type InventoryWhereInput = {
   integratedDebitAmount?: Prisma.DecimalNullableFilter<"Inventory"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: Prisma.DecimalNullableFilter<"Inventory"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: Prisma.BoolFilter<"Inventory"> | boolean
-  status?: Prisma.EnumStatusFilter<"Inventory"> | $Enums.Status
   createdAt?: Prisma.DateTimeFilter<"Inventory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Inventory"> | Date | string
   product?: Prisma.XOR<Prisma.ProductNullableScalarRelationFilter, Prisma.ProductWhereInput> | null
@@ -398,7 +390,6 @@ export type InventoryOrderByWithRelationInput = {
   integratedDebitAmount?: Prisma.SortOrderInput | Prisma.SortOrder
   integratedCreditAmount?: Prisma.SortOrderInput | Prisma.SortOrder
   isOpening?: Prisma.SortOrder
-  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   product?: Prisma.ProductOrderByWithRelationInput
@@ -426,7 +417,6 @@ export type InventoryWhereUniqueInput = Prisma.AtLeast<{
   integratedDebitAmount?: Prisma.DecimalNullableFilter<"Inventory"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: Prisma.DecimalNullableFilter<"Inventory"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: Prisma.BoolFilter<"Inventory"> | boolean
-  status?: Prisma.EnumStatusFilter<"Inventory"> | $Enums.Status
   createdAt?: Prisma.DateTimeFilter<"Inventory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Inventory"> | Date | string
   product?: Prisma.XOR<Prisma.ProductNullableScalarRelationFilter, Prisma.ProductWhereInput> | null
@@ -451,7 +441,6 @@ export type InventoryOrderByWithAggregationInput = {
   integratedDebitAmount?: Prisma.SortOrderInput | Prisma.SortOrder
   integratedCreditAmount?: Prisma.SortOrderInput | Prisma.SortOrder
   isOpening?: Prisma.SortOrder
-  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.InventoryCountOrderByAggregateInput
@@ -481,7 +470,6 @@ export type InventoryScalarWhereWithAggregatesInput = {
   integratedDebitAmount?: Prisma.DecimalNullableWithAggregatesFilter<"Inventory"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: Prisma.DecimalNullableWithAggregatesFilter<"Inventory"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: Prisma.BoolWithAggregatesFilter<"Inventory"> | boolean
-  status?: Prisma.EnumStatusWithAggregatesFilter<"Inventory"> | $Enums.Status
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Inventory"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Inventory"> | Date | string
 }
@@ -499,7 +487,6 @@ export type InventoryCreateInput = {
   integratedDebitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: boolean
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
   product?: Prisma.ProductCreateNestedOneWithoutInventoryInput
@@ -524,7 +511,6 @@ export type InventoryUncheckedCreateInput = {
   integratedDebitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: boolean
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -542,7 +528,6 @@ export type InventoryUpdateInput = {
   integratedDebitAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.ProductUpdateOneWithoutInventoryNestedInput
@@ -567,7 +552,6 @@ export type InventoryUncheckedUpdateInput = {
   integratedDebitAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -589,7 +573,6 @@ export type InventoryCreateManyInput = {
   integratedDebitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: boolean
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -607,7 +590,6 @@ export type InventoryUpdateManyMutationInput = {
   integratedDebitAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -629,7 +611,6 @@ export type InventoryUncheckedUpdateManyInput = {
   integratedDebitAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -661,7 +642,6 @@ export type InventoryCountOrderByAggregateInput = {
   integratedDebitAmount?: Prisma.SortOrder
   integratedCreditAmount?: Prisma.SortOrder
   isOpening?: Prisma.SortOrder
-  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -699,7 +679,6 @@ export type InventoryMaxOrderByAggregateInput = {
   integratedDebitAmount?: Prisma.SortOrder
   integratedCreditAmount?: Prisma.SortOrder
   isOpening?: Prisma.SortOrder
-  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -721,7 +700,6 @@ export type InventoryMinOrderByAggregateInput = {
   integratedDebitAmount?: Prisma.SortOrder
   integratedCreditAmount?: Prisma.SortOrder
   isOpening?: Prisma.SortOrder
-  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -901,7 +879,6 @@ export type InventoryCreateWithoutProductInput = {
   integratedDebitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: boolean
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
   raWMaterial?: Prisma.RawMaterialCreateNestedOneWithoutInventoryInput
@@ -924,7 +901,6 @@ export type InventoryUncheckedCreateWithoutProductInput = {
   integratedDebitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: boolean
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -975,7 +951,6 @@ export type InventoryScalarWhereInput = {
   integratedDebitAmount?: Prisma.DecimalNullableFilter<"Inventory"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: Prisma.DecimalNullableFilter<"Inventory"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: Prisma.BoolFilter<"Inventory"> | boolean
-  status?: Prisma.EnumStatusFilter<"Inventory"> | $Enums.Status
   createdAt?: Prisma.DateTimeFilter<"Inventory"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Inventory"> | Date | string
 }
@@ -993,7 +968,6 @@ export type InventoryCreateWithoutRaWMaterialInput = {
   integratedDebitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: boolean
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
   product?: Prisma.ProductCreateNestedOneWithoutInventoryInput
@@ -1016,7 +990,6 @@ export type InventoryUncheckedCreateWithoutRaWMaterialInput = {
   integratedDebitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: boolean
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1060,7 +1033,6 @@ export type InventoryCreateWithoutTransactionInfoInput = {
   integratedDebitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: boolean
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
   product?: Prisma.ProductCreateNestedOneWithoutInventoryInput
@@ -1083,7 +1055,6 @@ export type InventoryUncheckedCreateWithoutTransactionInfoInput = {
   integratedDebitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: boolean
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1130,7 +1101,6 @@ export type InventoryCreateManyProductInput = {
   integratedDebitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: boolean
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1148,7 +1118,6 @@ export type InventoryUpdateWithoutProductInput = {
   integratedDebitAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   raWMaterial?: Prisma.RawMaterialUpdateOneWithoutInventoryNestedInput
@@ -1171,7 +1140,6 @@ export type InventoryUncheckedUpdateWithoutProductInput = {
   integratedDebitAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1192,7 +1160,6 @@ export type InventoryUncheckedUpdateManyWithoutProductInput = {
   integratedDebitAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1213,7 +1180,6 @@ export type InventoryCreateManyRaWMaterialInput = {
   integratedDebitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: boolean
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1231,7 +1197,6 @@ export type InventoryUpdateWithoutRaWMaterialInput = {
   integratedDebitAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.ProductUpdateOneWithoutInventoryNestedInput
@@ -1254,7 +1219,6 @@ export type InventoryUncheckedUpdateWithoutRaWMaterialInput = {
   integratedDebitAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1275,7 +1239,6 @@ export type InventoryUncheckedUpdateManyWithoutRaWMaterialInput = {
   integratedDebitAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1296,7 +1259,6 @@ export type InventoryCreateManyTransactionInfoInput = {
   integratedDebitAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: boolean
-  status?: $Enums.Status
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1314,7 +1276,6 @@ export type InventoryUpdateWithoutTransactionInfoInput = {
   integratedDebitAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.ProductUpdateOneWithoutInventoryNestedInput
@@ -1337,7 +1298,6 @@ export type InventoryUncheckedUpdateWithoutTransactionInfoInput = {
   integratedDebitAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1358,7 +1318,6 @@ export type InventoryUncheckedUpdateManyWithoutTransactionInfoInput = {
   integratedDebitAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   integratedCreditAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   isOpening?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1382,7 +1341,6 @@ export type InventorySelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   integratedDebitAmount?: boolean
   integratedCreditAmount?: boolean
   isOpening?: boolean
-  status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   product?: boolean | Prisma.Inventory$productArgs<ExtArgs>
@@ -1409,12 +1367,11 @@ export type InventorySelectScalar = {
   integratedDebitAmount?: boolean
   integratedCreditAmount?: boolean
   isOpening?: boolean
-  status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type InventoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "date" | "productId" | "rawId" | "transactionId" | "department" | "unitPrice" | "integratedUnitPrice" | "quantityAdd" | "quantityLess" | "discount" | "debitAmount" | "creditAmount" | "integratedDebitAmount" | "integratedCreditAmount" | "isOpening" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["inventory"]>
+export type InventoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "date" | "productId" | "rawId" | "transactionId" | "department" | "unitPrice" | "integratedUnitPrice" | "quantityAdd" | "quantityLess" | "discount" | "debitAmount" | "creditAmount" | "integratedDebitAmount" | "integratedCreditAmount" | "isOpening" | "createdAt" | "updatedAt", ExtArgs["result"]["inventory"]>
 export type InventoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product?: boolean | Prisma.Inventory$productArgs<ExtArgs>
   raWMaterial?: boolean | Prisma.Inventory$raWMaterialArgs<ExtArgs>
@@ -1445,7 +1402,6 @@ export type $InventoryPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     integratedDebitAmount: runtime.Decimal | null
     integratedCreditAmount: runtime.Decimal | null
     isOpening: boolean
-    status: $Enums.Status
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["inventory"]>
@@ -1836,7 +1792,6 @@ export interface InventoryFieldRefs {
   readonly integratedDebitAmount: Prisma.FieldRef<"Inventory", 'Decimal'>
   readonly integratedCreditAmount: Prisma.FieldRef<"Inventory", 'Decimal'>
   readonly isOpening: Prisma.FieldRef<"Inventory", 'Boolean'>
-  readonly status: Prisma.FieldRef<"Inventory", 'Status'>
   readonly createdAt: Prisma.FieldRef<"Inventory", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Inventory", 'DateTime'>
 }

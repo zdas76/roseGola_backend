@@ -99,10 +99,18 @@ const createRawRequest = async (payload: TMaterialRequest) => {
   return result;
 };
 
-const getAllRequest = async (voucherTypa: VoucherType) => {
+const getAllRequest = async (voucherTypa: VoucherType, status?: TxStatus, fromDepartment?: Department) => {
   const result = await prisma.transactionInfo.findMany({
     where: {
       voucherType: voucherTypa,
+      ...(status !== undefined && { status }),
+      ...(fromDepartment !== undefined && {
+        requestInventories: {
+          some: {
+            fromDepartment,
+          },
+        },
+      }),
     },
     select: {
       id: true,
@@ -125,7 +133,11 @@ const getAllRequest = async (voucherTypa: VoucherType) => {
       id: "desc",
     },
   });
-  return result;
+  return result.map((item) => ({
+    ...item,
+    fromDepartment: item.requestInventories[0]?.fromDepartment ?? null,
+    toDepartment: item.requestInventories[0]?.toDepartment ?? null,
+  }));
 };
 
 const getRequestByid = async ({
@@ -199,7 +211,6 @@ const approvalRawRequest = async (payload: TRAWRequestApproval) => {
     if (!transactioninfo) {
       throw new AppError(StatusCodes.NOT_FOUND, "transaction not found");
     }
-
     await tx.transactionInfo.update({
       where: {
         id: transactioninfo.id,
@@ -486,13 +497,47 @@ const approvalProductTransferRequest = async (payload: ITransfer) => {
     });
     // update previus record
     if (Array.isArray(payload.products) && payload.products.length > 0) {
-      // if ()
+      const validDepartments = Object.values(Department);
+
+      if (
+        !payload.fromDepartment ||
+        !validDepartments.includes(payload.fromDepartment)
+      ) {
+        throw new AppError(
+          StatusCodes.BAD_REQUEST,
+          "Invalid source department",
+        );
+      }
+
+      if (
+        payload.toDepartment &&
+        !validDepartments.includes(payload.toDepartment)
+      ) {
+        throw new AppError(
+          StatusCodes.BAD_REQUEST,
+          "Invalid destination department",
+        );
+      }
+
+      const toDepartment = payload.toDepartment || Department.FG_STORE;
+
+      if (payload.fromDepartment === toDepartment) {
+        throw new AppError(
+          StatusCodes.BAD_REQUEST,
+          "Source and destination department cannot be the same",
+        );
+      }
+
       await Promise.all(
         payload.products.map(async (item: any) => {
-          const { totalqty } = await getUnitPriceFromProduct(item.productId, "PRODUCTION");
-          if (totalqty < item.approvedQty) {
-            throw new AppError(status.NOT_FOUND, "Not enough stock in Production Department")
+          const approvedQty = Number(item?.approvedQty ?? 0);
+          if (Number.isNaN(approvedQty) || approvedQty < 0) {
+            throw new AppError(
+              StatusCodes.BAD_REQUEST,
+              "Invalid approved quantity",
+            );
           }
+
           const isexist = await tx.product.findUnique({
             where: {
               id: item.productId,
@@ -504,12 +549,25 @@ const approvalProductTransferRequest = async (payload: ITransfer) => {
               "There is no Productrials",
             );
           }
+
+          const { totalqty } = await getUnitPriceFromProduct(
+            item.productId,
+            payload.fromDepartment,
+          );
+
+          if (totalqty < approvedQty) {
+            throw new AppError(
+              StatusCodes.BAD_REQUEST,
+              `Not enough stock of ${isexist.name} in ${payload.fromDepartment} Department`,
+            );
+          }
+
           await tx.requestInventory.update({
             where: {
               id: item?.requestInvetoryId,
             },
             data: {
-              approvalQty: item.approvedQty,
+              approvalQty: approvedQty,
               status: Status.ACTIVE,
             },
           });
@@ -517,44 +575,48 @@ const approvalProductTransferRequest = async (payload: ITransfer) => {
       );
       await Promise.all(
         payload.products.map(async (item: any) => {
+          const approvedQty = Number(item?.approvedQty ?? 0);
           const { productIntegretedUnitePrice, productUnitPrice, totalqty } =
-            await getUnitPriceFromProduct(item.productId, "PRODUCTION");
+            await getUnitPriceFromProduct(
+              item.productId,
+              payload.fromDepartment,
+            );
 
-
-          if (totalqty < item.approvedQty) {
+          if (totalqty < approvedQty) {
             throw new AppError(
               StatusCodes.BAD_REQUEST,
-              "Insufficient stock of raw product",
+              `Insufficient stock in ${payload.fromDepartment} Department`,
             );
           }
+
+          // quantity less from source department
           await tx.inventory.create({
             data: {
               transactionId: payload.transactionId,
               date: new Date(payload.date),
               productId: item.productId,
               unitPrice: productUnitPrice,
-              department: Department.PRODUCTION,
-              quantityLess: item?.approvedQty,
-              creditAmount: item.approvedQty * productUnitPrice,
-
+              department: payload.fromDepartment,
+              quantityLess: approvedQty,
+              creditAmount: approvedQty * productUnitPrice,
               integratedUnitPrice: productIntegretedUnitePrice,
               integratedCreditAmount:
-                item.approvedQty * productIntegretedUnitePrice,
+                approvedQty * productIntegretedUnitePrice,
             },
           });
-          // quantity add
+          // quantity add to destination department
           await tx.inventory.create({
             data: {
               transactionId: payload.transactionId,
               date: new Date(payload.date),
               productId: item.productId,
               unitPrice: productUnitPrice,
-              department: Department.FG_STORE,
-              quantityAdd: item?.approvedQty,
-              debitAmount: item.approvedQty * productUnitPrice,
+              department: toDepartment,
+              quantityAdd: approvedQty,
+              debitAmount: approvedQty * productUnitPrice,
               integratedUnitPrice: productIntegretedUnitePrice,
               integratedDebitAmount:
-                item.approvedQty * productIntegretedUnitePrice,
+                approvedQty * productIntegretedUnitePrice,
             },
           });
         }),

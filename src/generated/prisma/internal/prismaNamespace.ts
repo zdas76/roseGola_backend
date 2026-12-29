@@ -2634,7 +2634,6 @@ export const InventoryScalarFieldEnum = {
   integratedDebitAmount: 'integratedDebitAmount',
   integratedCreditAmount: 'integratedCreditAmount',
   isOpening: 'isOpening',
-  status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2660,7 +2659,6 @@ export const PMInventoryScalarFieldEnum = {
   integratedDebitAmount: 'integratedDebitAmount',
   integratedCreditAmount: 'integratedCreditAmount',
   isOpening: 'isOpening',
-  status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2697,7 +2695,6 @@ export const RequestInventoryScalarFieldEnum = {
   toDepartment: 'toDepartment',
   requestQty: 'requestQty',
   approvalQty: 'approvalQty',
-  status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

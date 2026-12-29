@@ -32,9 +32,8 @@ route.get(
   PurchaseOrderControllers.getPurchaseOrderByOrderNo,
 );
 
-route.put(
+route.patch(
   "/:id",
-  // auth(UserRole.SUPER_ADMIN, UserRole.ADMIN),
   validationRequiest(purchaseOrderValidaton.updatePurchaseOrderSchema),
   PurchaseOrderControllers.updatePurchaseOrderById,
 );

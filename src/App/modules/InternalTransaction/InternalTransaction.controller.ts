@@ -3,7 +3,7 @@ import catchAsync from "../../../shared/catchAsync";
 import sendResponse from "../../../shared/sendResponse";
 import { internalTransactionService } from "./InternalTransaction.service";
 import { Request, Response } from "express";
-import { VoucherType } from "../../../generated/prisma/client";
+import { TxStatus, VoucherType } from "../../../generated/prisma/client";
 
 const createRequest = catchAsync(async (req: Request, res: Response) => {
   const result = await internalTransactionService.createRawRequest(req.body);
@@ -29,7 +29,8 @@ const updateRawRequest = catchAsync(async (req: Request, res: Response) => {
 });
 const getAllRequest = catchAsync(async (req: Request, res: Response) => {
   const voucherType = req.query.voucherType as VoucherType;
-  const result = await internalTransactionService.getAllRequest(voucherType);
+  const status = req.query.status as TxStatus
+  const result = await internalTransactionService.getAllRequest(voucherType, status);
   sendResponse(res, {
     statusCode: StatusCodes.OK,
     success: true,

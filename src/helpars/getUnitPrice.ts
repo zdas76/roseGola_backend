@@ -1,7 +1,7 @@
 import { StatusCodes } from "http-status-codes";
 import AppError from "../App/errors/AppError";
 import prisma from "../shared/prisma";
-import { Department, Status } from "../generated/prisma/client";
+import { Department, Status, TxStatus } from "../generated/prisma/client";
 
 export const getUnitPriceFromRawInventory = async (
   rawMaterialId: number,
@@ -50,8 +50,12 @@ export const getUnitPriceFromRawInventory = async (
         gte: startDate,
       },
       rawId: rawMaterialId,
-      status: Status.ACTIVE,
       department: department,
+      transactionInfo: {
+        status: {
+          in: [TxStatus.COMPLETE, TxStatus.CONFIRMED, TxStatus.APPROVED],
+        },
+      }
     },
   });
 
@@ -97,6 +101,11 @@ export const getUnitPriceFromPmInventory = async (
       where: {
         rawId: Number(packingMaterialId),
         department: department,
+        transactionInfo: {
+          status: {
+            in: [TxStatus.COMPLETE, TxStatus.CONFIRMED, TxStatus.APPROVED],
+          },
+        }
       },
       orderBy: [{ id: "asc" }],
     });
@@ -118,8 +127,12 @@ export const getUnitPriceFromPmInventory = async (
         gte: startDate,
       },
       packingMaterialId: packingMaterialId,
-      status: Status.ACTIVE,
       department: department,
+      transactionInfo: {
+        status: {
+          in: [TxStatus.COMPLETE, TxStatus.CONFIRMED, TxStatus.APPROVED],
+        },
+      }
     },
   });
   const totalqty =
@@ -160,6 +173,11 @@ export const getUnitPriceFromProduct = async (
       rawId: Number(prodcutId),
       isOpening: true,
       department: department,
+      transactionInfo: {
+        status: {
+          in: [TxStatus.COMPLETE, TxStatus.CONFIRMED, TxStatus.APPROVED],
+        },
+      }
     },
     orderBy: [{ id: "desc" }],
   });
@@ -191,8 +209,12 @@ export const getUnitPriceFromProduct = async (
         gte: startDate,
       },
       productId: prodcutId,
-      status: Status.ACTIVE,
       department: department,
+      transactionInfo: {
+        status: {
+          in: [TxStatus.COMPLETE, TxStatus.CONFIRMED, TxStatus.APPROVED],
+        },
+      }
     },
   });
 

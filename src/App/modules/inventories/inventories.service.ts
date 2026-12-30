@@ -4,9 +4,17 @@ import prisma from "../../../shared/prisma";
 import AppError from "../../errors/AppError";
 import { StatusCodes } from "http-status-codes";
 import { Department, Inventory } from "../../../generated/prisma/client";
+import { APPROVED_TX_STATUSES } from "../../../helpars/ApproveTxStatus";
 
 const getInventory = async () => {
   return await prisma.inventory.findMany({
+    where: {
+      transactionInfo: {
+        status: {
+          in: APPROVED_TX_STATUSES,
+        },
+      }
+    },
     orderBy: [{ productId: "asc" }, { rawId: "asc" }],
   });
 };

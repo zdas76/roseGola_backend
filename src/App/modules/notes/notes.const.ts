@@ -18,6 +18,15 @@ export const notesInclude = {
       party: true,
     },
   },
+  transactionInfo: {
+    select: {
+      id: true,
+      voucherNo: true,
+      voucherType: true,
+      status: true,
+      party: true,
+    },
+  },
 } satisfies Prisma.NotesInclude;
 
 export const noteStatus = NoteStatus;
@@ -25,6 +34,7 @@ export const noteStatus = NoteStatus;
 export const notesFilterFields = [
   "searchTerm",
   "purchaseOrderInfoId",
+  "transactionInfoId",
   "userId",
   "status",
 ];

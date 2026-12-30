@@ -1,7 +1,8 @@
 import type { NoteStatus } from "../../../generated/prisma/enums";
 
 export interface CreateNotePayload {
-  purchaseOrderInfoId: number;
+  purchaseOrderInfoId?: number;
+  transactionInfoId?: number;
   referenceNo: string;
   userId: string;
   note: string;
@@ -11,6 +12,7 @@ export interface CreateNotePayload {
 
 export interface UpdateNotePayload {
   purchaseOrderInfoId?: number;
+  transactionInfoId?: number;
   referenceNo?: string;
   userId?: string;
   note?: string;

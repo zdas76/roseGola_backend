@@ -96,7 +96,8 @@ export const Status = {
   ACTIVE: 'ACTIVE',
   BLOCK: 'BLOCK',
   PENDING: 'PENDING',
-  DELETED: 'DELETED'
+  DELETED: 'DELETED',
+  REJECTED: 'REJECTED'
 } as const
 
 export type Status = (typeof Status)[keyof typeof Status]

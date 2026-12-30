@@ -49,6 +49,24 @@ const getAllVoucher = async (payload: {
     },
     include: {
       party: true,
+      notes: {
+        select: {
+          id: true,
+          note: true,
+          noteTime: true,
+          status: true,
+          transactionInfoId: true,
+          userId: true,
+          user: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+              role: true,
+            },
+          },
+        },
+      },
     },
   });
   return voucher;
@@ -103,6 +121,7 @@ const getVoucherByVoucherNo = async (voucherNo: string) => {
           id: true,
           productId: true,
           rawId: true,
+          unitPrice: true,
           product: {
             select: {
               name: true,
@@ -118,6 +137,24 @@ const getVoucherByVoucherNo = async (voucherNo: string) => {
           quantityLess: true,
           debitAmount: true,
           creditAmount: true,
+        },
+      },
+      notes: {
+        select: {
+          id: true,
+          note: true,
+          noteTime: true,
+          status: true,
+          transactionInfoId: true,
+          userId: true,
+          user: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+              role: true,
+            },
+          },
         },
       },
     },
@@ -168,6 +205,24 @@ const getVoucherByid = async (id: number) => {
           accountsItem: {
             select: {
               accountsItemName: true,
+            },
+          },
+        },
+      },
+      notes: {
+        select: {
+          id: true,
+          note: true,
+          noteTime: true,
+          status: true,
+          transactionInfoId: true,
+          userId: true,
+          user: {
+            select: {
+              id: true,
+              name: true,
+              email: true,
+              role: true,
             },
           },
         },

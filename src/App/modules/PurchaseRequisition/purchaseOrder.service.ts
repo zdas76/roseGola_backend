@@ -351,7 +351,6 @@ const updatePurchaseOrderById = async (
   }
 
   const { requisitionInventoryItems, userId, note, date, ...orderData } = payload as any;
-
   const result = await prisma.$transaction(async (tx) => {
     const updatedOrder = await tx.purchaseOrderInfo.update({
       where: { id },
@@ -380,10 +379,15 @@ const updatePurchaseOrderById = async (
     }
 
     // update the note also
-    if (note.note) {
-      await tx.notes.update({
-        where: { id: note.noteId },
-        data: { note: note.note, userId: userId },
+    if (note) {
+      await tx.notes.create({
+        data: {
+          note: note,
+          userId: userId,
+          purchaseOrderInfoId: isExist?.id,
+          referenceNo: isExist.orderNo,
+          noteTime: new Date()
+        },
       });
     }
     return updatedOrder;

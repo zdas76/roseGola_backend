@@ -483,7 +483,6 @@ const getBalanceSheet = async (date: string | null) => {
   const inventoryData = await prisma.inventory.findMany({
     where: {
       date: { lte: targetDate },
-      status: "ACTIVE",
     },
   });
 

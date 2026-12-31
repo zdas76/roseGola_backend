@@ -35,9 +35,6 @@ const createParty = catchAsync(async (req: Request, res: Response) => {
 const getAllParty = catchAsync(async (req: Request, res: Response) => {
   const filters = pick(req.query, partyfiltersFields);
   const paginat = pick(req.query, ["page", "limit", "sortBy", "sortOrder"]);
-
-
-
   const result = await PartyService.getAllParty(filters, paginat);
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -51,7 +48,6 @@ const getPartyById = catchAsync(async (req: Request, res: Response) => {
   const id = parseInt(req.params.id as string);
 
   const result = await PartyService.getPartyById(id);
-
   sendResponse(res, {
     statusCode: StatusCodes.OK,
     success: true,
@@ -62,9 +58,7 @@ const getPartyById = catchAsync(async (req: Request, res: Response) => {
 
 const updatePartyById = catchAsync(async (req: Request, res: Response) => {
   const id = parseInt(req.params.id as string);
-
   const result = await PartyService.updatePartyById(id, req.body);
-
   sendResponse(res, {
     statusCode: StatusCodes.OK,
     success: true,
@@ -75,9 +69,7 @@ const updatePartyById = catchAsync(async (req: Request, res: Response) => {
 
 const deletePartyById = catchAsync(async (req: Request, res: Response) => {
   const id = parseInt(req.params.id as string);
-
   const result = await PartyService.deletePartyById(id);
-
   sendResponse(res, {
     statusCode: StatusCodes.OK,
     success: true,

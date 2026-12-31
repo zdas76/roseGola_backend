@@ -71,11 +71,11 @@ const getPertyLedgerInfo = async (params: any, paginat: IPaginationOptions) => {
     orderBy:
       paginat.sortBy && paginat.sortOrder
         ? {
-            [paginat.sortBy]: paginat.sortOrder,
-          }
+          [paginat.sortBy]: paginat.sortOrder,
+        }
         : {
-            createdAt: "desc",
-          },
+          createdAt: "desc",
+        },
   });
   return result;
 };
@@ -146,7 +146,6 @@ const getAllParty = async (params: any, paginat: IPaginationOptions) => {
         };
       })
       .filter((condition) => Object.values(condition)[0].equals !== undefined);
-
     if (filterConditions.length > 0) {
       andCondition.push({
         AND: filterConditions as Prisma.PartyWhereInput[],
@@ -156,7 +155,6 @@ const getAllParty = async (params: any, paginat: IPaginationOptions) => {
 
   const whereConditions: Prisma.PartyWhereInput =
     andCondition.length > 0 ? { AND: andCondition } : { isDeleted: false };
-
   const result = await prisma.party.findMany({
     where: whereConditions,
     skip,
@@ -164,11 +162,11 @@ const getAllParty = async (params: any, paginat: IPaginationOptions) => {
     orderBy:
       paginat.sortBy && paginat.sortOrder
         ? {
-            [paginat.sortBy]: paginat.sortOrder,
-          }
+          [paginat.sortBy]: paginat.sortOrder,
+        }
         : {
-            createdAt: "desc",
-          },
+          createdAt: "desc",
+        },
   });
 
   return result;
@@ -180,7 +178,6 @@ const getPartyById = async (id: number) => {
       id: id,
     },
   });
-
   return result;
 };
 
@@ -191,7 +188,6 @@ const updatePartyById = async (id: number, payload: Partial<Party>) => {
       isDeleted: false,
     },
   });
-
   if (!isExist) {
     throw new AppError(StatusCodes.BAD_REQUEST, "No Party Found ");
   }

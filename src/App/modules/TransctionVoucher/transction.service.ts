@@ -86,7 +86,6 @@ const getVoucherByVoucherNo = async (voucherNo: string) => {
           partyType: true,
         },
       },
-
       bankTransaction: {
         select: {
           date: true,
@@ -138,6 +137,23 @@ const getVoucherByVoucherNo = async (voucherNo: string) => {
           debitAmount: true,
           creditAmount: true,
         },
+      },
+      pminventories: {
+        select: {
+          id: true,
+          packingMaterialId: true,
+          unitPrice: true,
+          packingMaterial: {
+            select: {
+              name: true,
+            },
+          },
+          date: true,
+          quantityAdd: true,
+          quantityLess: true,
+          debitAmount: true,
+          creditAmount: true,
+        }
       },
       notes: {
         select: {

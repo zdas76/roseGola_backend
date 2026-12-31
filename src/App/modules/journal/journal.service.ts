@@ -15,7 +15,7 @@ import { PurchasePayload, TItems } from "./journal.interface";
 
 //Create Purchase Received Voucher
 const createPurchestReceivedIntoDB = async (payload: ICreatePurchasePayload) => {
-  // console.log(payload, "purchase")
+
   const createPurchestVoucher = await prisma.$transaction(async (tx) => {
     const partyExists = await tx.party.findUnique({
       where: { id: payload.partyOrcustomerId },
@@ -216,11 +216,12 @@ const createPurchestReceivedIntoDB = async (payload: ICreatePurchasePayload) => 
         accountsItemId: item?.expItemId,
         debitAmount: item.amount,
         narration: item?.narration,
-        date: new Date(payload.date),
-        status: PaymentStatus.DUE,
+        date: new Date(payload.date)
       })
     })
-    // tx.journal
+    await tx.journal.createMany({
+      data: expJournal
+    });
     return createTransactionInfo;
   });
   return createPurchestVoucher;
@@ -394,7 +395,7 @@ const createPurchestReceivedPackingMaterialIntoDB = async (payload: PurchasePayl
 const createSalesVoucher = async (payload: any) => {
   const createSalseVoucher = await prisma.$transaction(async (tx) => {
     let isParty: Party | null = null;
-    if (payload.partyType === "DISTRIBUTOR") {
+    if (payload.partyType === "DEALER") {
       isParty = await tx.party.findFirst({
         where: {
           id: payload.partyOrcustomerId,
